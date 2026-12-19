@@ -10,7 +10,8 @@
     gruplar: [],
     cihaz: '',
     sorgu: '',
-    favoriler: favorileriOku()
+    favoriler: favorileriOku(),
+    siralama: { k: '', yon: 1 }
   };
   var $ = function (s) { return document.querySelector(s); };
   var icerik = $('#icerik');
@@ -154,61 +155,186 @@
       .map(function (x) { return x.t; });
   }
 
+  // ---------------------------------------------------------------- ikonlar
+  // Tek tip, ince çizgili SVG ikonlar (Lucide tarzı, satır içi). Dış kütüphane yok.
+  var IKON_YOL = {
+    ara: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    kapat: '<path d="M18 6 6 18M6 6l12 12"/>',
+    gunes: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    ay: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+    tablo: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+    yildiz: '<path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/>',
+    geri: '<path d="m15 18-6-6 6-6"/>',
+    yazici: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+    uyari: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    yasak: '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+    uygun: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    asildi: '<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
+    bilgi: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+    belge: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    not: '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+    sirala: '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>',
+    yukari: '<path d="m7 14 5-5 5 5"/>',
+    asagi: '<path d="m7 10 5 5 5-5"/>',
+    sag: '<path d="m9 18 6-6-6-6"/>',
+    cevrimdisi: '<path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 5.2-2.7M16.8 10.4a10 10 0 0 1 2.2 2.1M8.5 16.1a5 5 0 0 1 7 0M12 20h.01M2 2l20 20"/>',
+    hap: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/>'
+  };
+  function ikon(ad, sinif) {
+    return '<svg class="ikon' + (sinif ? ' ' + sinif : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (IKON_YOL[ad] || '') + '</svg>';
+  }
+
   // ---------------------------------------------------------------- küçük parçalar
   function cihazSinif(c) { return c === 'e 801' ? 'e801' : 'c502'; }
   function rozet(c) { return '<span class="rozet rozet-' + cihazSinif(c) + '">' + esc(c) + '</span>'; }
-  function yildizBtn(t) {
+  function yildizBtn(t, sinif) {
     var f = favoriMi(t.id);
-    return '<button type="button" class="yildiz" data-favori="' + esc(t.id) + '" aria-pressed="' + f + '" aria-label="' +
-      (f ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + (f ? '★' : '☆') + '</button>';
-  }
-  function satir(t) {
-    return '<li class="satir">' +
-      '<button type="button" class="satir-ac" data-ac="' + esc(t.id) + '">' +
-      '<span class="satir-ust"><span class="satir-kisa">' + esc(t.kisaAd) + '</span>' + rozet(t.cihaz) +
-      (t.ornek ? '<span class="rozet rozet-ornek">ÖRNEK</span>' : '') +
-      (t.hemolizYasak ? '<span class="mini-yasak">⛔ Hemoliz yasak</span>' : '') + '</span>' +
-      '<span class="satir-tam">' + esc(t.tamAd) + '</span>' +
-      '</button>' + yildizBtn(t) + '</li>';
+    return '<button type="button" class="yildiz' + (sinif ? ' ' + sinif : '') + '" data-favori="' + esc(t.id) + '" aria-pressed="' + f + '" aria-label="' +
+      (f ? 'Favorilerden çıkar' : 'Favorilere ekle') + '" title="' + (f ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + ikon('yildiz') + '</button>';
   }
 
-  // ---------------------------------------------------------------- liste görünümü
+  var GRUPLAR = [
+    { k: 'oda', ad: 'Oda sıcaklığı', kisa: 'Oda sıc.' },
+    { k: 'buzdolabi', ad: '2–8 °C', kisa: '2–8 °C' },
+    { k: 'dondurucu', ad: '−20 °C', kisa: '−20 °C' }
+  ];
+
+  function tipListesi(t) {
+    var tipler = (t.numuneTipleri || []).slice();
+    (t.stabilite || []).forEach(function (s) { if (s.numuneTipi && tipler.indexOf(s.numuneTipi) === -1) tipler.push(s.numuneTipi); });
+    return tipler;
+  }
+  function stabiliteBul(t, tip, grup) {
+    return (t.stabilite || []).filter(function (s) { return s.numuneTipi === tip && s.grup === grup; });
+  }
+
+  // Süreyi saate çevir (yalnızca sıralama için)
+  var SURE_SAAT = { dakika: 1 / 60, dk: 1 / 60, saat: 1, sa: 1, 'gün': 24, gun: 24, hafta: 168, ay: 720, 'yıl': 8760, yil: 8760 };
+  function sureSaat(s) {
+    var m = /(\d+(?:[.,]\d+)?)\s*(dakika|dk|saat|sa|gün|gun|hafta|ay|yıl|yil)/i.exec(String(s || ''));
+    return m ? parseFloat(m[1].replace(',', '.')) * SURE_SAAT[m[2].toLowerCase()] : null;
+  }
+
+  // Hemoliz özeti (tablo ve sıralama için)
+  function hemolizOzet(t) {
+    var o = t.hemoliz || {};
+    if (o.durum === 'yasak' || t.hemolizYasak) return { s: 0, h: '<span class="durum-etiket yasak">' + ikon('yasak') + 'Hemoliz yasak</span>' };
+    if (o.indexLimit != null) return { s: 1, h: '<span class="hil-ozet">H ≤ <b>' + sayi(o.indexLimit) + '</b></span>' };
+    if (o.konsantrasyonLimit) {
+      var k = o.konsantrasyonLimit;
+      return { s: 1, h: '<span class="hil-ozet">Hb ≤ <b>' + sayi(k.deger) + '</b> ' + esc(k.birim) + '</span>' };
+    }
+    return { s: 2, h: '<span class="soluk">Belirtilmemiş</span>' };
+  }
+
+  // ---------------------------------------------------------------- liste (tablo) görünümü
+  var SUTUNLAR = [
+    { k: 'test', ad: 'Test', sinif: 'kol-test' },
+    { k: 'cihaz', ad: 'Cihaz', sinif: 'kol-cihaz' },
+    { k: 'numune', ad: 'Numune tipi', sinif: 'kol-numune', sirasiz: true },
+    { k: 'oda', ad: 'Oda sıc.', sinif: 'kol-sure' },
+    { k: 'buzdolabi', ad: '2–8 °C', sinif: 'kol-sure' },
+    { k: 'dondurucu', ad: '−20 °C', sinif: 'kol-sure' },
+    { k: 'hemoliz', ad: 'Hemoliz', sinif: 'kol-hemoliz' }
+  ];
+
+  function siralamaAnahtari(t, k) {
+    if (k === 'test') return t.kisaAd;
+    if (k === 'cihaz') return t.cihaz;
+    if (k === 'hemoliz') return hemolizOzet(t).s;
+    var tip = tipListesi(t)[0];
+    var x = tip ? stabiliteBul(t, tip, k)[0] : null;
+    return x ? sureSaat(x.sure) : null;
+  }
+  function kullaniciSiralamasi(liste) {
+    var s = durum.siralama;
+    if (!s.k) return liste;
+    return liste.slice().sort(function (a, b) {
+      var x = siralamaAnahtari(a, s.k), y = siralamaAnahtari(b, s.k);
+      if (x == null && y == null) return a.kisaAd.localeCompare(b.kisaAd, 'tr');
+      if (x == null) return 1;   // boşlar her zaman sonda
+      if (y == null) return -1;
+      var r = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'tr');
+      return r * s.yon || a.kisaAd.localeCompare(b.kisaAd, 'tr');
+    });
+  }
+
+  function tabloSatiri(t) {
+    var tipler = tipListesi(t);
+    if (!tipler.length) tipler = [null];
+    function sureHucresi(grup, ad) {
+      var ic = tipler.map(function (tip) {
+        var x = tip ? stabiliteBul(t, tip, grup) : [];
+        var yazi = x.length ? esc(x.map(function (s) { return s.sure || '?'; }).join(' / ')) : '<span class="soluk">–</span>';
+        var kosul = x.some(function (s) { return s.kosul; });
+        return '<span class="tip-satir">' + yazi + (kosul ? '<span class="dipnot" title="Ek koşul var, detayda">*</span>' : '') + '</span>';
+      }).join('');
+      return '<td class="kol-sure" data-l="' + ad + '">' + ic + '</td>';
+    }
+    var h = hemolizOzet(t);
+    return '<tr data-satir="' + esc(t.id) + '"' + (t.hemolizYasak ? ' class="satir-yasak"' : '') + '>' +
+      '<td class="kol-fav">' + yildizBtn(t, 'kucuk') + '</td>' +
+      '<td class="kol-test"><a class="test-link" href="#t/' + encodeURIComponent(t.id) + '" data-ac="' + esc(t.id) + '">' +
+        '<span class="test-kisa">' + esc(t.kisaAd) + '</span><span class="mobil-rozet">' + rozet(t.cihaz) + '</span>' +
+        '<span class="test-tam">' + esc(t.tamAd) + '</span></a></td>' +
+      '<td class="kol-cihaz">' + rozet(t.cihaz) + '</td>' +
+      '<td class="kol-numune" data-l="Numune">' + tipler.map(function (tip) { return '<span class="tip-satir"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + (tip ? esc(tip) : '<span class="soluk">–</span>') + '</span>'; }).join('') + '</td>' +
+      sureHucresi('oda', 'Oda sıc.') + sureHucresi('buzdolabi', '2–8 °C') + sureHucresi('dondurucu', '−20 °C') +
+      '<td class="kol-hemoliz" data-l="Hemoliz">' + h.h + '</td>' +
+      '<td class="kol-git" aria-hidden="true">' + ikon('sag') + '</td>' +
+      '</tr>';
+  }
+
+  function tabloBasligi() {
+    var s = durum.siralama;
+    return '<thead><tr><th class="kol-fav"><span class="gizli">Favori</span></th>' + SUTUNLAR.map(function (c) {
+      if (c.sirasiz) return '<th scope="col" class="' + c.sinif + '">' + c.ad + '</th>';
+      var aktif = s.k === c.k;
+      var sira = aktif ? (s.yon === 1 ? 'ascending' : 'descending') : 'none';
+      return '<th scope="col" class="' + c.sinif + '" aria-sort="' + sira + '"><button type="button" class="sirala-btn' + (aktif ? ' aktif' : '') + '" data-sirala="' + c.k + '">' +
+        c.ad + ikon(aktif ? (s.yon === 1 ? 'yukari' : 'asagi') : 'sirala', 'sirala-ikon') + '</button></th>';
+    }).join('') + '<th class="kol-git"><span class="gizli">Aç</span></th></tr></thead>';
+  }
+
+  function grupSatiri(baslik, sayi) {
+    return '<tr class="grup-satir"><th colspan="9" scope="rowgroup">' + baslik + (sayi != null ? ' <span class="grup-sayi">' + sayi + '</span>' : '') + '</th></tr>';
+  }
+
   function listeGoster() {
     var s = durum.sorgu.trim();
-    var html = '';
+    var govdeler = '';
+    var ust = '';
     if (s) {
       var sonuc = ara(s);
       if (!sonuc.length) {
-        html = '<div class="bos"><strong>Bu test listede yok</strong>“' + esc(s) + '” için sonuç bulunamadı' +
-          (durum.cihaz ? ' (' + esc(durum.cihaz) + ' filtresi açık)' : '') + '.</div>';
-      } else {
-        html = '<p class="ozet">' + sonuc.length + ' sonuç</p><ul class="liste">' + sonuc.map(satir).join('') + '</ul>';
+        icerik.innerHTML = '<div class="sayfa"><div class="bos">' + ikon('ara', 'bos-ikon') + '<strong>Bu test listede yok</strong><span>“' + esc(s) + '” için sonuç bulunamadı' +
+          (durum.cihaz ? ' (' + esc(durum.cihaz) + ' filtresi açık)' : '') + '. Kısa ad, Türkçe ad ya da ACN kodu ile deneyin.</span></div></div>';
+        return;
       }
+      ust = '<div class="liste-ust"><h1 class="liste-baslik">Arama sonuçları</h1><span class="liste-sayi">' + sonuc.length + ' sonuç</span></div>';
+      govdeler = '<tbody>' + kullaniciSiralamasi(sonuc).map(tabloSatiri).join('') + '</tbody>';
     } else {
-      var hepsi = sirala(filtrele(durum.testler));
+      var hepsi = kullaniciSiralamasi(sirala(filtrele(durum.testler)));
       var fav = hepsi.filter(function (t) { return favoriMi(t.id); });
-      html += '<p class="ozet">' + durum.testler.length + ' test · Son güncelleme: ' + esc(tarihYaz(durum.meta.sonGuncelleme)) + '</p>';
-      if (fav.length) {
-        html += '<h2 class="bolum-baslik">★ Favoriler</h2><ul class="liste">' + fav.map(satir).join('') + '</ul>';
+      ust = '<div class="liste-ust"><h1 class="liste-baslik">Testler' + (durum.cihaz ? ' · cobas ' + esc(durum.cihaz) : '') + '</h1>' +
+        '<span class="liste-sayi">' + hepsi.length + ' test</span></div>';
+      if (!hepsi.length) {
+        icerik.innerHTML = '<div class="sayfa">' + ust + '<div class="bos"><strong>Bu cihaz için test yok</strong></div></div>';
+        return;
       }
-      html += '<h2 class="bolum-baslik">Tüm testler' + (durum.cihaz ? ' · ' + esc(durum.cihaz) : '') + ' (' + hepsi.length + ')</h2>';
-      html += hepsi.length ? '<ul class="liste">' + hepsi.map(satir).join('') + '</ul>' : '<div class="bos">Bu cihaz için test yok.</div>';
+      if (fav.length) govdeler += '<tbody class="fav-govde">' + grupSatiri(ikon('yildiz', 'grup-ikon') + 'Favoriler', fav.length) + fav.map(tabloSatiri).join('') + '</tbody>';
+      govdeler += '<tbody>' + (fav.length ? grupSatiri('Tüm testler', hepsi.length) : '') + hepsi.map(tabloSatiri).join('') + '</tbody>';
     }
-    icerik.innerHTML = html;
+    icerik.innerHTML = '<div class="sayfa">' + ust +
+      '<div class="tablo-cerceve"><table class="ana-tablo">' + tabloBasligi() + govdeler + '</table></div>' +
+      '<p class="tablo-not"><span class="dipnot">*</span> Ek koşul var (örn. santrifüj sonrası); ayrıntısı test sayfasında. “–” method sheet\'te belirtilmemiş demektir.</p></div>';
   }
 
-  // ---------------------------------------------------------------- kart
-  var GRUPLAR = [
-    { k: 'oda', ad: 'Oda sıcaklığı' },
-    { k: 'buzdolabi', ad: '2–8 °C' },
-    { k: 'dondurucu', ad: '−20 °C' }
-  ];
-
+  // ---------------------------------------------------------------- detay
   function stabiliteTablosu(t) {
     var st = t.stabilite || [];
-    if (!st.length) return '<p class="yok">' + BELIRTILMEMIS + '</p>';
-    var tipler = (t.numuneTipleri || []).slice();
-    st.forEach(function (s) { if (tipler.indexOf(s.numuneTipi) === -1) tipler.push(s.numuneTipi); });
+    if (!st.length) return '<p class="soluk">' + BELIRTILMEMIS + '</p>';
+    var tipler = tipListesi(t);
     var sutunlar = GRUPLAR.slice();
     st.forEach(function (s) {
       if (s.grup === 'diger' || !GRUPLAR.some(function (g) { return g.k === s.grup; })) {
@@ -219,21 +345,21 @@
     function anahtarBul(s) {
       return GRUPLAR.some(function (g) { return g.k === s.grup; }) ? s.grup : 'diger:' + s.sicaklik;
     }
-    var h = '<div class="tablo-kap"><table class="stab"><thead><tr><th scope="col">Numune</th>';
+    var h = '<div class="tablo-kap"><table class="veri-tablo stab"><thead><tr><th scope="col">Numune</th>';
     sutunlar.forEach(function (c) { h += '<th scope="col">' + esc(c.ad) + '</th>'; });
     h += '</tr></thead><tbody>';
     tipler.forEach(function (tip) {
       h += '<tr><th scope="row">' + esc(tip) + '</th>';
       sutunlar.forEach(function (c) {
         var hucre = st.filter(function (s) { return s.numuneTipi === tip && anahtarBul(s) === c.k; });
-        if (!hucre.length) { h += '<td><span class="yok">Belirtilmemiş</span></td>'; return; }
+        if (!hucre.length) { h += '<td><span class="soluk">Belirtilmemiş</span></td>'; return; }
         h += '<td>' + hucre.map(function (s) {
           var alt = [];
           if (c.k.indexOf('diger:') !== 0 && s.sicaklik && normal(s.sicaklik) !== normal(c.ad)) alt.push(s.sicaklik);
           if (s.kosul) alt.push(s.kosul);
           return '<span class="sure">' + esc(s.sure || 'Belirtilmemiş') + '</span>' +
             (alt.length ? '<span class="kosul">' + esc(alt.join(' · ')) + '</span>' : '');
-        }).join('<br>') + '</td>';
+        }).join('') + '</td>';
       });
       h += '</tr>';
     });
@@ -244,16 +370,16 @@
 
   function limitSatiri(o, harf, etiket) {
     var h = '<div class="hil-satir">';
-    if (etiket) h += '<div class="hil-alt"><b>' + esc(etiket) + '</b></div>';
+    if (etiket) h += '<div class="hil-etiket">' + esc(etiket) + '</div>';
     if (o.indexLimit != null) {
-      h += '<div class="hil-deger">' + harf + ' index ≤ ' + sayi(o.indexLimit) + '</div>';
+      h += '<div class="hil-deger">' + harf + ' index ≤ <b>' + sayi(o.indexLimit) + '</b></div>';
       if (o.yaklasikKonsantrasyon) {
         var y = o.yaklasikKonsantrasyon;
         h += '<div class="hil-alt">yaklaşık ' + sayi(y.deger) + ' ' + esc(y.birim) + (y.madde ? ' ' + esc(y.madde) : '') + '</div>';
       }
     } else if (o.konsantrasyonLimit) {
       var k = o.konsantrasyonLimit;
-      h += '<div class="hil-deger">' + (k.madde ? esc(k.madde) + ' ' : '') + '≤ ' + sayi(k.deger) + ' ' + esc(k.birim) + '</div>';
+      h += '<div class="hil-deger">' + (k.madde ? esc(k.madde) + ' ' : '') + '≤ <b>' + sayi(k.deger) + '</b> ' + esc(k.birim) + '</div>';
     } else {
       h += '<div class="hil-alt">' + BELIRTILMEMIS + '</div>';
     }
@@ -266,7 +392,7 @@
     var yasak = o.durum === 'yasak' || (alan === 'hemoliz' && t.hemolizYasak);
     var h = '<div class="hil-kutu' + (yasak ? ' yasak' : '') + '"><div class="hil-ad"><span>' + ad[0] + '</span><span class="hil-harf">' + ad[1] + '</span></div>';
     if (yasak) {
-      h += '<div class="hil-deger">⛔ ' + ad[2] + '</div>';
+      h += '<div class="hil-deger yasak-yazi">' + ikon('yasak') + ad[2] + '</div>';
     } else if (o.durum === 'belirtilmemis' || o.durum == null) {
       h += '<div class="hil-alt">' + BELIRTILMEMIS + '</div>';
     } else if (o.konjuge || o.ankonjuge) {
@@ -280,16 +406,20 @@
     return h + '</div>';
   }
 
+  function bolum(baslik, ic, sinif) {
+    return '<section class="panel' + (sinif ? ' ' + sinif : '') + '"><h2 class="panel-baslik">' + baslik + '</h2>' + ic + '</section>';
+  }
+
   function biotinKutusu(t) {
     if (t.cihaz !== 'e 801') return '';
     var b = t.biotin;
     var ic;
-    if (!b || !b.limit) ic = '<p class="yok" style="margin:0">' + BELIRTILMEMIS + '</p>';
+    if (!b || !b.limit) ic = '<p class="soluk">' + BELIRTILMEMIS + '</p>';
     else {
-      ic = '<p style="margin:0"><b>Biotin ≤ ' + sayi(b.limit.deger) + ' ' + esc(b.limit.birim) + '</b> düzeyine kadar anlamlı interferans yok.</p>';
-      ic += '<p style="margin:6px 0 0">' + (b.beklemeSuresi ? 'Bekleme: ' + esc(b.beklemeSuresi) : '<span class="yok">Bekleme süresi ' + BELIRTILMEMIS.toLowerCase().replace("method sheet'te", "method sheet'te") + '</span>') + '</p>';
+      ic = '<p class="biotin-limit">Biotin ≤ <b>' + sayi(b.limit.deger) + ' ' + esc(b.limit.birim) + '</b> düzeyine kadar anlamlı interferans yok.</p>';
+      ic += '<p class="biotin-bekleme">' + (b.beklemeSuresi ? '<span class="soluk">Bekleme:</span> ' + esc(b.beklemeSuresi) : '<span class="soluk">Bekleme süresi method sheet\'te belirtilmemiş</span>') + '</p>';
     }
-    return '<section class="kart-bolum"><h3>Biotin</h3><div class="uyari-kutu biotin">' + ic + '</div></section>';
+    return bolum(ikon('hap', 'baslik-ikon') + 'Biotin', ic);
   }
 
   function labNotlariKutusu(t) {
@@ -297,19 +427,27 @@
       return normal(x.kisaAd) === normal(t.kisaAd) && (!x.cihaz || x.cihaz === t.cihaz);
     });
     if (!n.length) return '';
-    return '<section class="kart-bolum lab-notu"><h3>Lab notu</h3>' + n.map(function (x) {
-      return '<p>' + esc(x.not) + (x.tarih ? ' <small>(' + esc(tarihYaz(x.tarih)) + ')</small>' : '') + '</p>';
+    return '<section class="lab-notu"><h2 class="lab-notu-baslik">' + ikon('not', 'baslik-ikon') + 'Lab notu <span>Laboratuvarın kendi kuralı, Roche bilgisi değildir</span></h2>' + n.map(function (x) {
+      return '<p>' + esc(x.not) + (x.tarih ? ' <small>' + esc(tarihYaz(x.tarih)) + '</small>' : '') + '</p>';
     }).join('') + '</section>';
   }
 
-  function kaynakSatiri(t) {
+  function kaynakKutusu(t) {
     var k = t.kaynak || {};
-    if (t.ornek) return '<p class="kaynak">Kaynak: ÖRNEK VERİ, gerçek bir method sheet\'e dayanmıyor.</p>';
-    var p = [];
-    if (k.versiyon) p.push(k.versiyon);
-    if (k.tarih) p.push(k.tarih);
-    if (k.sayfa) p.push('s. ' + k.sayfa);
-    return '<p class="kaynak">Kaynak: Method sheet ' + esc(p.join(', ')) + (k.dosya ? ' <span>(' + esc(k.dosya) + ')</span>' : '') + '</p>';
+    var satirlar = [];
+    if (t.ornek) {
+      satirlar.push(['Kaynak', 'Örnek veri, gerçek bir method sheet\'e dayanmıyor']);
+    } else {
+      satirlar.push(['Method sheet', esc(k.versiyon || '–')]);
+      satirlar.push(['Tarih', esc(k.tarih || '–')]);
+      satirlar.push(['Sayfa', k.sayfa ? esc(k.sayfa) : '–']);
+      if (k.dosya) satirlar.push(['Dosya', '<span class="dosya">' + esc(k.dosya) + '</span>']);
+    }
+    var h = '<dl class="kaynak-liste">' + satirlar.map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>';
+    h += t.dogrulandi
+      ? '<p class="durum-etiket uygun">' + ikon('uygun') + 'Lab tarafından doğrulandı</p>'
+      : '<p class="durum-etiket dogrulanmadi">' + ikon('uyari') + 'Lab tarafından henüz doğrulanmadı</p>';
+    return bolum(ikon('belge', 'baslik-ikon') + 'Kaynak', h);
   }
 
   var ORJ_AD = { stabilite: 'Stabilite', hemoliz: 'Hemoliz', lipemi: 'Lipemi', ikter: 'İkter', biotin: 'Biotin', diger: 'Diğer' };
@@ -317,46 +455,45 @@
     var o = t.orijinalMetin || {};
     var bloklar = Object.keys(o).filter(function (k) { return !bos(o[k]); });
     if (!bloklar.length) return '';
-    return '<details class="orijinal"><summary>Orijinal metni göster</summary>' + bloklar.map(function (k) {
+    return '<details class="orijinal"><summary>' + ikon('sag', 'acilir-ikon') + 'Orijinal metni göster <span>Method sheet\'teki İngilizce cümleler</span></summary>' + bloklar.map(function (k) {
       var v = Array.isArray(o[k]) ? o[k].join('\n\n') : o[k];
       return '<div class="orijinal-blok" lang="en"><b>' + esc(ORJ_AD[k] || k) + '</b><p>' + esc(v) + '</p></div>';
     }).join('') + '</details>';
   }
 
   function kontrolFormu(t) {
-    return '<section class="kart-bolum"><h3>Bu numune kabul edilir mi?</h3><form class="kontrol" data-kontrol="' + esc(t.id) + '" autocomplete="off" onsubmit="return false">' +
+    return '<section class="panel kontrol-panel"><h2 class="panel-baslik">Bu numune kabul edilir mi?</h2>' +
+      '<p class="panel-aciklama">Cihazın verdiği serum index değerlerini girin.</p>' +
+      '<form class="kontrol" data-kontrol="' + esc(t.id) + '" autocomplete="off" onsubmit="return false">' +
       '<div class="kontrol-girdiler">' +
       ['H', 'L', 'I'].map(function (h) {
-        return '<label>' + h + ' index<input name="' + h + '" inputmode="decimal" enterkeyhint="done" placeholder="–" aria-label="' + h + ' index değeri"></label>';
+        return '<label><span>' + h + ' index</span><input name="' + h + '" inputmode="decimal" enterkeyhint="done" placeholder="–" aria-label="' + h + ' index değeri"></label>';
       }).join('') +
       '</div><div class="sonuclar" aria-live="polite"></div>' +
-      '<p class="nihai">Bu kontrol yalnızca yardımcıdır. Nihai karar laboratuvar sorumlusunundur.</p></form></section>';
+      '<p class="nihai">' + ikon('bilgi') + 'Bu kontrol yalnızca yardımcıdır. Nihai karar laboratuvar sorumlusunundur.</p></form></section>';
   }
 
   function kartGoster(t) {
-    var h = '<button type="button" class="btn geri" data-geri>← Listeye dön</button>';
-    h += '<article class="kart ' + cihazSinif(t.cihaz) + '">';
-    if (t.hemolizYasak) h += '<div class="yasak-bant" role="alert"><span class="ikon">⛔</span><span>Hemolizli numune kullanılmamalı</span></div>';
-    h += '<div class="kart-ust"><div class="kart-ust-yazi"><h1 class="kart-kisa">' + esc(t.kisaAd) + ' ' + rozet(t.cihaz) +
-      (t.ornek ? ' <span class="rozet rozet-ornek">ÖRNEK VERİ</span>' : '') + '</h1>' +
-      '<p class="kart-tam">' + esc(t.tamAd) + '</p>' +
-      '<div class="kart-bilgi"><span>Numune: <b>' + esc(bos(t.numuneTipleri) ? BELIRTILMEMIS : t.numuneTipleri.join(', ')) + '</b></span>' +
-      (t.acn ? '<span>ACN: <b>' + esc(t.acn) + '</b></span>' : '') + '</div></div>' + yildizBtn(t) + '</div>';
-    if (!t.dogrulandi) h += '<span class="dogrulanmadi">⚠ Lab tarafından henüz doğrulanmadı</span>';
-    h += '<div class="kart-govde">';
+    var tipler = t.numuneTipleri || [];
+    var h = '<div class="sayfa detay ' + cihazSinif(t.cihaz) + '">';
+    h += '<div class="detay-arac"><button type="button" class="metin-btn" data-geri>' + ikon('geri') + 'Test listesi</button>' +
+      '<div class="detay-arac-sag">' + yildizBtn(t) + '<button type="button" class="metin-btn" data-yazdir>' + ikon('yazici') + 'Yazdır</button></div></div>';
+    h += '<header class="detay-baslik"><div class="detay-ad"><h1>' + esc(t.kisaAd) + '</h1>' + rozet(t.cihaz) + '</div>' +
+      '<p class="detay-tam">' + esc(t.tamAd) + '</p>' +
+      '<dl class="detay-bilgi"><div><dt>Numune</dt><dd>' + esc(bos(tipler) ? BELIRTILMEMIS : tipler.join(', ')) + '</dd></div>' +
+      '<div><dt>ACN</dt><dd>' + (t.acn ? esc(t.acn) : '<span class="soluk">–</span>') + '</dd></div>' +
+      '<div><dt>Cihaz</dt><dd>cobas ' + esc(t.cihaz) + '</dd></div></dl></header>';
+    if (t.hemolizYasak) h += '<div class="yasak-bant" role="alert">' + ikon('yasak') + '<div><b>Hemolizli numune kullanılmamalı</b><span>Method sheet bu test için hemolizli numuneyi kabul etmiyor.</span></div></div>';
+    h += '<div class="detay-izgara"><div class="detay-ana">';
     h += labNotlariKutusu(t);
-    h += '<section class="kart-bolum"><h3>Stabilite</h3>' + stabiliteTablosu(t) + '</section>';
-    h += '<section class="kart-bolum"><h3>Hemoliz · Lipemi · İkter</h3><div class="hil">' +
-      hilKutusu(t, 'hemoliz') + hilKutusu(t, 'lipemi') + hilKutusu(t, 'ikter') + '</div></section>';
+    h += bolum('Stabilite', stabiliteTablosu(t), 'panel-stab');
+    h += bolum('Hemoliz · Lipemi · İkter', '<div class="hil">' + hilKutusu(t, 'hemoliz') + hilKutusu(t, 'lipemi') + hilKutusu(t, 'ikter') + '</div>', 'panel-hil');
     h += biotinKutusu(t);
     if (!bos(t.digerNotlar)) {
-      h += '<section class="kart-bolum"><h3>Diğer numune notları</h3><div class="uyari-kutu"><ul>' +
-        t.digerNotlar.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div></section>';
+      h += bolum('Diğer numune notları', '<ul class="not-liste">' + t.digerNotlar.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>');
     }
-    h += kontrolFormu(t);
-    h += '<section class="kart-bolum">' + kaynakSatiri(t) + orijinalMetin(t) + '</section>';
-    h += '<div class="kart-alt"><button type="button" class="btn" data-yazdir>Bu kartı yazdır</button></div>';
-    h += '</div></article>';
+    h += orijinalMetin(t);
+    h += '</div><aside class="detay-yan">' + kontrolFormu(t) + kaynakKutusu(t) + '</aside></div></div>';
     icerik.innerHTML = h;
     window.scrollTo(0, 0);
   }
@@ -421,6 +558,7 @@
   }
 
   var DURUM_YAZI = { uygun: 'Uygun', asildi: 'Limit aşıldı', lab: 'Lab değerlendirmeli' };
+  var DURUM_IKON = { uygun: 'uygun', asildi: 'asildi', lab: 'bilgi' };
   function kontrolGuncelle(form) {
     var t = bulId(form.getAttribute('data-kontrol'));
     if (!t) return;
@@ -432,7 +570,7 @@
       if (g === null) { cikti += '<div class="sonuc"><div class="sonuc-ust"><span class="sonuc-ad">' + p[0] + ' index</span></div><div class="sonuc-aciklama">Geçerli bir sayı girin (örn. 25).</div></div>'; return; }
       var r = degerlendir(t, p[1], g);
       cikti += '<div class="sonuc ' + r.s + '"><div class="sonuc-ust"><span class="sonuc-ad">' + HIL_AD[p[1]][0] + ' (' + p[0] + ')</span>' +
-        '<span class="durum ' + r.s + '">' + DURUM_YAZI[r.s] + '</span></div>' +
+        '<span class="durum-etiket ' + r.s + '">' + ikon(DURUM_IKON[r.s]) + DURUM_YAZI[r.s] + '</span></div>' +
         (r.d ? '<div class="donusum">' + esc(r.d) + '</div>' : '') +
         '<div class="sonuc-aciklama">' + esc(r.a) + '</div></div>';
     });
@@ -449,46 +587,50 @@
     }
     if (o.indexLimit != null) return harf + ' ≤ ' + sayi(o.indexLimit);
     if (o.konsantrasyonLimit) return '≤ ' + sayi(o.konsantrasyonLimit.deger) + ' ' + esc(o.konsantrasyonLimit.birim);
-    return '<span class="yok">–</span>';
+    return '<span class="soluk">–</span>';
   }
   function duvarGoster() {
-    var h = '<button type="button" class="btn geri" data-geri>← Listeye dön</button>';
-    h += '<div class="duvar"><h2>Tüm testler: numune stabilitesi ve HIL limitleri</h2>' +
-      '<p class="ozet">' + durum.testler.length + ' test · Son güncelleme: ' + esc(tarihYaz(durum.meta.sonGuncelleme)) +
-      ' · “–” method sheet\'te belirtilmemiş demektir.</p>' +
-      '<div class="kart-alt ozet-ekran" style="margin:0 0 16px"><button type="button" class="btn" data-yazdir>Duvar tablosunu yazdır (A4)</button></div>';
+    var h = '<div class="sayfa duvar">';
+    h += '<div class="detay-arac"><button type="button" class="metin-btn" data-geri>' + ikon('geri') + 'Test listesi</button>' +
+      '<div class="detay-arac-sag"><button type="button" class="metin-btn birincil" data-yazdir>' + ikon('yazici') + 'Yazdır (A4)</button></div></div>';
+    h += '<div class="liste-ust"><h1 class="liste-baslik">Numune stabilitesi ve HIL limitleri</h1><span class="liste-sayi">' + durum.testler.length +
+      ' test · Son güncelleme: ' + esc(tarihYaz(durum.meta.sonGuncelleme)) + '</span></div>' +
+      '<p class="tablo-not">“–” method sheet\'te belirtilmemiş demektir. * Lab tarafından henüz doğrulanmadı.' +
+      (durum.meta.ornekVeri ? ' <b>ÖRNEK VERİ: değerler uydurmadır.</b>' : '') + '</p>';
     ['c 502', 'e 801'].forEach(function (c) {
       if (durum.cihaz && durum.cihaz !== c) return;
       var liste = sirala(durum.testler.filter(function (t) { return t.cihaz === c; }));
       if (!liste.length) return;
-      h += '<section class="duvar-cihaz ' + cihazSinif(c) + '"><h3>cobas ' + esc(c) + '</h3><div class="tablo-kap duvar-tablo-kap"><table class="duvar-tablo"><thead><tr>' +
-        '<th>Test</th><th>Numune</th><th>Oda sıc.</th><th>2–8 °C</th><th>−20 °C</th><th>Diğer</th><th>H</th><th>L</th><th>I</th></tr></thead><tbody>';
+      h += '<section class="duvar-cihaz ' + cihazSinif(c) + '"><h2 class="duvar-cihaz-baslik">cobas ' + esc(c) + ' ' + rozet(c) + '</h2>' +
+        '<div class="tablo-kap"><table class="veri-tablo duvar-tablo"><thead><tr>' +
+        '<th>Test</th><th>Numune</th><th>Oda sıc.</th><th>2–8 °C</th><th>−20 °C</th><th>Diğer</th><th>H</th><th>L</th><th>I</th></tr></thead>';
       liste.forEach(function (t) {
-        var tipler = (t.numuneTipleri || []).slice();
-        (t.stabilite || []).forEach(function (s) { if (tipler.indexOf(s.numuneTipi) === -1) tipler.push(s.numuneTipi); });
+        var tipler = tipListesi(t);
         if (!tipler.length) tipler = ['–'];
+        h += '<tbody class="duvar-test">';
         tipler.forEach(function (tip, i) {
           function hucre(grup) {
             var x = (t.stabilite || []).filter(function (s) {
               return s.numuneTipi === tip && (grup === 'diger' ? GRUPLAR.every(function (g) { return g.k !== s.grup; }) : s.grup === grup);
             });
-            if (!x.length) return '<td><span class="yok">–</span></td>';
-            return '<td>' + x.map(function (s) { return esc(s.sure) + (grup === 'diger' ? ' (' + esc(s.sicaklik) + ')' : ''); }).join('<br>') + '</td>';
+            if (!x.length) return '<td><span class="soluk">–</span></td>';
+            return '<td class="sayi">' + x.map(function (s) { return esc(s.sure) + (grup === 'diger' ? ' (' + esc(s.sicaklik) + ')' : ''); }).join('<br>') + '</td>';
           }
           h += '<tr>';
           if (i === 0) {
-            h += '<th rowspan="' + tipler.length + '">' + esc(t.kisaAd) + (t.ornek ? ' <small>(ÖRNEK)</small>' : '') + (t.dogrulandi ? '' : ' <small>*</small>') + '</th>';
+            h += '<th rowspan="' + tipler.length + '" scope="rowgroup">' + esc(t.kisaAd) + (t.dogrulandi ? '' : ' <small>*</small>') + '</th>';
           }
           h += '<td>' + esc(tip) + '</td>' + hucre('oda') + hucre('buzdolabi') + hucre('dondurucu') + hucre('diger');
           if (i === 0) {
-            ['hemoliz', 'lipemi', 'ikter'].forEach(function (a) { h += '<td rowspan="' + tipler.length + '">' + hilKisa(t, a) + '</td>'; });
+            ['hemoliz', 'lipemi', 'ikter'].forEach(function (a) { h += '<td class="sayi" rowspan="' + tipler.length + '">' + hilKisa(t, a) + '</td>'; });
           }
           h += '</tr>';
         });
+        h += '</tbody>';
       });
-      h += '</tbody></table></div></section>';
+      h += '</table></div></section>';
     });
-    h += '<p class="ozet">* Lab tarafından henüz doğrulanmadı.</p></div>';
+    h += '</div>';
     icerik.innerHTML = h;
     window.scrollTo(0, 0);
   }
@@ -500,27 +642,35 @@
   }
   function yonlendir() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    document.body.classList.remove('gorunum-detay', 'gorunum-duvar');
     if (h.indexOf('t/') === 0) {
       var t = bulId(h.slice(2));
-      if (t) { kartGoster(t); return; }
+      if (t) { document.body.classList.add('gorunum-detay'); kartGoster(t); return; }
     }
-    if (h === 'duvar') { duvarGoster(); return; }
+    if (h === 'duvar') { document.body.classList.add('gorunum-duvar'); duvarGoster(); return; }
     listeGoster();
   }
   function ac(id) { location.hash = 't/' + encodeURIComponent(id); }
   function listeyeDon() {
     if (location.hash) history.pushState(null, '', location.pathname + location.search);
-    listeGoster();
+    yonlendir();
   }
 
   // ---------------------------------------------------------------- olaylar
+  $('.arama-ikon').innerHTML = ikon('ara');
+  $('#arama-temizle').innerHTML = ikon('kapat');
+  $('#duvar-btn').innerHTML = ikon('tablo');
+  document.querySelectorAll('.bant-ikon').forEach(function (el, i) { el.innerHTML = ikon(i === 0 ? 'uyari' : 'cevrimdisi'); });
+
   var zamanlayici;
   arama.addEventListener('input', function () {
     durum.sorgu = arama.value;
     $('#arama-temizle').hidden = !arama.value;
+    document.body.classList.toggle('arama-dolu', !!arama.value);
     clearTimeout(zamanlayici);
     zamanlayici = setTimeout(function () {
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      document.body.classList.remove('gorunum-detay', 'gorunum-duvar');
       listeGoster();
     }, 60);
   });
@@ -537,34 +687,60 @@
   });
   function aramayiTemizle() {
     arama.value = ''; durum.sorgu = ''; $('#arama-temizle').hidden = true;
+    document.body.classList.remove('arama-dolu');
     listeyeDon(); arama.focus();
   }
   $('#arama-temizle').addEventListener('click', aramayiTemizle);
 
-  document.querySelectorAll('.filtre-btn').forEach(function (b) {
+  // "/" tuşu aramaya odaklar (yazı alanındayken değil)
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+    e.preventDefault();
+    arama.focus();
+    arama.select();
+  });
+
+  document.querySelectorAll('.segment-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       durum.cihaz = b.getAttribute('data-cihaz');
-      document.querySelectorAll('.filtre-btn').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+      document.querySelectorAll('.segment-btn').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
       if (location.hash.indexOf('#t/') === 0) listeyeDon(); else yonlendir();
     });
   });
 
   icerik.addEventListener('click', function (e) {
     var el = e.target.closest('button');
-    if (!el) return;
-    if (el.hasAttribute('data-favori')) {
-      favoriDegistir(el.getAttribute('data-favori'));
-      var f = favoriMi(el.getAttribute('data-favori'));
-      if (location.hash.indexOf('#t/') === 0) {
-        el.setAttribute('aria-pressed', f); el.textContent = f ? '★' : '☆';
-        el.setAttribute('aria-label', f ? 'Favorilerden çıkar' : 'Favorilere ekle');
-      } else listeGoster();
-    } else if (el.hasAttribute('data-ac')) {
-      ac(el.getAttribute('data-ac'));
-    } else if (el.hasAttribute('data-geri')) {
-      listeyeDon();
-    } else if (el.hasAttribute('data-yazdir')) {
-      window.print();
+    if (el) {
+      if (el.hasAttribute('data-favori')) {
+        var id = el.getAttribute('data-favori');
+        favoriDegistir(id);
+        if (location.hash.indexOf('#t/') === 0) {
+          var f = favoriMi(id);
+          el.setAttribute('aria-pressed', f);
+          el.setAttribute('aria-label', f ? 'Favorilerden çıkar' : 'Favorilere ekle');
+          el.setAttribute('title', f ? 'Favorilerden çıkar' : 'Favorilere ekle');
+        } else listeGoster();
+      } else if (el.hasAttribute('data-sirala')) {
+        var k = el.getAttribute('data-sirala');
+        var s = durum.siralama;
+        if (s.k !== k) { s.k = k; s.yon = 1; } else if (s.yon === 1) { s.yon = -1; } else { s.k = ''; s.yon = 1; }
+        listeGoster();
+        var yeni = icerik.querySelector('[data-sirala="' + k + '"]');
+        if (yeni) yeni.focus();
+      } else if (el.hasAttribute('data-geri')) {
+        listeyeDon();
+      } else if (el.hasAttribute('data-yazdir')) {
+        window.print();
+      }
+      return;
+    }
+    if (e.target.closest('a[data-ac]')) return; // bağlantı kendi işini yapar
+    var tr = e.target.closest('tr[data-satir]');
+    if (tr) {
+      var secim = window.getSelection && String(window.getSelection());
+      if (!secim) ac(tr.getAttribute('data-satir'));
     }
   });
   icerik.addEventListener('keydown', function (e) {
@@ -597,8 +773,8 @@
   function temaEtiketi() {
     var koyu = document.documentElement.dataset.tema === 'koyu';
     temaBtn.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', koyu ? '#111418' : '#f6f8fa');
+    temaBtn.setAttribute('title', koyu ? 'Açık tema' : 'Koyu tema');
+    temaBtn.innerHTML = ikon(koyu ? 'gunes' : 'ay');
   }
   temaBtn.addEventListener('click', function () {
     var koyu = document.documentElement.dataset.tema !== 'koyu';
@@ -607,6 +783,12 @@
     temaEtiketi();
   });
   temaEtiketi();
+
+  // Sabit başlık yüksekliği: tablo başlığı ve yan panel bunun altında yapışır
+  var ustBar = $('.ust');
+  function ustYukseklik() { document.documentElement.style.setProperty('--ust-yukseklik', ustBar.offsetHeight + 'px'); }
+  window.addEventListener('resize', ustYukseklik);
+  ustYukseklik();
 
   // Çevrimdışı bandı
   function agDurumu() { $('#cevrimdisi-bant').hidden = navigator.onLine !== false; }
@@ -636,11 +818,12 @@
     durum.gruplar = s[2].gruplar || [];
     dizinOlustur();
     $('#son-guncelleme').textContent = tarihYaz(durum.meta.sonGuncelleme);
+    $('#test-sayisi').textContent = durum.testler.length;
     $('#ornek-bant').hidden = !(durum.meta.ornekVeri || durum.testler.some(function (t) { return t.ornek; }));
     yonlendir();
   }).catch(function (e) {
     console.error(e);
-    icerik.innerHTML = '<div class="bos"><strong>Veri yüklenemedi</strong>Sayfayı yenileyin. Sorun sürerse internet bağlantısını kontrol edin.</div>';
+    icerik.innerHTML = '<div class="sayfa"><div class="bos"><strong>Veri yüklenemedi</strong><span>Sayfayı yenileyin. Sorun sürerse internet bağlantısını kontrol edin.</span></div></div>';
   });
 
   if ('serviceWorker' in navigator) {

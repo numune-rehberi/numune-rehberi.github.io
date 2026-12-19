@@ -1,7 +1,7 @@
 {
   "aciklama": "Aramada kullanılacak ek adlar. Her grupta 'adlar' kullanıcının yazabileceği isimlerdir. 'eslesir' ise testin kısa adında (kisaAd) veya tam adında (tamAd) geçen bir parçadır; büyük/küçük harf fark etmez. Bir testin kısa adı ya da tam adı 'eslesir' listesindeki parçalardan birini içeriyorsa, 'adlar' o teste de bağlanır. Yeni ad eklemek için uygun grubun 'adlar' listesine ekleyin.",
   "gruplar": [
-    { "adlar": ["örnek", "deneme", "uydurma"], "eslesir": ["ÖRNEK VERİ"] },
+    { "adlar": ["örnek", "deneme", "uydurma"], "eslesir": ["örneği"] },
 
     { "adlar": ["ALT", "SGPT", "GPT", "alanin aminotransferaz"], "eslesir": ["Alanine Aminotransferase"] },
     { "adlar": ["AST", "SGOT", "GOT", "aspartat aminotransferaz"], "eslesir": ["Aspartate Aminotransferase"] },

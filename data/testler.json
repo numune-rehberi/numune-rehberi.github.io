@@ -2,35 +2,107 @@
   "meta": {
     "ornekVeri": true,
     "sonGuncelleme": "2026-12-19",
-    "aciklama": "ÖRNEK VERİ. Bu dosyadaki tüm kayıtlar uydurmadır ve yalnızca sitenin görünümünü denemek içindir. Gerçek veri Roche method sheet PDF'lerinden çıkarılınca bu dosya tamamen değiştirilecek."
+    "aciklama": "ÖRNEK VERİ. Bu dosyadaki tüm test adları ve değerler uydurmadır ve yalnızca sitenin görünümünü denemek içindir. Gerçek veri Roche method sheet PDF'lerinden çıkarılınca bu dosya tamamen değiştirilecek."
   },
   "testler": [
     {
-      "id": "ORNEKA-c502",
+      "id": "TESTA-c502",
       "ornek": true,
-      "kisaAd": "ORNEKA",
-      "tamAd": "ÖRNEK VERİ – Uydurma Test A",
+      "kisaAd": "TESTA",
+      "tamAd": "Test A — Klinik kimya örneği",
       "cihaz": "c 502",
       "acn": "9001",
-      "numuneTipleri": ["Serum", "Li-heparin plazma"],
+      "numuneTipleri": [
+        "Serum",
+        "Li-heparin plazma"
+      ],
       "stabilite": [
-        { "numuneTipi": "Serum", "sicaklik": "15–25 °C", "grup": "oda", "sure": "1 gün", "kosul": "ÖRNEK" },
-        { "numuneTipi": "Serum", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "2 gün", "kosul": "" },
-        { "numuneTipi": "Serum", "sicaklik": "−20 °C", "grup": "dondurucu", "sure": "3 ay", "kosul": "Bir kez dondurulabilir (ÖRNEK)" },
-        { "numuneTipi": "Li-heparin plazma", "sicaklik": "15–25 °C", "grup": "oda", "sure": "4 saat", "kosul": "" },
-        { "numuneTipi": "Li-heparin plazma", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "1 gün", "kosul": "" }
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "15–25 °C",
+          "grup": "oda",
+          "sure": "1 gün",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "2 gün",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "−20 °C",
+          "grup": "dondurucu",
+          "sure": "3 ay",
+          "kosul": "Bir kez dondurulabilir"
+        },
+        {
+          "numuneTipi": "Li-heparin plazma",
+          "sicaklik": "15–25 °C",
+          "grup": "oda",
+          "sure": "4 saat",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "Li-heparin plazma",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "1 gün",
+          "kosul": ""
+        }
       ],
       "hemolizYasak": false,
-      "hemoliz": { "durum": "limit", "indexLimit": 111, "yaklasikKonsantrasyon": { "deger": 111, "birim": "mg/dL", "madde": "hemoglobin" }, "etkiYonu": "" },
-      "lipemi": { "durum": "limit", "indexLimit": 222, "yaklasikKonsantrasyon": { "deger": 222, "birim": "mg/dL", "madde": "Intralipid" }, "etkiYonu": "" },
+      "hemoliz": {
+        "durum": "limit",
+        "indexLimit": 111,
+        "yaklasikKonsantrasyon": {
+          "deger": 111,
+          "birim": "mg/dL",
+          "madde": "hemoglobin"
+        },
+        "etkiYonu": ""
+      },
+      "lipemi": {
+        "durum": "limit",
+        "indexLimit": 222,
+        "yaklasikKonsantrasyon": {
+          "deger": 222,
+          "birim": "mg/dL",
+          "madde": "Intralipid"
+        },
+        "etkiYonu": ""
+      },
       "ikter": {
         "durum": "limit",
-        "konjuge": { "indexLimit": 33, "yaklasikKonsantrasyon": { "deger": 33, "birim": "mg/dL", "madde": "konjuge bilirubin" } },
-        "ankonjuge": { "indexLimit": 44, "yaklasikKonsantrasyon": { "deger": 44, "birim": "mg/dL", "madde": "ankonjuge bilirubin" } }
+        "konjuge": {
+          "indexLimit": 33,
+          "yaklasikKonsantrasyon": {
+            "deger": 33,
+            "birim": "mg/dL",
+            "madde": "konjuge bilirubin"
+          }
+        },
+        "ankonjuge": {
+          "indexLimit": 44,
+          "yaklasikKonsantrasyon": {
+            "deger": 44,
+            "birim": "mg/dL",
+            "madde": "ankonjuge bilirubin"
+          }
+        }
       },
       "biotin": null,
-      "digerNotlar": ["ÖRNEK NOT: Kan alındıktan sonra uydurma bir süre içinde ayrılmalı."],
-      "kaynak": { "dosya": "ornek.pdf", "versiyon": "V 0.0", "tarih": "ÖRNEK", "sayfa": 1 },
+      "digerNotlar": [
+        "Kan alındıktan sonra uydurma bir süre içinde ayrılmalı."
+      ],
+      "kaynak": {
+        "dosya": "ornek.pdf",
+        "versiyon": "V 0.0",
+        "tarih": "ÖRNEK",
+        "sayfa": 1
+      },
       "orijinalMetin": {
         "stabilite": "EXAMPLE TEXT – not from a real method sheet. Stable for 1 day at 15-25 °C (EXAMPLE).",
         "hemoliz": "EXAMPLE TEXT – No significant interference up to an H index of 111 (approximate hemoglobin concentration: 111 mg/dL).",
@@ -40,26 +112,70 @@
       "dogrulandi": false
     },
     {
-      "id": "ORNEKB-c502",
+      "id": "TESTB-c502",
       "ornek": true,
-      "kisaAd": "ORNEKB",
-      "tamAd": "ÖRNEK VERİ – Uydurma Test B (hemoliz yasak örneği)",
+      "kisaAd": "TESTB",
+      "tamAd": "Test B — Klinik kimya örneği (hemoliz yasak)",
       "cihaz": "c 502",
       "acn": "9002",
-      "numuneTipleri": ["Serum", "İdrar"],
+      "numuneTipleri": [
+        "Serum",
+        "İdrar"
+      ],
       "stabilite": [
-        { "numuneTipi": "Serum", "sicaklik": "15–25 °C", "grup": "oda", "sure": "6 saat", "kosul": "Santrifüj sonrası (ÖRNEK)" },
-        { "numuneTipi": "Serum", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "5 gün", "kosul": "" },
-        { "numuneTipi": "İdrar", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "3 gün", "kosul": "" },
-        { "numuneTipi": "İdrar", "sicaklik": "−70 °C", "grup": "diger", "sure": "1 yıl", "kosul": "ÖRNEK: ek sıcaklık sütunu denemesi" }
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "15–25 °C",
+          "grup": "oda",
+          "sure": "6 saat",
+          "kosul": "Santrifüj sonrası"
+        },
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "5 gün",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "İdrar",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "3 gün",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "İdrar",
+          "sicaklik": "−70 °C",
+          "grup": "diger",
+          "sure": "1 yıl",
+          "kosul": "ek sıcaklık sütunu denemesi"
+        }
       ],
       "hemolizYasak": true,
-      "hemoliz": { "durum": "yasak", "etkiYonu": "Sonucu artırır (ÖRNEK)" },
-      "lipemi": { "durum": "limit", "indexLimit": 555, "etkiYonu": "" },
-      "ikter": { "durum": "limit", "indexLimit": 66 },
+      "hemoliz": {
+        "durum": "yasak",
+        "etkiYonu": "Sonucu artırır"
+      },
+      "lipemi": {
+        "durum": "limit",
+        "indexLimit": 555,
+        "etkiYonu": ""
+      },
+      "ikter": {
+        "durum": "limit",
+        "indexLimit": 66
+      },
       "biotin": null,
-      "digerNotlar": ["ÖRNEK NOT: Işıktan korunmalı."],
-      "kaynak": { "dosya": "ornek.pdf", "versiyon": "V 0.0", "tarih": "ÖRNEK", "sayfa": 2 },
+      "digerNotlar": [
+        "Işıktan korunmalı."
+      ],
+      "kaynak": {
+        "dosya": "ornek.pdf",
+        "versiyon": "V 0.0",
+        "tarih": "ÖRNEK",
+        "sayfa": 2
+      },
       "orijinalMetin": {
         "stabilite": "EXAMPLE TEXT – not from a real method sheet.",
         "hemoliz": "EXAMPLE TEXT – Do not use hemolyzed samples.",
@@ -69,26 +185,89 @@
       "dogrulandi": false
     },
     {
-      "id": "ORNEKC-e801",
+      "id": "TESTC-e801",
       "ornek": true,
-      "kisaAd": "ORNEKC",
-      "tamAd": "ÖRNEK VERİ – Uydurma Test C (immünoassay)",
+      "kisaAd": "TESTC",
+      "tamAd": "Test C — İmmünoassay örneği",
       "cihaz": "e 801",
       "acn": "9003",
-      "numuneTipleri": ["Serum", "K2-EDTA plazma"],
+      "numuneTipleri": [
+        "Serum",
+        "K2-EDTA plazma"
+      ],
       "stabilite": [
-        { "numuneTipi": "Serum", "sicaklik": "20–25 °C", "grup": "oda", "sure": "8 saat", "kosul": "" },
-        { "numuneTipi": "Serum", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "7 gün", "kosul": "" },
-        { "numuneTipi": "Serum", "sicaklik": "−20 °C", "grup": "dondurucu", "sure": "6 ay", "kosul": "Bir kez dondurulabilir (ÖRNEK)" },
-        { "numuneTipi": "K2-EDTA plazma", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "3 gün", "kosul": "" }
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "20–25 °C",
+          "grup": "oda",
+          "sure": "8 saat",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "7 gün",
+          "kosul": ""
+        },
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "−20 °C",
+          "grup": "dondurucu",
+          "sure": "6 ay",
+          "kosul": "Bir kez dondurulabilir"
+        },
+        {
+          "numuneTipi": "K2-EDTA plazma",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "3 gün",
+          "kosul": ""
+        }
       ],
       "hemolizYasak": false,
-      "hemoliz": { "durum": "limit", "konsantrasyonLimit": { "deger": 0.7, "birim": "g/dL", "madde": "Hemoglobin" }, "indexKarsiligi": "mg/dL", "etkiYonu": "" },
-      "lipemi": { "durum": "limit", "konsantrasyonLimit": { "deger": 1800, "birim": "mg/dL", "madde": "Intralipid" }, "indexKarsiligi": null },
-      "ikter": { "durum": "limit", "konsantrasyonLimit": { "deger": 25, "birim": "mg/dL", "madde": "Bilirubin" }, "indexKarsiligi": null },
-      "biotin": { "limit": { "deger": 99, "birim": "ng/mL" }, "beklemeSuresi": "ÖRNEK: son biotin alımından en az 8 saat sonra numune alınmalı" },
+      "hemoliz": {
+        "durum": "limit",
+        "konsantrasyonLimit": {
+          "deger": 0.7,
+          "birim": "g/dL",
+          "madde": "Hemoglobin"
+        },
+        "indexKarsiligi": "mg/dL",
+        "etkiYonu": ""
+      },
+      "lipemi": {
+        "durum": "limit",
+        "konsantrasyonLimit": {
+          "deger": 1800,
+          "birim": "mg/dL",
+          "madde": "Intralipid"
+        },
+        "indexKarsiligi": null
+      },
+      "ikter": {
+        "durum": "limit",
+        "konsantrasyonLimit": {
+          "deger": 25,
+          "birim": "mg/dL",
+          "madde": "Bilirubin"
+        },
+        "indexKarsiligi": null
+      },
+      "biotin": {
+        "limit": {
+          "deger": 99,
+          "birim": "ng/mL"
+        },
+        "beklemeSuresi": "son biotin alımından en az 8 saat sonra numune alınmalı"
+      },
       "digerNotlar": [],
-      "kaynak": { "dosya": "ornek.pdf", "versiyon": "V 0.0", "tarih": "ÖRNEK", "sayfa": 3 },
+      "kaynak": {
+        "dosya": "ornek.pdf",
+        "versiyon": "V 0.0",
+        "tarih": "ÖRNEK",
+        "sayfa": 3
+      },
       "orijinalMetin": {
         "stabilite": "EXAMPLE TEXT – not from a real method sheet.",
         "hemoliz": "EXAMPLE TEXT – Hemoglobin ≤ 0.7 g/dL.",
@@ -99,23 +278,60 @@
       "dogrulandi": false
     },
     {
-      "id": "ORNEKD-e801",
+      "id": "TESTD-e801",
       "ornek": true,
-      "kisaAd": "ORNEKD",
-      "tamAd": "ÖRNEK VERİ – Uydurma Test D (eksik bilgi örneği)",
+      "kisaAd": "TESTD",
+      "tamAd": "Test D — İmmünoassay örneği (eksik bilgi)",
       "cihaz": "e 801",
       "acn": null,
-      "numuneTipleri": ["Serum"],
+      "numuneTipleri": [
+        "Serum"
+      ],
       "stabilite": [
-        { "numuneTipi": "Serum", "sicaklik": "2–8 °C", "grup": "buzdolabi", "sure": "14 gün", "kosul": "" }
+        {
+          "numuneTipi": "Serum",
+          "sicaklik": "2–8 °C",
+          "grup": "buzdolabi",
+          "sure": "14 gün",
+          "kosul": ""
+        }
       ],
       "hemolizYasak": false,
-      "hemoliz": { "durum": "limit", "konsantrasyonLimit": { "deger": 0.4, "birim": "g/dL", "madde": "Hemoglobin" }, "indexKarsiligi": null },
-      "lipemi": { "durum": "belirtilmemis" },
-      "ikter": { "durum": "limit", "konsantrasyonLimit": { "deger": 428, "birim": "µmol/L", "madde": "Bilirubin" }, "indexKarsiligi": null },
-      "biotin": { "limit": { "deger": 20, "birim": "ng/mL" }, "beklemeSuresi": null },
+      "hemoliz": {
+        "durum": "limit",
+        "konsantrasyonLimit": {
+          "deger": 0.4,
+          "birim": "g/dL",
+          "madde": "Hemoglobin"
+        },
+        "indexKarsiligi": null
+      },
+      "lipemi": {
+        "durum": "belirtilmemis"
+      },
+      "ikter": {
+        "durum": "limit",
+        "konsantrasyonLimit": {
+          "deger": 428,
+          "birim": "µmol/L",
+          "madde": "Bilirubin"
+        },
+        "indexKarsiligi": null
+      },
+      "biotin": {
+        "limit": {
+          "deger": 20,
+          "birim": "ng/mL"
+        },
+        "beklemeSuresi": null
+      },
       "digerNotlar": [],
-      "kaynak": { "dosya": "ornek.pdf", "versiyon": "V 0.0", "tarih": "ÖRNEK", "sayfa": 4 },
+      "kaynak": {
+        "dosya": "ornek.pdf",
+        "versiyon": "V 0.0",
+        "tarih": "ÖRNEK",
+        "sayfa": 4
+      },
       "orijinalMetin": {
         "hemoliz": "EXAMPLE TEXT – Hemoglobin ≤ 0.4 g/dL.",
         "ikter": "EXAMPLE TEXT – Bilirubin ≤ 428 µmol/L."
