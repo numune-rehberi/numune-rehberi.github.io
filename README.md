@@ -22,7 +22,7 @@ Adres: https://numune-rehberi.github.io/
 | `data/testler.json` | Roche method sheet'lerinden çıkarılan veri. Elle düzenlenmez, Claude'a güncelletilir. |
 | `data/lab-notlari.json` | Labın kendi kuralları. Elle düzenlenebilir (aşağıdaki rehber). |
 | `data/es-anlamlilar.json` | Aramada kullanılan Türkçe adlar ve kısaltmalar. Elle düzenlenebilir. |
-| `index.html`, `style.css`, `app.js`, `sw.js` | Sitenin kodu. |
+| `index.html`, `site.css`, `site.js`, `sw.js` | Sitenin kodu. |
 | `scripts/` | PDF'ten veri çıkaran ve kontrol eden Python scriptleri. |
 
 Method sheet PDF'leri bu repoya **konmaz** (`.gitignore` engeller).
