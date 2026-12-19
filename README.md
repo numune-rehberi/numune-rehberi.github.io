@@ -13,6 +13,7 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 3. [Yeni method sheet gelince ne yapılır?](#yeni-method-sheet-gelince-ne-yapılır)
 4. [Lab notu nasıl eklenir?](#lab-notu-nasıl-eklenir-kod-bilmeden)
 5. [Arama için yeni ad nasıl eklenir?](#arama-için-yeni-ad-nasıl-eklenir)
+   - [Test grubu nasıl atanır?](#test-grubu-nasıl-atanır)
 6. [Veri nasıl çıkarılıyor ve kontrol ediliyor?](#veri-nasıl-çıkarılıyor-ve-kontrol-ediliyor)
 7. [Dosyalar](#dosyalar)
 8. [Site güncellenmiyor gibi görünürse](#site-güncellenmiyor-gibi-görünürse)
@@ -22,7 +23,7 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 ## Site ne işe yarar?
 
 - **Arama:** Sayfa açılınca imleç arama kutusundadır (bilgisayarda `/` tuşu da aramaya götürür). Kısa ad (ALTL), tam ad, yaygın kısaltma (ALT, SGPT), Türkçe ad (potasyum, demir, D vitamini) ya da ACN kodu yazılabilir. Küçük yazım hatalarını tolere eder.
-- **Cihaz filtresi:** Tümü / c 502 / e 801.
+- **Cihaz ve grup filtresi:** Tümü / c 502 / e 801 ve test grubu (Klinik kimya, Hormon, Tümör belirteci…).
 - **Test tablosu:** Ana sayfada tüm testler; başlıklara tıklayarak sıralanır. Yıldızlanan testler en üstte "Favoriler" altında durur (yalnızca o tarayıcıda saklanır).
 - **Test sayfası:** Stabilite tablosu (numune tipi × sıcaklık), hemoliz/lipemi/ikter limitleri, e 801 testlerinde biotin, diğer numune notları, labın kendi notları, kaynak (method sheet sürümü, tarihi, sayfası) ve "Orijinal metni göster" ile PDF'teki İngilizce cümleler.
 - **Kırmızı bant:** Method sheet hemolizli numuneyi kesin olarak kabul etmiyorsa test sayfasında büyük kırmızı uyarı çıkar.
@@ -85,6 +86,20 @@ Lab notları sitede Roche bilgisinden ayrı renkte, **"Lab notu"** başlığıyl
 
 Yeni bir grup eklemek için mevcut bir satırı kopyalayıp altına yapıştırın, değiştirin ve satır sonuna virgül koyun (son satır hariç).
 
+### Test grubu nasıl atanır?
+
+Grup, method sheet'te açıkça yazıyorsa (örn. "Intended use" bölümünde "tumor marker", "therapeutic drug monitoring", "hormone") PDF'ten otomatik alınır. Emin olunamayan testlerde boş kalır ve sitede "Grubu belirtilmemiş" altında görünür. Bunları lab `data/test-gruplari.json` dosyasından atar:
+
+```json
+"gruplar": {
+  "K": "Klinik kimya",
+  "TSH": "Hormon",
+  "CEA|e 801": "Tümör belirteci"
+}
+```
+
+Anahtar testin kısa adıdır; yalnızca bir cihaz için geçerli olsun isterseniz `"KISAAD|c 502"` yazın. Method sheet'ten gelen grup varsa o geçerlidir. Kullanılabilecek gruplar: Klinik kimya, Spesifik protein, İlaç düzeyi, İdrar/BOS, Hormon, Tümör belirteci, Kardiyak belirteç, Anemi ve vitamin, Enfeksiyon serolojisi, Kemik metabolizması, Diğer.
+
 ## Veri nasıl çıkarılıyor ve kontrol ediliyor?
 
 Tek kaynak Roche method sheet PDF'leridir. Hiçbir değer ezberden, internetten ya da başka testlerden tahmin edilerek yazılmaz. PDF'te olmayan bilgi sitede "Method sheet'te belirtilmemiş" olarak görünür.
@@ -112,6 +127,7 @@ Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirem
 | `data/testler.json` | Method sheet'lerden çıkarılan veri. Elle düzenlenmez, scriptlerle üretilir. |
 | `data/lab-notlari.json` | Labın kendi kuralları. Elle düzenlenebilir. |
 | `data/es-anlamlilar.json` | Arama için Türkçe adlar ve kısaltmalar. Elle düzenlenebilir. |
+| `data/test-gruplari.json` | Method sheet'ten grubu çıkmayan testlerin grubu. Elle düzenlenebilir. |
 | `scripts/` | Veri çıkarma, doğrulama ve kontrol raporu scriptleri. |
 | `icons/`, `favicon.ico` | Site ve telefon ikonları, paylaşım görseli. |
 

@@ -25,7 +25,7 @@ KUCUK = r"(?:<|≤|<=|=<|up to)"
 
 # ------------------------------------------------------------------ bölümler
 BOLUM_BASLIKLARI = [
-    "Specimen collection and preparation", "Materials provided", "Materials required",
+    "Intended use", "Summary", "Test principle", "Specimen collection and preparation", "Materials provided", "Materials required",
     "Reagents", "Reagent handling", "Storage and stability", "Assay", "Procedure", "Calibration",
     "Quality control", "Calculation", "Limitations - interference", "Limitations",
     "Limits and ranges", "Measuring range", "Expected values", "Specific performance data",
@@ -385,6 +385,29 @@ def diger_notlar(bolum_metni: str, stabilite_cumleleri: list):
     return [c for c in cumleler(bolum_metni) if re.search(NOT_DESENLERI, c, re.I) and c not in stabilite_cumleleri][:8]
 
 
+# ------------------------------------------------------------------ test grubu
+# Grup yalnızca method sheet'in kendi ifadesinden atanır (çoğunlukla "Intended use" bölümü).
+# Açık bir ifade yoksa boş kalır; lab data/test-gruplari.json ile doldurur.
+GRUP_KURALLARI = [
+    ("İlaç düzeyi", r"therapeutic drug monitoring|drugs? of abuse|\btoxicolog"),
+    ("Tümör belirteci", r"tumou?r marker|\bcancer\b[^.]{0,60}(?:monitor|aid in)"),
+    ("Enfeksiyon serolojisi", r"(?:antibod(?:y|ies)|antigen)[^.]{0,80}(?:virus|\bHIV\b|hepatitis|Treponema|Toxoplasma|rubella|cytomegalovirus|SARS-CoV|Epstein)"),
+    ("Kardiyak belirteç", r"myocardial infarction|acute coronary|heart failure"),
+    ("Hormon", r"\bhormone\b"),
+]
+
+
+def grup_bul(metin: str, tipler: list):
+    kullanim = bolum(metin, r"Intended use") or ""
+    for c in cumleler(kullanim):
+        for grup, desen in GRUP_KURALLARI:
+            if re.search(desen, c, re.I):
+                return grup, c
+    if tipler and all(t in ("İdrar", "BOS") for t in tipler):
+        return "İdrar/BOS", None
+    return None, None
+
+
 # ------------------------------------------------------------------ sayfa
 def sayfa_bul(sayfalar: list, parca: str):
     if not parca:
@@ -418,6 +441,9 @@ def belge_isle(belge: dict):
             if s["numuneTipi"] not in tipler and s["numuneTipi"] not in ("Serum/plazma", "Plazma", "Belirtilmemiş numune"):
                 tipler.append(s["numuneTipi"])
         hil, orijinal = hil_cikar(metin, girisim, notlar)
+        grup, grup_cumle = grup_bul(metin, tipler)
+        if grup_cumle:
+            orijinal["grup"] = grup_cumle
         if cihaz == "e 801" and hil["biotin"] is None:
             notlar.append("e 801 testi ama biotin limiti bulunamadı")
         if not versiyon:
@@ -436,6 +462,7 @@ def belge_isle(belge: dict):
             "kisaAd": kisa_ad,
             "tamAd": tam or BELIRTILMEMIS,
             "cihaz": cihaz,
+            "grup": grup,
             "acn": acn_bul(metin, cihaz, notlar),
             "numuneTipleri": tipler,
             "stabilite": stab,
