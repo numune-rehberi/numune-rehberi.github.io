@@ -1,8 +1,8 @@
 /* Numune Rehberi service worker
-   - Uygulama dosyaları: önbellekten hızlı açılır, arka planda yenilenir.
-   - data/*.json: önce internetten alınır (güncel veri), internet yoksa önbellekten.
-   Kod dosyaları değişince SURUM numarasını artırın. */
-var SURUM = 'nr-v2';
+   Tüm dosyalar önce internetten alınır (tarayıcı önbelleğini atlayarak yeniden doğrulanır),
+   böylece yeni sürüm yayınlanınca hemen görünür. İnternet yoksa son kaydedilen kopya açılır.
+   Dosya listesi değişince SURUM numarasını artırın. */
+var SURUM = 'nr-v3';
 var KABUK = [
   './',
   'index.html',
@@ -18,7 +18,12 @@ var KABUK = [
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(SURUM).then(function (c) { return c.addAll(KABUK); }).then(function () { return self.skipWaiting(); }));
+  // cache: 'reload' → GitHub Pages'in 10 dakikalık tarayıcı önbelleğinden eski dosya alınmasın
+  e.waitUntil(
+    caches.open(SURUM)
+      .then(function (c) { return c.addAll(KABUK.map(function (u) { return new Request(u, { cache: 'reload' }); })); })
+      .then(function () { return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function (e) {
@@ -37,20 +42,9 @@ function agdanSonraOnbellek(istek) {
     }
     return yanit;
   }).catch(function () {
-    return caches.match(istek, { ignoreSearch: true });
-  });
-}
-
-function onbellektenSonraYenile(istek) {
-  return caches.match(istek, { ignoreSearch: true }).then(function (eski) {
-    var yeni = fetch(istek).then(function (yanit) {
-      if (yanit && yanit.ok) {
-        var kopya = yanit.clone();
-        caches.open(SURUM).then(function (c) { c.put(istek, kopya); });
-      }
-      return yanit;
-    }).catch(function () { return eski; });
-    return eski || yeni;
+    return caches.match(istek, { ignoreSearch: true }).then(function (y) {
+      return y || (istek.mode === 'navigate' ? caches.match('index.html') : undefined);
+    });
   });
 }
 
@@ -59,9 +53,5 @@ self.addEventListener('fetch', function (e) {
   if (istek.method !== 'GET') return;
   var url = new URL(istek.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf('/data/') !== -1 || istek.mode === 'navigate') {
-    e.respondWith(agdanSonraOnbellek(istek).then(function (y) { return y || caches.match('index.html'); }));
-  } else {
-    e.respondWith(onbellektenSonraYenile(istek));
-  }
+  e.respondWith(agdanSonraOnbellek(istek));
 });

@@ -827,8 +827,17 @@
   });
 
   if ('serviceWorker' in navigator) {
+    // Yeni sürüm devreye girince sayfayı bir kez yenile (eski dosyalar ekranda kalmasın)
+    var oncekiKontrol = navigator.serviceWorker.controller;
+    var yenilendi = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!oncekiKontrol || yenilendi) return;
+      yenilendi = true;
+      location.reload();
+    });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('Service worker kaydedilemedi', e); });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (k) { k.update(); })
+        .catch(function (e) { console.warn('Service worker kaydedilemedi', e); });
     });
   }
 })();
