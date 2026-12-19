@@ -2,9 +2,9 @@
   "aciklama": "Laboratuvarın kendi kuralları. Her not bir testin kısa adına (kisaAd) bağlanır. 'cihaz' boş bırakılırsa not o kısa adın tüm cihazlardaki kartlarında görünür. Düzenleme rehberi README.md içinde.",
   "notlar": [
     {
-      "kisaAd": "ORNEKA",
+      "kisaAd": "TESTA",
       "cihaz": "",
-      "not": "ÖRNEK LAB NOTU: Bizde bu uydurma testin 2 saati geçen numunesi kabul edilmez.",
+      "not": "Örnek lab notu: Bizde bu testin 2 saati geçen numunesi kabul edilmez.",
       "tarih": "2026-12-19"
     }
   ]

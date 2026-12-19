@@ -2,7 +2,7 @@
    - Uygulama dosyaları: önbellekten hızlı açılır, arka planda yenilenir.
    - data/*.json: önce internetten alınır (güncel veri), internet yoksa önbellekten.
    Kod dosyaları değişince SURUM numarasını artırın. */
-var SURUM = 'nr-v1';
+var SURUM = 'nr-v2';
 var KABUK = [
   './',
   'index.html',
