@@ -1,7 +1,7 @@
 {
   "name": "Numune Rehberi",
   "short_name": "Numune",
-  "description": "cobas c 502 / e 801 numune stabilitesi ve HIL şartları",
+  "description": "cobas c 502 / e 801 numune stabilitesi ve hemoliz, lipemi, ikter şartları",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
@@ -9,9 +9,34 @@
   "background_color": "#F4F6F9",
   "theme_color": "#0B2545",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./",
+  "orientation": "any",
+  "categories": [
+    "medical",
+    "productivity"
   ]
 }

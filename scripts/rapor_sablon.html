@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numune Rehberi · Kontrol raporu</title>
+<style>
+  :root { --lacivert:#0B2545; --zemin:#F4F6F9; --yuzey:#fff; --cizgi:#DDE2E9; --hafif:#EBEEF2; --yazi:#14202E; --yazi2:#3B4756; --soluk:#6A7685;
+    --yesil:#18794E; --yesil-z:#EAF6EF; --kirmizi:#B42318; --kirmizi-z:#FDF0EF; --amber:#9A5B00; --amber-z:#FFF6E5; --c502:#2D5F8F; --e801:#6A4F98; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--zemin); color:var(--yazi); font:15px/1.5 Inter,"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-variant-numeric:tabular-nums; }
+  header { background:var(--lacivert); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  header p { margin:2px 0 0; color:#9FB1C9; font-size:13px; }
+  main { max-width:1280px; margin:0 auto; padding:20px 24px 140px; }
+  .aciklama { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px; padding:14px 18px; margin-bottom:16px; }
+  .aciklama ol { margin:6px 0 0; padding-left:20px; } .aciklama li { margin:2px 0; }
+  .arac { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 14px; }
+  .arac button, .alt button { height:34px; padding:0 12px; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:7px; font:inherit; font-size:13.5px; cursor:pointer; }
+  .arac button[aria-pressed="true"] { background:var(--lacivert); color:#fff; border-color:var(--lacivert); }
+  .arac input { height:34px; padding:0 10px; border:1px solid var(--cizgi); border-radius:7px; font:inherit; min-width:220px; }
+  .sayac { margin-left:auto; color:var(--soluk); font-size:13px; }
+  .test { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px; margin-bottom:14px; overflow:hidden; }
+  .test.dogru { border-color:#B7DFC8; } .test.duzelt { border-color:#F1C0BB; }
+  .test-ust { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px 16px; border-bottom:1px solid var(--hafif); background:#F8FAFC; }
+  .test-ust h2 { margin:0; font-size:17px; font-weight:600; }
+  .tam { color:var(--yazi2); }
+  .rozet { border:1px solid currentColor; border-radius:4px; padding:0 6px; font-size:12px; }
+  .rozet.c502 { color:var(--c502); } .rozet.e801 { color:var(--e801); }
+  .etiket { font-size:12px; padding:1px 7px; border-radius:4px; border:1px solid; }
+  .etiket.supheli { color:var(--amber); background:var(--amber-z); border-color:#F2D49B; }
+  .etiket.sorun { color:var(--kirmizi); background:var(--kirmizi-z); border-color:#F1C0BB; }
+  .etiket.tamam { color:var(--yesil); background:var(--yesil-z); border-color:#B7DFC8; }
+  .kaynak { width:100%; font-size:12.5px; color:var(--soluk); }
+  .uyarilar { padding:10px 16px; background:var(--amber-z); border-bottom:1px solid var(--hafif); font-size:13.5px; color:#6B3F00; }
+  .uyarilar.kirmizi { background:var(--kirmizi-z); color:var(--kirmizi); }
+  .uyarilar ul { margin:4px 0 0; padding-left:18px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:8px 16px; border-bottom:1px solid var(--hafif); font-size:14px; }
+  thead th { font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--soluk); background:#FBFCFD; }
+  td.alan { width:150px; color:var(--yazi2); font-weight:500; }
+  td.deger { width:34%; }
+  td.orj { font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; color:var(--yazi2); white-space:pre-wrap; }
+  .yok { color:var(--soluk); font-style:italic; }
+  .yasak { color:var(--kirmizi); font-weight:600; }
+  mark { background:#FFF1B8; color:inherit; padding:0 1px; border-radius:2px; }
+  .karar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; background:#FBFCFD; }
+  .karar label { display:inline-flex; gap:6px; align-items:center; font-weight:500; cursor:pointer; }
+  .karar input[type=radio] { width:18px; height:18px; }
+  .karar input[type=text] { flex:1; min-width:240px; height:34px; padding:0 10px; border:1px solid var(--cizgi); border-radius:7px; font:inherit; }
+  .alt { position:fixed; left:0; right:0; bottom:0; background:var(--yuzey); border-top:1px solid var(--cizgi); padding:10px 24px; box-shadow:0 -2px 8px rgba(16,24,40,.06); }
+  .alt-ic { max-width:1280px; margin:0 auto; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .alt button.ana { background:var(--lacivert); color:#fff; border-color:var(--lacivert); }
+  textarea { width:100%; height:140px; margin-top:8px; font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace; border:1px solid var(--cizgi); border-radius:7px; padding:8px; }
+  .gizli { display:none !important; }
+  @media (max-width:760px) { td.alan { width:auto; } thead { display:none; } tr, td { display:block; } td { border:0; padding:4px 16px; } tr { border-bottom:1px solid var(--hafif); padding:6px 0; } }
+  @media print { .alt, .arac { display:none; } main { padding-bottom:0; } .test { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Numune Rehberi · Kontrol raporu</h1>
+  <p id="ust-bilgi"></p>
+</header>
+<main>
+  <section class="aciklama">
+    <b>Nasıl kontrol edilir?</b>
+    <ol>
+      <li>Her testte soldaki <b>çıkarılan değeri</b>, sağdaki <b>PDF'teki orijinal cümle</b> ile karşılaştırın. Sayılar sarıyla işaretlidir.</li>
+      <li>Hepsi doğruysa <b>Doğru</b>'yu seçin. Bir yanlış varsa <b>Düzeltilecek</b>'i seçip kısa bir not yazın.</li>
+      <li>Turuncu kutulu testlerde otomatik çıkarma emin olamadı; bunlara PDF'in kendisinden de bakın.</li>
+      <li>Bitince en alttaki <b>Listeyi hazırla</b> düğmesine basın, çıkan metni kopyalayıp Claude'a gönderin.</li>
+    </ol>
+    <p style="margin:8px 0 0;color:var(--soluk);font-size:13px">İşaretleriniz bu tarayıcıda saklanır; sayfayı kapatıp açsanız da kaybolmaz.</p>
+  </section>
+  <div class="arac" role="toolbar" aria-label="Süzgeç">
+    <button type="button" data-suz="hepsi" aria-pressed="true">Tümü</button>
+    <button type="button" data-suz="supheli" aria-pressed="false">Şüpheli / sorunlu</button>
+    <button type="button" data-suz="bekleyen" aria-pressed="false">İşaretlenmemiş</button>
+    <button type="button" data-suz="c 502" aria-pressed="false">c 502</button>
+    <button type="button" data-suz="e 801" aria-pressed="false">e 801</button>
+    <input type="search" id="ara" placeholder="Test ara" aria-label="Test ara">
+    <span class="sayac" id="sayac"></span>
+  </div>
+  <div id="liste"></div>
+</main>
+<div class="alt">
+  <div class="alt-ic">
+    <span id="alt-sayac"></span>
+    <button type="button" class="ana" id="hazirla">Listeyi hazırla</button>
+    <button type="button" id="kopyala" class="gizli">Kopyala</button>
+  </div>
+  <textarea id="cikti" class="gizli" readonly aria-label="Claude'a gönderilecek liste"></textarea>
+</div>
+<script>
+(function () {
+  'use strict';
+  var V = /*__VERI__*/null;
+  var ANAHTAR = 'nr-rapor-__IMZA__';
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function vurgula(s) { return esc(s).replace(/(\d+(?:[.,]\d+)*)/g, '<mark>$1</mark>'); }
+  function sayi(n) { return typeof n === 'number' ? n.toLocaleString('tr-TR', { maximumFractionDigits: 4 }) : esc(n); }
+  var YOK = '<span class="yok">Method sheet\'te belirtilmemiş</span>';
+  var durum = {};
+  try { durum = JSON.parse(localStorage.getItem(ANAHTAR) || '{}') || {}; } catch (e) { durum = {}; }
+  function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) {} }
+
+  function konsYaz(k) { return k ? sayi(k.deger) + ' ' + esc(k.birim) + (k.madde ? ' ' + esc(k.madde) : '') : ''; }
+  function limitYaz(o, harf) {
+    if (!o || o.durum === 'belirtilmemis' || o.durum == null) return YOK;
+    if (o.durum === 'yasak') return '<span class="yasak">YASAK: numune kullanılmamalı</span>' + (o.etkiYonu ? '<br>Etki: ' + esc(o.etkiYonu) : '');
+    var p = [];
+    function tek(x, etiket) {
+      var s = etiket ? etiket + ': ' : '';
+      if (x.indexLimit != null) s += harf + ' index ≤ ' + sayi(x.indexLimit) + (x.yaklasikKonsantrasyon ? ' (yaklaşık ' + konsYaz(x.yaklasikKonsantrasyon) + ')' : '');
+      else if (x.konsantrasyonLimit) s += '≤ ' + konsYaz(x.konsantrasyonLimit);
+      else s += YOK;
+      return s;
+    }
+    if (o.konjuge || o.ankonjuge) {
+      if (o.konjuge) p.push(tek(o.konjuge, 'Konjuge'));
+      if (o.ankonjuge) p.push(tek(o.ankonjuge, 'Ankonjuge'));
+    } else p.push(tek(o));
+    if (o.etkiYonu) p.push('Etki: ' + esc(o.etkiYonu));
+    return p.join('<br>');
+  }
+  function orj(t, alan) {
+    var o = (t.orijinalMetin || {})[alan];
+    if (!o || (Array.isArray(o) && !o.length)) return '<span class="yok">PDF\'te ilgili cümle bulunamadı</span>';
+    return vurgula(Array.isArray(o) ? o.join('\n\n') : o);
+  }
+  function satir(alan, deger, orijinal) {
+    return '<tr><td class="alan">' + alan + '</td><td class="deger">' + deger + '</td><td class="orj" lang="en">' + orijinal + '</td></tr>';
+  }
+  function sorunlu(t) {
+    var d = V.dogrulama[t.id] || {};
+    return (t.cikarmaNotlari || []).length || (d.sorunlar || []).length;
+  }
+  function kart(t) {
+    var d = V.dogrulama[t.id] || { sorunlar: [], uyarilar: [] };
+    var k = t.kaynak || {};
+    var sec = durum[t.id] || {};
+    var h = '<article class="test' + (sec.k === 'dogru' ? ' dogru' : sec.k === 'duzelt' ? ' duzelt' : '') + '" data-id="' + esc(t.id) + '">';
+    h += '<div class="test-ust"><h2>' + esc(t.kisaAd) + '</h2><span class="rozet ' + (t.cihaz === 'e 801' ? 'e801' : 'c502') + '">' + esc(t.cihaz) + '</span>' +
+      '<span class="tam">' + esc(t.tamAd) + '</span>' +
+      ((t.cikarmaNotlari || []).length ? '<span class="etiket supheli">Şüpheli</span>' : '') +
+      ((d.sorunlar || []).length ? '<span class="etiket sorun">Otomatik kontrol: ' + d.sorunlar.length + ' sorun</span>' : (V.dogrulama[t.id] ? '<span class="etiket tamam">Sayılar PDF\'te var</span>' : '')) +
+      '<span class="kaynak">Kaynak: ' + esc(k.dosya || '–') + ' · ' + esc(k.versiyon || 'sürüm ?') + ', ' + esc(k.tarih || 'tarih ?') + (k.sayfa ? ' · s. ' + esc(k.sayfa) : '') + ' · ID: ' + esc(t.id) + '</span></div>';
+    if ((t.cikarmaNotlari || []).length) h += '<div class="uyarilar"><b>Otomatik çıkarmanın emin olamadığı noktalar:</b><ul>' + t.cikarmaNotlari.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    if ((d.sorunlar || []).length) h += '<div class="uyarilar kirmizi"><b>Otomatik kontrol sorunları:</b><ul>' + d.sorunlar.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<table><thead><tr><th>Alan</th><th>Çıkarılan değer</th><th>PDF\'teki orijinal cümle</th></tr></thead><tbody>';
+    h += satir('Kısa ad / ACN', esc(t.kisaAd) + ' · ACN ' + (t.acn ? esc(t.acn) : YOK), '<span class="yok">Başlık ve sipariş bilgisinden</span>');
+    h += satir('Numune tipleri', (t.numuneTipleri || []).length ? esc(t.numuneTipleri.join(', ')) : YOK, '<span class="yok">Numune bölümünden</span>');
+    var st = t.stabilite || [];
+    h += satir('Stabilite', st.length ? st.map(function (s) {
+      return esc(s.numuneTipi) + ' · ' + esc(s.sicaklik) + ': <b>' + esc(s.sure) + '</b>' + (s.kosul ? ' <span class="yok">(' + esc(s.kosul) + ')</span>' : '');
+    }).join('<br>') : YOK, orj(t, 'stabilite'));
+    h += satir('Hemoliz', limitYaz(t.hemoliz, 'H') + (t.hemolizYasak ? '<br><span class="yasak">hemolizYasak: evet</span>' : ''), orj(t, 'hemoliz'));
+    h += satir('Lipemi', limitYaz(t.lipemi, 'L'), orj(t, 'lipemi'));
+    h += satir('İkter', limitYaz(t.ikter, 'I'), orj(t, 'ikter'));
+    if (t.cihaz === 'e 801' || t.biotin) {
+      var b = t.biotin;
+      h += satir('Biotin', b && b.limit ? '≤ ' + sayi(b.limit.deger) + ' ' + esc(b.limit.birim) + (b.beklemeSuresi ? '<br>' + esc(b.beklemeSuresi) : '') : (b && b.beklemeSuresi ? esc(b.beklemeSuresi) : YOK), orj(t, 'biotin'));
+    }
+    if ((t.digerNotlar || []).length) h += satir('Diğer notlar', '<span class="yok">Orijinal cümleler sitede aynen gösterilir</span>', orj(t, 'diger'));
+    if ((d.uyarilar || []).length) h += satir('Kontrol uyarıları', '<span class="yok">' + d.uyarilar.map(esc).join('<br>') + '</span>', '');
+    h += '</tbody></table>';
+    h += '<div class="karar"><label><input type="radio" name="k-' + esc(t.id) + '" value="dogru"' + (sec.k === 'dogru' ? ' checked' : '') + '> Doğru</label>' +
+      '<label><input type="radio" name="k-' + esc(t.id) + '" value="duzelt"' + (sec.k === 'duzelt' ? ' checked' : '') + '> Düzeltilecek</label>' +
+      '<input type="text" placeholder="Not (ne yanlış?)" value="' + esc(sec.n || '') + '" aria-label="' + esc(t.kisaAd) + ' için not"></div>';
+    return h + '</article>';
+  }
+
+  var suzgec = 'hepsi';
+  function ciz() {
+    var q = ($('#ara').value || '').toLowerCase();
+    var liste = V.testler.filter(function (t) {
+      if (q && (t.kisaAd + ' ' + t.tamAd + ' ' + t.id).toLowerCase().indexOf(q) === -1) return false;
+      if (suzgec === 'supheli') return sorunlu(t);
+      if (suzgec === 'bekleyen') return !(durum[t.id] && durum[t.id].k);
+      if (suzgec === 'c 502' || suzgec === 'e 801') return t.cihaz === suzgec;
+      return true;
+    });
+    liste.sort(function (a, b) { return (sorunlu(b) ? 1 : 0) - (sorunlu(a) ? 1 : 0) || a.cihaz.localeCompare(b.cihaz) || a.kisaAd.localeCompare(b.kisaAd, 'tr'); });
+    $('#liste').innerHTML = liste.map(kart).join('') || '<p class="yok">Bu süzgeçte test yok.</p>';
+    $('#sayac').textContent = liste.length + ' test gösteriliyor';
+    say();
+  }
+  function say() {
+    var dogru = 0, duzelt = 0;
+    V.testler.forEach(function (t) { var s = durum[t.id]; if (s && s.k === 'dogru') dogru++; if (s && s.k === 'duzelt') duzelt++; });
+    $('#alt-sayac').textContent = V.testler.length + ' testten ' + dogru + ' doğru, ' + duzelt + ' düzeltilecek, ' + (V.testler.length - dogru - duzelt) + ' işaretlenmemiş';
+  }
+  document.addEventListener('change', function (e) {
+    var art = e.target.closest('article[data-id]'); if (!art) return;
+    var id = art.getAttribute('data-id');
+    durum[id] = durum[id] || {};
+    if (e.target.type === 'radio') { durum[id].k = e.target.value; art.classList.toggle('dogru', e.target.value === 'dogru'); art.classList.toggle('duzelt', e.target.value === 'duzelt'); }
+    kaydet(); say();
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.type !== 'text') return;
+    var art = e.target.closest('article[data-id]'); if (!art) return;
+    var id = art.getAttribute('data-id');
+    durum[id] = durum[id] || {}; durum[id].n = e.target.value; kaydet();
+  });
+  document.querySelectorAll('[data-suz]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      suzgec = b.getAttribute('data-suz');
+      document.querySelectorAll('[data-suz]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      ciz();
+    });
+  });
+  $('#ara').addEventListener('input', ciz);
+  $('#hazirla').addEventListener('click', function () {
+    var d = [], z = [];
+    V.testler.forEach(function (t) { var s = durum[t.id]; if (!s) return; if (s.k === 'dogru') d.push(t.id); if (s.k === 'duzelt') z.push(t.id + ' :: ' + (s.n || 'not yok')); });
+    var metin = 'NUMUNE REHBERİ KONTROL SONUCU (rapor __IMZA__, ' + V.olusturma + ')\n\nDOGRULANDI\n' + (d.join('\n') || '(yok)') + '\n\nDUZELTILECEK\n' + (z.join('\n') || '(yok)') + '\n';
+    var ta = $('#cikti'); ta.value = metin; ta.classList.remove('gizli'); $('#kopyala').classList.remove('gizli'); ta.focus(); ta.select();
+  });
+  $('#kopyala').addEventListener('click', function () {
+    var ta = $('#cikti'); ta.select();
+    var ok = function () { $('#kopyala').textContent = 'Kopyalandı'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(ok, function () { document.execCommand('copy'); ok(); });
+    else { document.execCommand('copy'); ok(); }
+  });
+  $('#ust-bilgi').textContent = V.testler.length + ' test · Veri: ' + V.kaynak + ' · Oluşturma: ' + V.olusturma + (V.meta && V.meta.ornekVeri ? ' · ÖRNEK VERİ' : '');
+  ciz();
+})();
+</script>
+</body>
+</html>

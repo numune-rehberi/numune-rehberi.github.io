@@ -199,10 +199,12 @@
     { k: 'dondurucu', ad: '−20 °C', kisa: '−20 °C' }
   ];
 
+  // Stabilite tablosunun satırları: stabilite verisindeki numune tipleri (örn. "Serum/plazma").
+  // Stabilite yoksa numune tipleri listesi kullanılır.
   function tipListesi(t) {
-    var tipler = (t.numuneTipleri || []).slice();
+    var tipler = [];
     (t.stabilite || []).forEach(function (s) { if (s.numuneTipi && tipler.indexOf(s.numuneTipi) === -1) tipler.push(s.numuneTipi); });
-    return tipler;
+    return tipler.length ? tipler : (t.numuneTipleri || []).slice();
   }
   function stabiliteBul(t, tip, grup) {
     return (t.stabilite || []).filter(function (s) { return s.numuneTipi === tip && s.grup === grup; });
@@ -658,6 +660,7 @@
 
   // ---------------------------------------------------------------- olaylar
   $('.arama-ikon').innerHTML = ikon('ara');
+  if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) arama.placeholder = 'Test ara: ALT, TSH, demir…';
   $('#arama-temizle').innerHTML = ikon('kapat');
   $('#duvar-btn').innerHTML = ikon('tablo');
   document.querySelectorAll('.bant-ikon').forEach(function (el, i) { el.innerHTML = ikon(i === 0 ? 'uyari' : 'cevrimdisi'); });

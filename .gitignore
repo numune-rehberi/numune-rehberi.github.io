@@ -5,6 +5,8 @@
 *.ZIP
 pdf/
 pdfler/
+# PDF'ten çıkan ham metin ve kontrol raporu (Roche metni içerir)
 metin/
+rapor/
 __pycache__/
 .DS_Store

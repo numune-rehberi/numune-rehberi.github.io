@@ -18,7 +18,7 @@
   --uzerinde: #F1F5FA;
   --yazi: #14202E;
   --yazi-2: #3B4756;
-  --soluk: #6A7685;
+  --soluk: #5B6776;
 
   --c502: #2D5F8F;
   --e801: #6A4F98;
@@ -90,7 +90,7 @@ body {
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
 }
-main { flex: 1; }
+main { flex: 1; min-height: 100vh; }
 button, input { font: inherit; color: inherit; }
 a { color: var(--ana); }
 h1, h2, h3 { font-weight: 600; letter-spacing: -.01em; }
@@ -356,6 +356,20 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
   .kol-numune { width: 130px; }
 }
 
+/* ---------------------------------------------------------------- tablet: tablo sığsın */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tablo-cerceve { overflow-x: auto; }
+  .ana-tablo thead th { position: static; }
+  .ana-tablo .kol-cihaz { display: none; }
+  .ana-tablo .mobil-rozet { display: inline-flex; }
+  .kol-test { min-width: 0; }
+  .ana-tablo td, .ana-tablo thead th { padding-left: 8px; padding-right: 8px; }
+  .kol-numune { width: 130px; }
+  .kol-sure { width: 78px; }
+  .kol-hemoliz { width: 132px; }
+  .ana-tablo .durum-etiket { white-space: normal; }
+}
+
 /* ---------------------------------------------------------------- telefon */
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -419,6 +433,13 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
 
   .alt-ic { flex-direction: column; align-items: flex-start; padding: 14px 16px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
   .alt-bilgi { white-space: normal; }
+}
+
+@media (max-width: 380px) {
+  .marka { gap: 10px; }
+  .marka-ad { font-size: 15px; }
+  .marka-alt { font-size: 11px; white-space: nowrap; }
+  .ikon-btn { width: 36px; height: 36px; }
 }
 
 /* ---------------------------------------------------------------- yazdırma (A4) */

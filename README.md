@@ -1,37 +1,58 @@
 # Numune Rehberi
 
-Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri için numune stabilitesi ve hemoliz, lipemi, ikter (HIL) şartlarını hızlıca gösteren site.
+Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri için numune stabilitesini ve hemoliz, lipemi, ikter (HIL) şartlarını tek aramada gösteren site.
 
-Adres: https://numune-rehberi.github.io/
+**Adres:** https://numune-rehberi.github.io/
 
-> Bu site Roche method sheet'lerinden derlenmiştir ve resmi Roche belgesi değildir. Esas olan, kullanılan kit lotuna ait güncel method sheet'tir.
+> Bu site Roche method sheet'lerinden derlenmiştir ve resmi Roche belgesi değildir. Esas olan, kullanılan kit lotuna ait güncel method sheet'tir. Numune kabul/ret kararını her zaman laboratuvar sorumlusu verir.
 
-## Ne işe yarar?
+## İçindekiler
 
-- Test adını yazın (ALT, SGPT, potasyum, TSH, ACN kodu…). Harf hatalarına toleranslıdır.
-- Kartta stabilite tablosu, HIL limitleri, e 801 testlerinde biotin, diğer notlar ve labın kendi notları görünür.
-- "Bu numune kabul edilir mi?" kutusuna cihazın verdiği H, L, I index değerlerini girin. Site limitlerle karşılaştırır. **Bu kontrol yalnızca yardımcıdır, nihai karar laboratuvar sorumlusunundur.**
-- Sık bakılan testler yıldızla favorilere eklenir (tarayıcıda saklanır).
-- "Duvar tablosu" düğmesi tüm testleri A4'e yazdırılabilir bir tabloda gösterir.
-- Telefonda tarayıcı menüsünden **"Ana ekrana ekle"** ile uygulama gibi eklenebilir ve internet yokken de açılır.
+1. [Site ne işe yarar?](#site-ne-işe-yarar)
+2. [Telefona uygulama gibi ekleme](#telefona-uygulama-gibi-ekleme)
+3. [Yeni method sheet gelince ne yapılır?](#yeni-method-sheet-gelince-ne-yapılır)
+4. [Lab notu nasıl eklenir?](#lab-notu-nasıl-eklenir-kod-bilmeden)
+5. [Arama için yeni ad nasıl eklenir?](#arama-için-yeni-ad-nasıl-eklenir)
+6. [Veri nasıl çıkarılıyor ve kontrol ediliyor?](#veri-nasıl-çıkarılıyor-ve-kontrol-ediliyor)
+7. [Dosyalar](#dosyalar)
+8. [Site güncellenmiyor gibi görünürse](#site-güncellenmiyor-gibi-görünürse)
+9. [GitHub Pages ayarı](#github-pages-ayarı)
+10. [Lisans](#lisans)
 
-## Dosyalar
+## Site ne işe yarar?
 
-| Dosya | İçerik |
-|---|---|
-| `data/testler.json` | Roche method sheet'lerinden çıkarılan veri. Elle düzenlenmez, Claude'a güncelletilir. |
-| `data/lab-notlari.json` | Labın kendi kuralları. Elle düzenlenebilir (aşağıdaki rehber). |
-| `data/es-anlamlilar.json` | Aramada kullanılan Türkçe adlar ve kısaltmalar. Elle düzenlenebilir. |
-| `index.html`, `site.css`, `site.js`, `sw.js` | Sitenin kodu. |
-| `scripts/` | PDF'ten veri çıkaran ve kontrol eden Python scriptleri. |
+- **Arama:** Sayfa açılınca imleç arama kutusundadır (bilgisayarda `/` tuşu da aramaya götürür). Kısa ad (ALTL), tam ad, yaygın kısaltma (ALT, SGPT), Türkçe ad (potasyum, demir, D vitamini) ya da ACN kodu yazılabilir. Küçük yazım hatalarını tolere eder.
+- **Cihaz filtresi:** Tümü / c 502 / e 801.
+- **Test tablosu:** Ana sayfada tüm testler; başlıklara tıklayarak sıralanır. Yıldızlanan testler en üstte "Favoriler" altında durur (yalnızca o tarayıcıda saklanır).
+- **Test sayfası:** Stabilite tablosu (numune tipi × sıcaklık), hemoliz/lipemi/ikter limitleri, e 801 testlerinde biotin, diğer numune notları, labın kendi notları, kaynak (method sheet sürümü, tarihi, sayfası) ve "Orijinal metni göster" ile PDF'teki İngilizce cümleler.
+- **Kırmızı bant:** Method sheet hemolizli numuneyi kesin olarak kabul etmiyorsa test sayfasında büyük kırmızı uyarı çıkar.
+- **"Bu numune kabul edilir mi?":** Cihazın verdiği H, L, I index değerleri girilir; site her biri için "Uygun" ya da "Limit aşıldı" yazar. e 801 limitleri konsantrasyon olarak yazılıdır; method sheet index ile konsantrasyon arasındaki karşılığı açıkça vermiyorsa site karşılaştırma yapmaz ve "Değerlendirmeyi lab yapmalı" yazar. **Bu kontrol yalnızca yardımcıdır.**
+- **Sarı etiket:** "Lab tarafından henüz doğrulanmadı" yazan kayıtlar kontrol raporuyla onaylanmamıştır.
+- **Duvar tablosu:** Üst bardaki tablo simgesi tüm testleri A4'e yazdırılabilir bir tabloda gösterir (c 502 ve e 801 ayrı sayfalarda). Tek bir test sayfası da "Yazdır" ile A4'e basılabilir.
+- **İnternetsiz çalışma:** Site bir kez açıldıktan sonra internet yokken de açılır.
 
-Method sheet PDF'leri bu repoya **konmaz** (`.gitignore` engeller).
+## Telefona uygulama gibi ekleme
+
+- **iPhone (Safari):** Siteyi açın → alttaki paylaş simgesi → **Ana Ekrana Ekle**.
+- **Android (Chrome):** Siteyi açın → sağ üstteki üç nokta → **Ana ekrana ekle** (ya da **Uygulamayı yükle**).
+
+## Yeni method sheet gelince ne yapılır?
+
+1. Roche eLabDoc'tan yeni PDF'leri indirin ve hepsini tek bir **zip** dosyası yapın.
+2. Claude'a zip'i yükleyip şunu yazın:
+
+> "Yeni method sheet'ler ekte. README'deki güncelleme adımlarını izle: `scripts/hepsini_calistir.py` ile veriyi çıkar, otomatik kontrolü çalıştır, değişen testleri, şüpheli testleri, cihaz dışı PDF'leri ve sürüm çakışmalarını bana listele, kontrol raporunu hazırla. Ben onaylayınca yayına al. PDF'leri repoya koyma."
+
+3. Claude size bir **kontrol raporu** (tek HTML sayfa) verir. Her testte çıkarılan değerle PDF'teki orijinal cümle yan yana durur. Her test için **Doğru** ya da **Düzeltilecek** işaretleyin, en altta **Listeyi hazırla** deyip çıkan metni Claude'a yapıştırın.
+4. Doğru işaretlenen testlerin sarı "doğrulanmadı" etiketi kalkar. Bir testin PDF'i değişirse o testin onayı kendiliğinden düşer ve yeniden kontrol edilmesi gerekir.
 
 ## Lab notu nasıl eklenir? (kod bilmeden)
 
-1. GitHub'da repoyu açın ve `data` klasörüne, sonra `lab-notlari.json` dosyasına tıklayın.
+Lab notları sitede Roche bilgisinden ayrı renkte, **"Lab notu"** başlığıyla görünür.
+
+1. GitHub'da repoyu açın, `data` klasörüne, sonra `lab-notlari.json` dosyasına tıklayın.
 2. Sağ üstteki kalem simgesine (**Edit this file**) tıklayın.
-3. `"notlar": [` satırının altındaki listeye yeni bir not ekleyin. Her not süslü parantez içindedir ve notlar arasında **virgül** olmalıdır. Örnek:
+3. `"notlar": [` satırının altındaki listeye yeni bir not ekleyin. Her not süslü parantez içindedir ve notların arasında **virgül** olmalıdır:
 
 ```json
 {
@@ -47,26 +68,63 @@ Method sheet PDF'leri bu repoya **konmaz** (`.gitignore` engeller).
 - `not`: Notun metni. İçinde çift tırnak (`"`) kullanmayın.
 - `tarih`: Notun eklendiği tarih, `YYYY-AA-GG` biçiminde.
 
-4. Sayfanın altında **Commit changes** düğmesine basın. Bir iki dakika içinde sitede görünür.
+4. Sayfanın altındaki **Commit changes** düğmesine basın. Bir iki dakika içinde sitede görünür.
 
-Dikkat: Son notun arkasına virgül koymayın; iki not arasına mutlaka virgül koyun. Kaydettikten sonra site boş açılırsa büyük ihtimalle bir virgül ya da tırnak eksiktir. Dosyanın geçmişinden (**History**) önceki hâline dönebilir ya da Claude'a "lab-notlari.json bozuldu, düzelt" diyebilirsiniz.
+**Dikkat:** İki not arasına mutlaka virgül koyun, son notun arkasına koymayın. Kaydettikten sonra site boş açılırsa büyük ihtimalle bir virgül ya da tırnak eksiktir. Dosyanın geçmişinden (**History**) önceki hâline dönebilir ya da Claude'a "lab-notlari.json bozuldu, düzelt" diyebilirsiniz.
 
-## Eş anlamlı ad nasıl eklenir?
+## Arama için yeni ad nasıl eklenir?
 
-`data/es-anlamlilar.json` içinde ilgili grubu bulun ve `adlar` listesine yeni adı ekleyin, örn. `"adlar": ["demir", "serum demiri", "Fe", "yeni ad"]`. `eslesir` listesi, bu adların hangi testlere bağlanacağını belirler (testin İngilizce tam adında ya da kısa adında geçen bir kelime).
+`data/es-anlamlilar.json` dosyasında her satır bir gruptur:
 
-## Yeni method sheet gelince
+```json
+{"adlar": ["demir", "serum demiri", "Fe"], "eslesir": ["Iron"]}
+```
 
-PDF'leri indirip tek bir zip yapın, Claude'a yükleyin ve şunu yazın:
+- `adlar`: Kullanıcının arama kutusuna yazabileceği adlar. Yeni adı bu listeye ekleyin.
+- `eslesir`: Bu adların hangi testlere bağlanacağı. Testin İngilizce tam adında ya da kısa adında **tam kelime olarak** geçen bir parça (büyük/küçük harf fark etmez).
 
-> "Yeni method sheet'ler ekte. README'deki güncelleme adımlarını izle: PDF'lerden veriyi çıkar, otomatik kontrolü çalıştır, değişen testleri ve şüpheli testleri bana listele, kontrol raporunu hazırla. Onaylayınca yayına al."
+Yeni bir grup eklemek için mevcut bir satırı kopyalayıp altına yapıştırın, değiştirin ve satır sonuna virgül koyun (son satır hariç).
 
-Güncellenen testlerin `dogrulandi` alanı yeniden `false` olur; lab kontrol raporuyla tekrar doğrular.
+## Veri nasıl çıkarılıyor ve kontrol ediliyor?
 
-## GitHub Pages'i açma
+Tek kaynak Roche method sheet PDF'leridir. Hiçbir değer ezberden, internetten ya da başka testlerden tahmin edilerek yazılmaz. PDF'te olmayan bilgi sitede "Method sheet'te belirtilmemiş" olarak görünür.
 
-1. Repoda **Settings** sekmesine girin.
-2. Soldaki menüden **Pages**'e tıklayın.
-3. **Build and deployment** altında **Source: Deploy from a branch** seçin.
-4. **Branch** olarak `main`, klasör olarak `/ (root)` seçip **Save**'e basın.
-5. Birkaç dakika sonra site https://numune-rehberi.github.io/ adresinde açılır.
+Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirements.txt`):
+
+| Adım | Komut | Ne yapar |
+|---|---|---|
+| Hepsi | `python3 scripts/hepsini_calistir.py <pdf-klasörü>` | Aşağıdaki 1–4'ü sırayla çalıştırır. Site verisine dokunmaz. |
+| 1 | `metin_cikar.py <pdf-klasörü>` | PDF'leri sayfa sayfa metne çevirir (`metin/`). |
+| 2 | `veri_cikar.py [--yayinla]` | Kısa ad, tam ad, ACN, numune tipleri, stabilite, HIL, biotin, notlar, kaynak ve orijinal cümleleri çıkarır. Aynı testin birden fazla sürümü varsa en yeni tarihliyi seçer. c 502 / e 801 dışındaki PDF'leri ayrı listeler. Emin olamadığı her kaydı **şüpheli** listesine koyar. |
+| 3 | `dogrula.py` | Veri dosyasındaki her sayının (süre, limit, konsantrasyon, ACN) PDF metninde ve ilgili orijinal cümlede gerçekten geçtiğini, orijinal cümlelerin PDF'te kelimesi kelimesine bulunduğunu kontrol eder. Geçmeyen her değeri listeler. |
+| 4 | `rapor.py` | Laboratuvar için kontrol raporunu üretir (`rapor/kontrol-raporu.html`). |
+| 5 | `dogrulandi_isle.py <liste.txt>` | Rapordan kopyalanan listeyi işler; doğru işaretlenen testler `dogrulandi: true` olur. |
+
+`--yayinla` verilene kadar sitedeki veri değişmez; her şey önce `rapor/` klasörüne yazılır. `metin/` ve `rapor/` klasörleri ile PDF'ler repoya girmez (`.gitignore`).
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `index.html`, `site.css`, `site.js` | Sitenin kendisi (saf HTML/CSS/JavaScript, kütüphane yok). |
+| `sw.js`, `manifest.webmanifest` | İnternetsiz çalışma ve "ana ekrana ekle". |
+| `404.html` | Bulunamayan sayfalar için. |
+| `data/testler.json` | Method sheet'lerden çıkarılan veri. Elle düzenlenmez, scriptlerle üretilir. |
+| `data/lab-notlari.json` | Labın kendi kuralları. Elle düzenlenebilir. |
+| `data/es-anlamlilar.json` | Arama için Türkçe adlar ve kısaltmalar. Elle düzenlenebilir. |
+| `scripts/` | Veri çıkarma, doğrulama ve kontrol raporu scriptleri. |
+| `icons/`, `favicon.ico` | Site ve telefon ikonları, paylaşım görseli. |
+
+## Site güncellenmiyor gibi görünürse
+
+Yeni sürüm yayınlandıktan sonra ilk açılışta site kendini bir kez yeniler. Yine de eski görünüyorsa bilgisayarda **Ctrl+Shift+R** (Mac'te **Cmd+Shift+R**) yapın, telefonda sayfayı kapatıp yeniden açın. Kod dosyalarının listesi değişirse `sw.js` içindeki `SURUM` numarası artırılmalıdır.
+
+## GitHub Pages ayarı
+
+Site açık ve `main` dalından yayınlanıyor. Kapanırsa: repoda **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, `/ (root)` → Save**.
+
+## Lisans
+
+Kod [MIT lisansı](LICENSE) ile paylaşılmıştır. Telif sahibi: Numune Rehberi.
+
+**Lisans yalnızca kodu kapsar. Test verileri Roche Diagnostics method sheet'lerinden derlenmiştir ve Roche'a aittir.**
