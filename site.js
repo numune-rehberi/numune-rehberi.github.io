@@ -11,7 +11,9 @@
     cihaz: '',
     sorgu: '',
     favoriler: favorileriOku(),
-    siralama: { k: '', yon: 1 }
+    siralama: { k: '', yon: 1 },
+    grup: '',
+    grupHaritasi: {}
   };
   var $ = function (s) { return document.querySelector(s); };
   var icerik = $('#icerik');
@@ -138,8 +140,37 @@
     return enIyi;
   }
 
+  // Test grubu: önce method sheet'ten çıkarılan (t.grup), yoksa labın data/test-gruplari.json dosyası
+  var GRUP_SIRASI = ['Klinik kimya', 'Spesifik protein', 'İlaç düzeyi', 'İdrar/BOS', 'Hormon', 'Tümör belirteci',
+    'Kardiyak belirteç', 'Anemi ve vitamin', 'Enfeksiyon serolojisi', 'Kemik metabolizması', 'Diğer'];
+  var GRUPSUZ = '__yok__';
+  function testGrubu(t) {
+    if (t.grup) return t.grup;
+    var h = durum.grupHaritasi;
+    return h[t.kisaAd + '|' + t.cihaz] || h[t.kisaAd] || '';
+  }
   function filtrele(liste) {
-    return durum.cihaz ? liste.filter(function (t) { return t.cihaz === durum.cihaz; }) : liste;
+    return liste.filter(function (t) {
+      if (durum.cihaz && t.cihaz !== durum.cihaz) return false;
+      if (durum.grup === GRUPSUZ) return !testGrubu(t);
+      if (durum.grup && testGrubu(t) !== durum.grup) return false;
+      return true;
+    });
+  }
+  function grupSecici() {
+    var var_ = {}, grupsuz = 0;
+    durum.testler.forEach(function (t) { var g = testGrubu(t); if (g) var_[g] = (var_[g] || 0) + 1; else grupsuz++; });
+    var adlar = Object.keys(var_).sort(function (a, b) {
+      var x = GRUP_SIRASI.indexOf(a), y = GRUP_SIRASI.indexOf(b);
+      return (x === -1 ? 99 : x) - (y === -1 ? 99 : y) || a.localeCompare(b, 'tr');
+    });
+    if (!adlar.length) return '';
+    var sec = function (v) { return durum.grup === v ? ' selected' : ''; };
+    return '<label class="grup-secici"><span>Grup</span><select id="grup-sec">' +
+      '<option value=""' + sec('') + '>Tüm gruplar</option>' +
+      adlar.map(function (g) { return '<option value="' + esc(g) + '"' + sec(g) + '>' + esc(g) + ' (' + var_[g] + ')</option>'; }).join('') +
+      (grupsuz ? '<option value="' + GRUPSUZ + '"' + sec(GRUPSUZ) + '>Grubu belirtilmemiş (' + grupsuz + ')</option>' : '') +
+      '</select></label>';
   }
   function sirala(liste) {
     return liste.slice().sort(function (a, b) {
@@ -230,6 +261,7 @@
   }
 
   // ---------------------------------------------------------------- liste (tablo) görünümü
+  var HEMOLIZ_IPUCU = 'c 502\'de H index, e 801\'de hemoglobin konsantrasyonu olarak method sheet\'teki gibi gösterilir.';
   var SUTUNLAR = [
     { k: 'test', ad: 'Test', sinif: 'kol-test' },
     { k: 'cihaz', ad: 'Cihaz', sinif: 'kol-cihaz' },
@@ -237,7 +269,7 @@
     { k: 'oda', ad: 'Oda sıc.', sinif: 'kol-sure' },
     { k: 'buzdolabi', ad: '2–8 °C', sinif: 'kol-sure' },
     { k: 'dondurucu', ad: '−20 °C', sinif: 'kol-sure' },
-    { k: 'hemoliz', ad: 'Hemoliz', sinif: 'kol-hemoliz' }
+    { k: 'hemoliz', ad: 'Hemoliz', sinif: 'kol-hemoliz', ipucu: HEMOLIZ_IPUCU }
   ];
 
   function siralamaAnahtari(t, k) {
@@ -294,7 +326,8 @@
       var aktif = s.k === c.k;
       var sira = aktif ? (s.yon === 1 ? 'ascending' : 'descending') : 'none';
       return '<th scope="col" class="' + c.sinif + '" aria-sort="' + sira + '"><button type="button" class="sirala-btn' + (aktif ? ' aktif' : '') + '" data-sirala="' + c.k + '">' +
-        c.ad + ikon(aktif ? (s.yon === 1 ? 'yukari' : 'asagi') : 'sirala', 'sirala-ikon') + '</button></th>';
+        c.ad + ikon(aktif ? (s.yon === 1 ? 'yukari' : 'asagi') : 'sirala', 'sirala-ikon') + '</button>' +
+        (c.ipucu ? '<span class="ipucu" tabindex="0" role="note" aria-label="' + esc(c.ipucu) + '" data-ipucu="' + esc(c.ipucu) + '">' + ikon('bilgi') + '</span>' : '') + '</th>';
     }).join('') + '<th class="kol-git"><span class="gizli">Aç</span></th></tr></thead>';
   }
 
@@ -319,9 +352,9 @@
       var hepsi = kullaniciSiralamasi(sirala(filtrele(durum.testler)));
       var fav = hepsi.filter(function (t) { return favoriMi(t.id); });
       ust = '<div class="liste-ust"><h1 class="liste-baslik">Testler' + (durum.cihaz ? ' · cobas ' + esc(durum.cihaz) : '') + '</h1>' +
-        '<span class="liste-sayi">' + hepsi.length + ' test</span></div>';
+        '<div class="liste-ust-sag">' + grupSecici() + '<span class="liste-sayi">' + hepsi.length + ' test</span></div></div>';
       if (!hepsi.length) {
-        icerik.innerHTML = '<div class="sayfa">' + ust + '<div class="bos"><strong>Bu cihaz için test yok</strong></div></div>';
+        icerik.innerHTML = '<div class="sayfa">' + ust + '<div class="bos"><strong>Bu süzgeçte test yok</strong><span>Cihaz ya da grup seçimini değiştirin.</span></div></div>';
         return;
       }
       if (fav.length) govdeler += '<tbody class="fav-govde">' + grupSatiri(ikon('yildiz', 'grup-ikon') + 'Favoriler', fav.length) + fav.map(tabloSatiri).join('') + '</tbody>';
@@ -329,7 +362,7 @@
     }
     icerik.innerHTML = '<div class="sayfa">' + ust +
       '<div class="tablo-cerceve"><table class="ana-tablo">' + tabloBasligi() + govdeler + '</table></div>' +
-      '<p class="tablo-not"><span class="dipnot">*</span> Ek koşul var (örn. santrifüj sonrası); ayrıntısı test sayfasında. “–” method sheet\'te belirtilmemiş demektir.</p></div>';
+      '<p class="tablo-not"><span class="dipnot">*</span> Ek koşul var (örn. santrifüj sonrası); ayrıntısı test sayfasında. “–” method sheet\'te belirtilmemiş demektir. Hemoliz: ' + HEMOLIZ_IPUCU + '</p></div>';
   }
 
   // ---------------------------------------------------------------- detay
@@ -347,7 +380,7 @@
     function anahtarBul(s) {
       return GRUPLAR.some(function (g) { return g.k === s.grup; }) ? s.grup : 'diger:' + s.sicaklik;
     }
-    var h = '<div class="tablo-kap"><table class="veri-tablo stab"><thead><tr><th scope="col">Numune</th>';
+    var h = '<div class="tablo-kap stab-tablo-kap"><table class="veri-tablo stab"><thead><tr><th scope="col">Numune</th>';
     sutunlar.forEach(function (c) { h += '<th scope="col">' + esc(c.ad) + '</th>'; });
     h += '</tr></thead><tbody>';
     tipler.forEach(function (tip) {
@@ -365,7 +398,20 @@
       });
       h += '</tr>';
     });
-    return h + '</tbody></table></div>';
+    h += '</tbody></table></div>';
+    // Dar ekran: her numune tipi alt alta bir blok
+    h += '<div class="stab-bloklar">' + tipler.map(function (tip) {
+      return '<div class="stab-blok"><div class="stab-blok-ad">' + esc(tip) + '</div><dl>' + sutunlar.map(function (c) {
+        var hucre = st.filter(function (s) { return s.numuneTipi === tip && anahtarBul(s) === c.k; });
+        return '<div class="stab-blok-satir"><dt>' + esc(c.ad) + '</dt><dd>' + (hucre.length ? hucre.map(function (s) {
+          var alt = [];
+          if (c.k.indexOf('diger:') !== 0 && s.sicaklik && normal(s.sicaklik) !== normal(c.ad)) alt.push(s.sicaklik);
+          if (s.kosul) alt.push(s.kosul);
+          return '<span class="sure">' + esc(s.sure || 'Belirtilmemiş') + '</span>' + (alt.length ? '<span class="kosul">' + esc(alt.join(' · ')) + '</span>' : '');
+        }).join('') : '<span class="soluk">Belirtilmemiş</span>') + '</dd></div>';
+      }).join('') + '</dl></div>';
+    }).join('') + '</div>';
+    return h;
   }
 
   var HIL_AD = { hemoliz: ['Hemoliz', 'H', 'Hemolizli numune kullanılmamalı'], lipemi: ['Lipemi', 'L', 'Lipemik numune kullanılmamalı'], ikter: ['İkter', 'I', 'İkterik numune kullanılmamalı'] };
@@ -438,21 +484,23 @@
     var k = t.kaynak || {};
     var satirlar = [];
     if (t.ornek) {
-      satirlar.push(['Kaynak', 'Örnek veri, gerçek bir method sheet\'e dayanmıyor']);
+      satirlar = null;
     } else {
       satirlar.push(['Method sheet', esc(k.versiyon || '–')]);
       satirlar.push(['Tarih', esc(k.tarih || '–')]);
       satirlar.push(['Sayfa', k.sayfa ? esc(k.sayfa) : '–']);
       if (k.dosya) satirlar.push(['Dosya', '<span class="dosya">' + esc(k.dosya) + '</span>']);
     }
-    var h = '<dl class="kaynak-liste">' + satirlar.map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>';
+    var h = satirlar
+      ? '<dl class="kaynak-liste">' + satirlar.map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + s[1] + '</dd>'; }).join('') + '</dl>'
+      : '<p class="kaynak-metin">Örnek veri; gerçek bir method sheet\'e dayanmıyor.</p>';
     h += t.dogrulandi
       ? '<p class="durum-etiket uygun">' + ikon('uygun') + 'Lab tarafından doğrulandı</p>'
       : '<p class="durum-etiket dogrulanmadi">' + ikon('uyari') + 'Lab tarafından henüz doğrulanmadı</p>';
     return bolum(ikon('belge', 'baslik-ikon') + 'Kaynak', h);
   }
 
-  var ORJ_AD = { stabilite: 'Stabilite', hemoliz: 'Hemoliz', lipemi: 'Lipemi', ikter: 'İkter', biotin: 'Biotin', diger: 'Diğer' };
+  var ORJ_AD = { grup: "Grup", stabilite: 'Stabilite', hemoliz: 'Hemoliz', lipemi: 'Lipemi', ikter: 'İkter', biotin: 'Biotin', diger: 'Diğer' };
   function orijinalMetin(t) {
     var o = t.orijinalMetin || {};
     var bloklar = Object.keys(o).filter(function (k) { return !bos(o[k]); });
@@ -484,7 +532,8 @@
       '<p class="detay-tam">' + esc(t.tamAd) + '</p>' +
       '<dl class="detay-bilgi"><div><dt>Numune</dt><dd>' + esc(bos(tipler) ? BELIRTILMEMIS : tipler.join(', ')) + '</dd></div>' +
       '<div><dt>ACN</dt><dd>' + (t.acn ? esc(t.acn) : '<span class="soluk">–</span>') + '</dd></div>' +
-      '<div><dt>Cihaz</dt><dd>cobas ' + esc(t.cihaz) + '</dd></div></dl></header>';
+      '<div><dt>Cihaz</dt><dd>cobas ' + esc(t.cihaz) + '</dd></div>' +
+      '<div><dt>Grup</dt><dd>' + (testGrubu(t) ? esc(testGrubu(t)) : '<span class="soluk">Belirtilmemiş</span>') + '</dd></div></dl></header>';
     if (t.hemolizYasak) h += '<div class="yasak-bant" role="alert">' + ikon('yasak') + '<div><b>Hemolizli numune kullanılmamalı</b><span>Method sheet bu test için hemolizli numuneyi kabul etmiyor.</span></div></div>';
     h += '<div class="detay-izgara"><div class="detay-ana">';
     h += labNotlariKutusu(t);
@@ -753,6 +802,13 @@
     if (e.key === 'ArrowDown' && tumu[i + 1]) { e.preventDefault(); tumu[i + 1].focus(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); (tumu[i - 1] || arama).focus(); }
   });
+  icerik.addEventListener('change', function (e) {
+    if (e.target.id === 'grup-sec') {
+      durum.grup = e.target.value;
+      listeGoster();
+      var sec = $('#grup-sec'); if (sec) sec.focus();
+    }
+  });
   icerik.addEventListener('input', function (e) {
     var form = e.target.closest('form[data-kontrol]');
     if (form) kontrolGuncelle(form);
@@ -813,8 +869,10 @@
   Promise.all([
     getir('data/testler.json'),
     getir('data/lab-notlari.json', { notlar: [] }),
-    getir('data/es-anlamlilar.json', { gruplar: [] })
+    getir('data/es-anlamlilar.json', { gruplar: [] }),
+    getir('data/test-gruplari.json', { gruplar: {} })
   ]).then(function (s) {
+    durum.grupHaritasi = (s[3] && s[3].gruplar) || {};
     durum.meta = s[0].meta || {};
     durum.testler = (s[0].testler || []).filter(function (t) { return t && t.id && t.kisaAd; });
     durum.labNotlari = s[1].notlar || [];

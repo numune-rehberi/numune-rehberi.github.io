@@ -11,6 +11,7 @@
       "kisaAd": "TESTA",
       "tamAd": "Test A — Klinik kimya örneği",
       "cihaz": "c 502",
+      "grup": "Klinik kimya",
       "acn": "9001",
       "numuneTipleri": [
         "Serum",
@@ -117,6 +118,7 @@
       "kisaAd": "TESTB",
       "tamAd": "Test B — Klinik kimya örneği (hemoliz yasak)",
       "cihaz": "c 502",
+      "grup": "Klinik kimya",
       "acn": "9002",
       "numuneTipleri": [
         "Serum",
@@ -190,6 +192,7 @@
       "kisaAd": "TESTC",
       "tamAd": "Test C — İmmünoassay örneği",
       "cihaz": "e 801",
+      "grup": "Hormon",
       "acn": "9003",
       "numuneTipleri": [
         "Serum",
@@ -283,6 +286,7 @@
       "kisaAd": "TESTD",
       "tamAd": "Test D — İmmünoassay örneği (eksik bilgi)",
       "cihaz": "e 801",
+      "grup": null,
       "acn": null,
       "numuneTipleri": [
         "Serum"

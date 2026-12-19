@@ -2,7 +2,7 @@
    Tüm dosyalar önce internetten alınır (tarayıcı önbelleğini atlayarak yeniden doğrulanır),
    böylece yeni sürüm yayınlanınca hemen görünür. İnternet yoksa son kaydedilen kopya açılır.
    Dosya listesi değişince SURUM numarasını artırın. */
-var SURUM = 'nr-v5';
+var SURUM = 'nr-v6';
 var KABUK = [
   './',
   'index.html',
@@ -16,7 +16,8 @@ var KABUK = [
   'favicon.ico',
   'data/testler.json',
   'data/lab-notlari.json',
-  'data/es-anlamlilar.json'
+  'data/es-anlamlilar.json',
+  'data/test-gruplari.json'
 ];
 
 self.addEventListener('install', function (e) {
