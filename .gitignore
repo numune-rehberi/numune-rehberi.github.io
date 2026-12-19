@@ -1,0 +1,10 @@
+# Method sheet PDF'leri ve arşivler public repoya girmez
+*.pdf
+*.PDF
+*.zip
+*.ZIP
+pdf/
+pdfler/
+metin/
+__pycache__/
+.DS_Store

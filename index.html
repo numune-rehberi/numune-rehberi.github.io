@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Numune Rehberi</title>
+  <meta name="description" content="cobas c 502 / e 801 testleri için numune stabilitesi ve hemoliz, lipemi, ikter şartları">
+  <meta name="theme-color" content="#f6f8fa">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Tema, sayfa çizilmeden önce uygulanır (yanıp sönmeyi önler)
+    try { if (localStorage.getItem('nr-tema') === 'koyu') document.documentElement.dataset.tema = 'koyu'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="ust">
+    <div class="ust-satir">
+      <a class="site-adi" href="#" id="ana-link">Numune Rehberi</a>
+      <div class="ust-araclar">
+        <button type="button" class="arac-btn" id="duvar-btn" title="Tüm testler stabilite tablosu (yazdırmak için)">Duvar tablosu</button>
+        <button type="button" class="arac-btn" id="tema-btn" aria-label="Koyu temaya geç" title="Tema">☾</button>
+      </div>
+    </div>
+    <div class="arama-kutu" role="search">
+      <label for="arama" class="gizli">Test ara</label>
+      <input id="arama" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             placeholder="Test ara: ALT, potasyum, TSH, ferritin…" autofocus>
+      <button type="button" id="arama-temizle" class="temizle" aria-label="Aramayı temizle" hidden>×</button>
+    </div>
+    <div class="filtre" role="radiogroup" aria-label="Cihaz filtresi">
+      <button type="button" role="radio" class="filtre-btn" data-cihaz="" aria-checked="true">Tümü</button>
+      <button type="button" role="radio" class="filtre-btn" data-cihaz="c 502" aria-checked="false">c 502</button>
+      <button type="button" role="radio" class="filtre-btn" data-cihaz="e 801" aria-checked="false">e 801</button>
+    </div>
+  </header>
+
+  <div id="ornek-bant" class="ornek-bant" hidden>ÖRNEK VERİ: Bu sayfadaki kayıtlar uydurmadır, gerçek değer değildir. Numune kararı için kullanmayın.</div>
+  <div id="cevrimdisi-bant" class="cevrimdisi-bant" hidden>İnternet yok. Önbellekteki veri gösteriliyor.</div>
+
+  <main id="icerik">
+    <p class="yukleniyor">Yükleniyor…</p>
+  </main>
+
+  <footer class="alt">
+    <p class="alt-ad">Numune Rehberi</p>
+    <p>Bu site Roche method sheet'lerinden derlenmiştir ve resmi Roche belgesi değildir. Esas olan, kullanılan kit lotuna ait güncel method sheet'tir. Son güncelleme: <span id="son-guncelleme">–</span></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
