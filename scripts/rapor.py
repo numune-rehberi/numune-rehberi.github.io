@@ -46,6 +46,11 @@ def sayi(n):
     return yaz(n)
 
 
+def hb_gdl(k):
+    """Hemoglobin limitleri sitede mg/dL gösterilir (1 g/dL = 1000 mg/dL)."""
+    return bool(re.match(r'(?i)^g/dl$', k.get('birim') or '')) and bool(re.match(r'(?i)^(hb|hemoglobin)', k.get('madde') or ''))
+
+
 def hemoliz_turu(t):
     o = t.get('hemoliz') or {}
     if o.get('durum') == 'yasak':
@@ -83,8 +88,12 @@ def hil_yaz(o, harf, tur=''):
     if 'konsantrasyonLimit' in o:
         k = o['konsantrasyonLimit']
         isr = '<' if k.get('isaret') == '<' else '≤'
-        dm = y(k['degerMetni']) if k.get('degerMetni') is not None else sayi(k['deger'])
-        parca.append(f'<b>{e(k.get("madde", ""))} {isr} {dm} {e(k["birim"])}</b>' + (f' <span class="soluk">({isr} {y(k["diger"])})</span>' if k.get('diger') else ''))
+        birim = k['birim']
+        if hb_gdl(k):
+            dm, birim = sayi(round(k['deger'] * 1000)), 'mg/dL'
+        else:
+            dm = y(k['degerMetni']) if k.get('degerMetni') is not None else sayi(k['deger'])
+        parca.append(f'<b>{e(k.get("madde", ""))} {isr} {dm} {e(birim)}</b>' + (f' <span class="soluk">({isr} {y(k["diger"])})</span>' if k.get('diger') else ''))
     if o.get('durum') == 'metin':
         parca.append('<i>Sayısal limit yok, metin aynen alındı</i>')
     if o.get('etkiYonu'):

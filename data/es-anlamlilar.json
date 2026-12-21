@@ -24,7 +24,7 @@
     {"adlar": ["HDL", "HDL kolesterol"], "eslesir": ["HDL-Cholesterol", "HDL-Kolesterol"]},
     {"adlar": ["LDL", "LDL kolesterol"], "eslesir": ["LDL-Cholesterol", "LDL-Kolesterol"]},
     {"adlar": ["kalsiyum", "Ca"], "eslesir": ["Calcium"]},
-    {"adlar": ["fosfor", "inorganik fosfor", "fosfat"], "eslesir": ["Phosphate"]},
+    {"adlar": ["fosfor", "inorganik fosfor", "fosfat"], "eslesir": ["Phosphate (Inorganic)"]},
     {"adlar": ["magnezyum", "Mg"], "eslesir": ["Magnesium"]},
     {"adlar": ["demir", "serum demiri", "Fe"], "eslesir": ["Iron"]},
     {"adlar": ["demir bağlama", "UIBC", "TDBK"], "eslesir": ["Iron Binding"]},
