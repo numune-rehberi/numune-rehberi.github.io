@@ -2,8 +2,8 @@
  "meta": {
   "ornekVeri": false,
   "sonGuncelleme": "2026-12-21",
-  "kaynakNotu": "Türkçe Roche method sheet'leri (2015–2020 tarihli). Lab, bilgilerin güncel olduğunu bildirdi.",
-  "testSayisi": 37
+  "kaynakNotu": "Türkçe Roche method sheet'leri (2015–2021 tarihli). e 801 testleri cobas e 411/601/602 için yazılmış Elecsys belgelerinden alındı. Lab, bilgilerin güncel olduğunu bildirdi.",
+  "testSayisi": 77
  },
  "testler": [
   {
@@ -4530,6 +4530,5157 @@
      "Test etmeden önce buzu çözdürülen örnekleri birkaç kez aşağı yukarı çevirin.",
      "Valproik asit analizi için örnekler dozdan hemen önce, tercihen aç karnına alınmalıdır.",
      "Diğer antiepileptik ajanların varlığında veya kesilmesi sırasında valproik asit uygulanırken daha sık izleme gerekli olabilir.2"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-CCP-e801",
+   "kisaAd": "Anti-CCP",
+   "tamAd": "Elecsys Anti-CCP",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "810"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "202"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.5,
+     "degerMetni": "0.5",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.311 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 25,
+     "degerMetni": "25",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "427 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Anti-CCP.ms_05031656190.V7.tr.pdf",
+    "belgeNo": "ms_05031656190V7.0",
+    "versiyon": "V 7.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 3 gün, -20 °C (± 5 °C)'de 1 ay stabildir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.311 mmol/L veya < 0.5 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.311 mmol/L veya < 0.5 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.311 mmol/L veya < 0.5 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.311 mmol/L veya < 0.5 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-HBs-e801",
+   "kisaAd": "Anti-HBs",
+   "tamAd": "Antibody to hepatitis B surface antigen (anti-HBs)",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [],
+   "numuneTipleri": [
+    "Serum",
+    "K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "6 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Numuneler 6 kere dondurulabilir"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.5,
+     "degerMetni": "1.5",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.93 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 30,
+     "degerMetni": "30",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "513 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Lityum heparin, sodyum sitrat veya sodyum florür/potasyum oksalat ile işleme tabi tutulmuş plazma kullanılırsa, elde edilen veriler serumdan elde edilenden % 25 düşük olacaktır.",
+    "Ayırma jeli içeren lityum heparinli plazma tüplerini kullanmayın.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Anti-HBs.ms_11820524122.V20.tr.pdf",
+    "belgeNo": "ms_11820524122V20.0",
+    "versiyon": "V 20.0",
+    "tarih": "2019-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 6 gün, -20 °C'de 3 ay stabildir.",
+     "Numuneler 6 kere dondurulabilir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Lityum heparin, sodyum sitrat veya sodyum florür/potasyum oksalat ile işleme tabi tutulmuş plazma kullanılırsa, elde edilen veriler serumdan elde edilenden % 25 düşük olacaktır.",
+     "Ayırma jeli içeren lityum heparinli plazma tüplerini kullanmayın.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-HCVII-e801",
+   "kisaAd": "Anti-HCV II",
+   "tamAd": "Elecsys Anti-HCV II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1020"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "286"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, Na-heparin, K2-EDTA, K3-EDTA, ACD, CPDA ve Na-sitratlı plazma ve ayırma jeli içeren plazma tüpleri",
+    "CPD ve CP2D'li plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": "Canlı hastalar ve kalbi atan donörler"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": "Canlı hastalar ve kalbi atan donörler"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Canlı hastalar ve kalbi atan donörler; Numuneler 6 kez dondurulabilir"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": "Kadavra örnekleri"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": "Kadavra örnekleri"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.00",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 42,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Donörün kalbi hala atıyor iken elde edilen donör numuneleri de dahil olmak üzere, canlı hastalar, kan donörleri veya tek tek organ, doku veya hücre donörlerinden toplanan örnekler kullanılabilir.",
+    "Kadavra kan örneklerinin (post-mortem, kalp atımı olmadan toplanan örnekler) kullanımı için performans, ölümden 24 saat sonra elde edilen numunelerle Paul-Ehrlich-Institut önerilerine1 göre belirlenmiştir.",
+    "Canlı donörlere kıyasla kadavradan alınan katkısız (non-reaktif) veya saflığı bozulmuş (reaktif) örneklerde kalitatif farklar gözlenmemiştir.",
+    "Numuneler 3 kez dondurulabilir.",
+    "Serum ve plazma dışında vücut sıvılarıyla Elecsys Anti-HCV II testinin performansı belirlenmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "Anti-HCV II.ms_06368921190.V8.tr.pdf",
+    "belgeNo": "ms_06368921190V8.0",
+    "versiyon": "V 8.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite: Canlı hastalar için ve donörün kalbi halen atıyorken alınan donör örnekleri için: 20-25 °C'de 7 gün, 2-8 °C'de 14 gün, -20 °C (± 5 °C)'de 3 ay stabildir.",
+     "Numuneler 6 kez dondurulabilir.",
+     "Kadavra örnekleri için: 20-25 °C'de 3 gün, 2-8 °C'de 7 gün stabildir.",
+     "Numuneler 3 kez dondurulabilir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.00 g/dL), lipemi (İntralipid < 2000 mg/dL) ve biotinden (< 172 nmol/L veya < 42 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.00 g/dL), lipemi (İntralipid < 2000 mg/dL) ve biotinden (< 172 nmol/L veya < 42 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.00 g/dL), lipemi (İntralipid < 2000 mg/dL) ve biotinden (< 172 nmol/L veya < 42 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.00 g/dL), lipemi (İntralipid < 2000 mg/dL) ve biotinden (< 172 nmol/L veya < 42 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Donörün kalbi hala atıyor iken elde edilen donör numuneleri de dahil olmak üzere, canlı hastalar, kan donörleri veya tek tek organ, doku veya hücre donörlerinden toplanan örnekler kullanılabilir.",
+     "Kadavra kan örneklerinin (post-mortem, kalp atımı olmadan toplanan örnekler) kullanımı için performans, ölümden 24 saat sonra elde edilen numunelerle Paul-Ehrlich-Institut önerilerine1 göre belirlenmiştir.",
+     "Canlı donörlere kıyasla kadavradan alınan katkısız (non-reaktif) veya saflığı bozulmuş (reaktif) örneklerde kalitatif farklar gözlenmemiştir.",
+     "Numuneler 3 kez dondurulabilir.",
+     "Serum ve plazma dışında vücut sıvılarıyla Elecsys Anti-HCV II testinin performansı belirlenmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-SARS-CoV-2-e801",
+   "kisaAd": "Anti-SARS-CoV-2",
+   "tamAd": "Elecsys Anti-SARS-CoV-2",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "3000"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "737"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "28 gün",
+     "kosul": "Numuneler iki kez dondurulabilir"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "metin",
+    "not": [
+     "Örn. hemoliz, bilirubin, romatoid faktörlerden potansiyel endojen etkileşimler ve biotin dışındaki farmasötik bileşikler test edilmemiştir ve bir etkileşim göz ardı edilemez."
+    ]
+   },
+   "lipemi": {
+    "durum": "belirtilmemis"
+   },
+   "ikter": {
+    "durum": "metin",
+    "not": [
+     "Örn. hemoliz, bilirubin, romatoid faktörlerden potansiyel endojen etkileşimler ve biotin dışındaki farmasötik bileşikler test edilmemiştir ve bir etkileşim göz ardı edilemez."
+    ]
+   },
+   "biotin": {
+    "limit": {
+     "deger": 1200,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    }
+   },
+   "digerNotlar": [
+    "Hatalı bulguları önlemek için, örneklerin yapısı sonradan katkı maddeleriyle (örn. biyositler, antioksidanlar ve numunenin pH'ını veya iyonik kuvvetini değiştirebilecek maddeler) değiştirilmemelidir.",
+    "Havuzlanmış numuneler ve diğer yapay materyallerin farklı testler üzerinde farklı etkileri olabilir ve bu nedenle uyumsuz bulgulara yol açabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+    "Kadavra numuneleri veya serum ve plazma dışında vücut sıvılarıyla Elecsys Anti-SARS-CoV-2 testinin performansı belirlenmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "Anti-SARS-CoV-2.09203095500.V1.tr.pdf",
+    "belgeNo": "09203095500V1.0",
+    "versiyon": "V 1.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 4",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "15-25 °C'de 3 gün, 2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 28 gün stabildir.",
+     "Numuneler iki kez dondurulabilir."
+    ],
+    "hemoliz": [
+     "Örn. hemoliz, bilirubin, romatoid faktörlerden potansiyel endojen etkileşimler ve biotin dışındaki farmasötik bileşikler test edilmemiştir ve bir etkileşim göz ardı edilemez."
+    ],
+    "lipemi": [],
+    "ikter": [
+     "Örn. hemoliz, bilirubin, romatoid faktörlerden potansiyel endojen etkileşimler ve biotin dışındaki farmasötik bileşikler test edilmemiştir ve bir etkileşim göz ardı edilemez."
+    ],
+    "biotin": [
+     "Biotin ≤ 4912 nmol/L veya ≤ 1200 ng/mL"
+    ],
+    "diger": [
+     "Hatalı bulguları önlemek için, örneklerin yapısı sonradan katkı maddeleriyle (örn. biyositler, antioksidanlar ve numunenin pH'ını veya iyonik kuvvetini değiştirebilecek maddeler) değiştirilmemelidir.",
+     "Havuzlanmış numuneler ve diğer yapay materyallerin farklı testler üzerinde farklı etkileri olabilir ve bu nedenle uyumsuz bulgulara yol açabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+     "Kadavra numuneleri veya serum ve plazma dışında vücut sıvılarıyla Elecsys Anti-SARS-CoV-2 testinin performansı belirlenmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-TPO-e801",
+   "kisaAd": "Anti-TPO",
+   "tamAd": "Elecsys Anti-TPO",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "720"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "137"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-, Na-, NH -heparin, K3-EDTA, sodyum sitratlı ve sodyum florürlü/potasyum oksalatlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.5,
+     "degerMetni": "1.5",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.93 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2100,
+     "degerMetni": "2100",
+     "birim": "mg/dL",
+     "madde": "Trigliserid",
+     "isaret": "<",
+     "diger": "23.9 mmol/L"
+    },
+    "madde": "Trigliserid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 10,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Anti-TPO.ms_06368590190.V7.tr.pdf",
+    "belgeNo": "ms_06368590190V7.0",
+    "versiyon": "V 7.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 3 gün, -20 °C'de 1 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (trigliseridler < 23.9 mmol/L veya < 2100 mg/dL) ve biotinden (< 40.9 nmol/L veya < 10 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (trigliseridler < 23.9 mmol/L veya < 2100 mg/dL) ve biotinden (< 40.9 nmol/L veya < 10 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (trigliseridler < 23.9 mmol/L veya < 2100 mg/dL) ve biotinden (< 40.9 nmol/L veya < 10 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.93 mmol/L veya < 1.5 g/dL), lipemi (trigliseridler < 23.9 mmol/L veya < 2100 mg/dL) ve biotinden (< 40.9 nmol/L veya < 10 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-TSHR-e801",
+   "kisaAd": "Anti-TSHR",
+   "tamAd": "Elecsys Anti-TSHR",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "730"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "266"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "en az 1 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.4,
+     "degerMetni": "0.4",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.248 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 25,
+     "degerMetni": "25",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "427 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 10,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Anti-TSHR.ms_04388780190.V14.tr.pdf",
+    "belgeNo": "ms_04388780190V14.0",
+    "versiyon": "V 14.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 3 gün, -20 °C (± 5 °C)'de en az 1 ay stabildir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.248 mmol/L veya < 0.4 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 41 nmol/L veya < 10 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.248 mmol/L veya < 0.4 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 41 nmol/L veya < 10 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.248 mmol/L veya < 0.4 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 41 nmol/L veya < 10 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 427 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.248 mmol/L veya < 0.4 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 41 nmol/L veya < 10 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Anti-Tg-e801",
+   "kisaAd": "Anti-Tg",
+   "tamAd": "Elecsys Anti-Tg",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "710"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "133"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Sodyum heparin, K2- ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.69,
+     "degerMetni": "1.69",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.05 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 60,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Li-heparinli veya sodyum sitratlı plazma kullanmayın.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Anti-Tg.ms_06368697190.V7.tr.pdf",
+    "belgeNo": "ms_06368697190V7.0",
+    "versiyon": "V 7.0",
+    "tarih": "2020-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 3 gün, -20 °C'de 1 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.05 mmol/L veya < 1.69 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.05 mmol/L veya < 1.69 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.05 mmol/L veya < 1.69 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.05 mmol/L veya < 1.69 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Li-heparinli veya sodyum sitratlı plazma kullanmayın.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "BRAHMSPCT-e801",
+   "kisaAd": "BRAHMS PCT",
+   "tamAd": "Elecsys BRAHMS PCT",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "510"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "227"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.9,
+     "degerMetni": "0.900",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.559 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 25,
+     "degerMetni": "25",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "428 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Kanı aldıktan sonra numuneleri 24 saat içinde ölçün veya -20 °C (± 5 °C)'de dondurun."
+   ],
+   "kaynak": {
+    "dosya": "PCT.ms_05056888200.V13.tr.pdf",
+    "belgeNo": "ms_05056888200V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 24 saat, -20 °C (± 5 °C)'de 3 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 428 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.559 mmol/L veya < 0.900 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 428 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.559 mmol/L veya < 0.900 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 428 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.559 mmol/L veya < 0.900 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 428 µmol/L veya < 25 mg/dL), hemoliz (Hb < 0.559 mmol/L veya < 0.900 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Kanı aldıktan sonra numuneleri 24 saat içinde ölçün veya -20 °C (± 5 °C)'de dondurun."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CA125II-e801",
+   "kisaAd": "CA 125 II",
+   "tamAd": "Elecsys CA 125 II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "341"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "053"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazmanın yanı sıra ayırma jeli içeren plazma tüpleri"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "24 hafta",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 3.2,
+     "degerMetni": "3.2",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "2.0 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 70,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "CA 125 II.11776223500.V3.tr.pdf",
+    "belgeNo": "11776223500V3.0",
+    "versiyon": "V 3.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 8 saat, 2-8 °C'de 5 gün, -20 °C (± 5 °C)'de 24 hafta stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 2.0 mmol/L veya < 3.2 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 2.0 mmol/L veya < 3.2 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 2.0 mmol/L veya < 3.2 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 2.0 mmol/L veya < 3.2 g/dL), lipemi (Intralipid < 2000 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez.",
+     "Kriter: Başlangıç değerinin ± % 10'u içinde geri kazanım. / 4 Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CA15-3II-e801",
+   "kisaAd": "CA 15-3 II",
+   "tamAd": "Elecsys CA 15-3 II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "332"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "052"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "48 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "90 gün",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 3.0,
+     "degerMetni": "3.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.9 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 65,
+     "degerMetni": "65",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1112 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 100,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "CA 15-3 II.03045838500.V22.tr.pdf",
+    "belgeNo": "03045838500V22.0",
+    "versiyon": "V 22.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 48 saat, 2-8 °C'de 5 gün, -20 °C'de (± 5 °C) 90 gün stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.9 mmol/L veya < 3.0 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.9 mmol/L veya < 3.0 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.9 mmol/L veya < 3.0 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.9 mmol/L veya < 3.0 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CA19-9-e801",
+   "kisaAd": "CA 19-9",
+   "tamAd": "Elecsys CA 19-9",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "351"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "054"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.2,
+     "degerMetni": "2.2",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.4 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 100,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Sodyum sitratlı plazma kullanmayın.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "CA 19-9.11776193500.V24.tr.pdf",
+    "belgeNo": "11776193500V24.0",
+    "versiyon": "V 24.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 14 gün, 20-25 °C'de 5 gün, -20 °C (± 5 °C)'de 3 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 100 ng/mL veya < 409 nmol/L) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 100 ng/mL veya < 409 nmol/L) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 100 ng/mL veya < 409 nmol/L) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 100 ng/mL veya < 409 nmol/L) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Sodyum sitratlı plazma kullanmayın.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CA72-4-e801",
+   "kisaAd": "CA 72-4",
+   "tamAd": "Elecsys CA 72-4",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "360"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "055"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "30 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "90 gün",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.2,
+     "degerMetni": "2.2",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.4 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 60,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "CA 72-4.ms_11776258122.V13.tr.pdf",
+    "belgeNo": "ms_11776258122V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2019-09",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 24 saat, 2-8 °C'de 30 gün, -20 °C'de (± 5 °C) 90 gün stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CEA-e801",
+   "kisaAd": "CEA",
+   "tamAd": "Elecsys CEA",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "301"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "049"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Numuneler 3 kez dondurulabilir"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.2,
+     "degerMetni": "2.2",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.4 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 120,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "CEA.ms_11731629322.V24.tr.pdf",
+    "belgeNo": "ms_11731629322V24.0",
+    "versiyon": "V 24.0",
+    "tarih": "2020-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 7 gün, 2-8 °C'de 14 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Numuneler 3 kez dondurulabilir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 491 nmol/L veya < 120 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 491 nmol/L veya < 120 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 491 nmol/L veya < 120 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (İntralipid < 1500 mg/dL) ve biotinden (< 491 nmol/L veya < 120 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Cortisol-e801",
+   "kisaAd": "Cortisol",
+   "tamAd": "Elecsys Cortisol",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "160"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "024"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-, Na-, NH -heparin, K2-, K3-, Na2-EDTA ve sodyum sitratlı plazma",
+    "Tükürük",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Sadece bir kez dondurun"
+    },
+    {
+     "numuneTipi": "Tükürük",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": "santrifüjlenmiş"
+    },
+    {
+     "numuneTipi": "Tükürük",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "santrifüjlenmiş; Sadece bir kez dondurun"
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Sadece bir kez dondurun"
+    },
+    {
+     "numuneTipi": "İdrar (sulandırılmış ekstrakt)",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (sulandırılmış ekstrakt)",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "4 hafta",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.9,
+     "degerMetni": "1.9",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.2 mmol/L"
+    },
+    "kapsam": "Serum ve plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2700,
+     "degerMetni": "2700",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid",
+    "kapsam": "Serum ve plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 60,
+     "degerMetni": "60",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1026 µmol/L"
+    },
+    "kapsam": "Serum ve plazma"
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+    "Sodyum florür/potasyum oksalatlı plazma için elde edilen değerler, serum için elde edilenlerden % 27 düşüktür.",
+    "Lütfen dikkat: Serum ve plazmada kortizol düzeylerinin sirkadiyen ritmi nedeniyle, numune alım zamanı kaydedilmelidir.",
+    "Tükürük: Salivette (Tükürük Kortizol Tüpü) aletini kullanarak tükürük numunesi alın.",
+    "Sitrik asit içeren flakonlar kullanmayın.",
+    "Rulo pamuğu iç tüpten çıkarın ve yaklaşık 2 dakika boyunca hafifçe çiğneyerek pamuğun tükürük ile doymuş duruma gelmesini sağlayın.",
+    "Rulo pamuğu iç tüpe geri yerleştirin ve tüpü kapatın.",
+    "Tükürüğün iç tüpten ayrılarak dış tüpe çıkması için Salivette aletini 1000 g'de 2 dakika boyunca santrifüjleyin.",
+    "Elecsys Cortisol testi için berrak üst fazı kullanın.",
+    "Tükürük numunelerini serum veya plazma örnekleriyle aynı şekilde kullanın.",
+    "İdrar: Koruyucu madde içermeyen temiz kaplara 24 saatlik idrar toplayın ve hacmi ölçün (L/24 sa).",
+    "Gerekirse ekstraksiyon öncesi çökeltileri santrifüjleyin.",
+    "Analizde ekstrakte edilmiş idrar numunelerini serum ve plazma numuneleriyle aynı şekilde kullanın.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Cortisol.ms_11875116122.V20.tr.pdf",
+    "belgeNo": "ms_11875116122V20.0",
+    "versiyon": "V 20.0",
+    "tarih": "2019-10",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 5 gün, -20 °C'de 3 ay stabildir.",
+     "Sadece bir kez dondurun.",
+     "Santrifüjlenmiş tükürük numunesi 2-8 °C'de 5 gün, -20 °C'de 3 ay stabildir.",
+     "Sadece bir kez dondurun.",
+     "İdrar numunelerinin stabilitesi: 2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 3 ay.",
+     "Sadece bir kez dondurun.",
+     "Sulandırılmış ekstraktın stabilitesi: 2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 4 hafta.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 1.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 1.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 1.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 1.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+     "Sodyum florür/potasyum oksalatlı plazma için elde edilen değerler, serum için elde edilenlerden % 27 düşüktür.",
+     "Lütfen dikkat: Serum ve plazmada kortizol düzeylerinin sirkadiyen ritmi nedeniyle, numune alım zamanı kaydedilmelidir.",
+     "Tükürük: Salivette (Tükürük Kortizol Tüpü) aletini kullanarak tükürük numunesi alın.",
+     "Sitrik asit içeren flakonlar kullanmayın.",
+     "Rulo pamuğu iç tüpten çıkarın ve yaklaşık 2 dakika boyunca hafifçe çiğneyerek pamuğun tükürük ile doymuş duruma gelmesini sağlayın.",
+     "Rulo pamuğu iç tüpe geri yerleştirin ve tüpü kapatın.",
+     "Tükürüğün iç tüpten ayrılarak dış tüpe çıkması için Salivette aletini 1000 g'de 2 dakika boyunca santrifüjleyin.",
+     "Elecsys Cortisol testi için berrak üst fazı kullanın.",
+     "Tükürük numunelerini serum veya plazma örnekleriyle aynı şekilde kullanın.",
+     "İdrar: Koruyucu madde içermeyen temiz kaplara 24 saatlik idrar toplayın ve hacmi ölçün (L/24 sa).",
+     "Gerekirse ekstraksiyon öncesi çökeltileri santrifüjleyin.",
+     "Analizde ekstrakte edilmiş idrar numunelerini serum ve plazma numuneleriyle aynı şekilde kullanın.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CortisolII-e801",
+   "kisaAd": "Cortisol II",
+   "tamAd": "Elecsys Cortisol II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1280"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "089"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazmanın yanı sıra ayırma jeli içeren plazma tüpleri",
+    "Tükürük"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": "Sadece bir kez dondurun"
+    },
+    {
+     "numuneTipi": "Tükürük",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": "santrifüjlenmiş"
+    },
+    {
+     "numuneTipi": "Tükürük",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": "santrifüjlenmiş"
+    },
+    {
+     "numuneTipi": "Tükürük",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": "santrifüjlenmiş; Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.5,
+     "degerMetni": "0.5",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.311 mmol/L"
+    },
+    "kapsam": "Serum ve plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid",
+    "kapsam": "Serum ve plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 25,
+     "degerMetni": "25",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "428 µmol/L"
+    },
+    "kapsam": "Serum ve plazma"
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Lütfen dikkat: Serum ve plazmada kortizol düzeylerinin sirkadiyen ritmi nedeniyle, numune alım zamanı kaydedilmelidir.",
+    "Tükürük: Salivette (Tükürük Kortizol Tüpü) aletini kullanarak tükürük numunesi alın.",
+    "Sitrik asit içeren flakonlar kullanmayın.",
+    "Rulo pamuğu iç tüpten çıkarın ve yaklaşık 2 dakika boyunca hafifçe çiğneyerek pamuğun tükürük ile iyice doymuş duruma gelmesini sağlayın.",
+    "Rulo pamuğu iç tüpe geri yerleştirin ve tüpü kapatın.",
+    "Tükürüğün iç tüpten ayrılarak dış tüpe çıkması için Salivette aletini 1000 g'de 2 dakika boyunca santrifüjleyin.",
+    "Elecsys Cortisol II testi için berrak üst fazı kullanın.",
+    "Tükürük numunelerini serum veya plazma örnekleriyle aynı şekilde kullanın.",
+    "Lütfen dikkat: Herhangi bir talimat verilmemişse, tükürük sabah dişler fırçalanmadan önce alınmalıdır.",
+    "Gün içinde, tükürük yemek yedikten veya bir şey içtikten en az 30 dakika sonra alınmalıdır.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Cortisol II.06687733500.V6.tr.pdf",
+    "belgeNo": "06687733500V6.0",
+    "versiyon": "V 6.0",
+    "tarih": "2021-01",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 24 saat, 2-8 °C'de 4 gün, -20 °C (± 5 °C)'de 12 ay stabildir.",
+     "Sadece bir kez dondurun.",
+     "Santrifüjlenmiş tükürük numunesi 20-25 °C'de 24 saat, 2-8 °C'de 4 gün, -20 °C (± 5 °C)’de 12 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin ≤ 428 µmol/L veya ≤ 25 mg/dL), hemoliz (Hb ≤ 0.311 mmol/L veya ≤ 0.5 g/dL), lipemi (İntralipid ≤ 1500 mg/dL), biotin (≤ 123 nmol/L veya ≤ 30 ng/mL), IgG ≤ 50 g/L, IgA ≤ 10 g/L ve IgM ≤ 10 g/L'den etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin ≤ 428 µmol/L veya ≤ 25 mg/dL), hemoliz (Hb ≤ 0.311 mmol/L veya ≤ 0.5 g/dL), lipemi (İntralipid ≤ 1500 mg/dL), biotin (≤ 123 nmol/L veya ≤ 30 ng/mL), IgG ≤ 50 g/L, IgA ≤ 10 g/L ve IgM ≤ 10 g/L'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin ≤ 428 µmol/L veya ≤ 25 mg/dL), hemoliz (Hb ≤ 0.311 mmol/L veya ≤ 0.5 g/dL), lipemi (İntralipid ≤ 1500 mg/dL), biotin (≤ 123 nmol/L veya ≤ 30 ng/mL), IgG ≤ 50 g/L, IgA ≤ 10 g/L ve IgM ≤ 10 g/L'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, serum ve plazmada yapıldığında ikterus (bilirubin ≤ 428 µmol/L veya ≤ 25 mg/dL), hemoliz (Hb ≤ 0.311 mmol/L veya ≤ 0.5 g/dL), lipemi (İntralipid ≤ 1500 mg/dL), biotin (≤ 123 nmol/L veya ≤ 30 ng/mL), IgG ≤ 50 g/L, IgA ≤ 10 g/L ve IgM ≤ 10 g/L'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Lütfen dikkat: Serum ve plazmada kortizol düzeylerinin sirkadiyen ritmi nedeniyle, numune alım zamanı kaydedilmelidir.",
+     "Tükürük: Salivette (Tükürük Kortizol Tüpü) aletini kullanarak tükürük numunesi alın.",
+     "Sitrik asit içeren flakonlar kullanmayın.",
+     "Rulo pamuğu iç tüpten çıkarın ve yaklaşık 2 dakika boyunca hafifçe çiğneyerek pamuğun tükürük ile iyice doymuş duruma gelmesini sağlayın.",
+     "Rulo pamuğu iç tüpe geri yerleştirin ve tüpü kapatın.",
+     "Tükürüğün iç tüpten ayrılarak dış tüpe çıkması için Salivette aletini 1000 g'de 2 dakika boyunca santrifüjleyin.",
+     "Elecsys Cortisol II testi için berrak üst fazı kullanın.",
+     "Tükürük numunelerini serum veya plazma örnekleriyle aynı şekilde kullanın.",
+     "Lütfen dikkat: Herhangi bir talimat verilmemişse, tükürük sabah dişler fırçalanmadan önce alınmalıdır.",
+     "Gün içinde, tükürük yemek yedikten veya bir şey içtikten en az 30 dakika sonra alınmalıdır.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "EstradiolIII-e801",
+   "kisaAd": "Estradiol III",
+   "tamAd": "Elecsys Estradiol III",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1370"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "223"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA plazma ve ayrıca plazma ayırma tüpleri"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1000,
+     "degerMetni": "1000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 36,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Estradiol III.06656021500.V6.tr.pdf",
+    "belgeNo": "06656021500V6.0",
+    "versiyon": "V 6.0",
+    "tarih": "2020-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 24 saat, 2-8 °C'de 2 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin ≤ 1129 µmol/L veya ≤ 66 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 1000 mg/dL) ve biotinden (≤ 147 nmol/L veya ≤ 36 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin ≤ 1129 µmol/L veya ≤ 66 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 1000 mg/dL) ve biotinden (≤ 147 nmol/L veya ≤ 36 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin ≤ 1129 µmol/L veya ≤ 66 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 1000 mg/dL) ve biotinden (≤ 147 nmol/L veya ≤ 36 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin ≤ 1129 µmol/L veya ≤ 66 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 1000 mg/dL) ve biotinden (≤ 147 nmol/L veya ≤ 36 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "FSH-e801",
+   "kisaAd": "FSH",
+   "tamAd": "Elecsys FSH",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "150"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "023"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1000,
+     "degerMetni": "1000",
+     "birim": "mg/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.621 mmol/L"
+    },
+    "not": [
+     "Kriter: 0.100-20 mIU/mL üzeri konsantrasyonlarda sapma ± 2.5 mIU/mL'dir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1900,
+     "degerMetni": "1900",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid",
+    "not": [
+     "Kriter: 0.100-20 mIU/mL üzeri konsantrasyonlarda sapma ± 2.5 mIU/mL'dir."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 64,
+     "degerMetni": "64",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "1094 µmol/L"
+    },
+    "not": [
+     "Kriter: 0.100-20 mIU/mL üzeri konsantrasyonlarda sapma ± 2.5 mIU/mL'dir."
+    ]
+   },
+   "biotin": {
+    "limit": {
+     "deger": 60,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "FSH.11775863500.V21.tr.pdf",
+    "belgeNo": "11775863500V21.0",
+    "versiyon": "V 21.0",
+    "tarih": "2020-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 5 gün, 2-8 °C'de 14 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Hemoglobin ≤ 0.621 mmol/L veya ≤ 1000 mg/dL"
+    ],
+    "lipemi": [
+     "Intralipid ≤ 1900 mg/dL"
+    ],
+    "ikter": [
+     "Bilirubin ≤ 1094 µmol/L veya ≤ 64 mg/dL"
+    ],
+    "biotin": [
+     "Biotin ≤ 246 nmol/L veya ≤ 60 ng/mL",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "FT3III-e801",
+   "kisaAd": "FT3 III",
+   "tamAd": "Elecsys FT3 III",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1240"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "195"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Seyreltilmemiş Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "30 gün",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1128 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 70,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "< 2 pmol/L konsantrasyonlarda başlangıç değerinin ≤ ± 0.4 pmol/L'si toplam sapma ile geri kazanım; ≥ 2 pmol/L konsantrasyonlarda başlangıç değerinin ± % 10'u dahilinde geri kazanım ve ≤ ± 2x Boş Sınırı dahilinde eğim 0.9-1.1 + kesen + korelasyon katsayısı ≥ 0.95.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "FT3 III.ms_06437206190.V4.tr.pdf",
+    "belgeNo": "ms_06437206190V4.0",
+    "versiyon": "V 4.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 7 gün, -20 °C'de 30 gün stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 286 nmol/L veya < 70 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 286 nmol/L veya < 70 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 286 nmol/L veya < 70 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 286 nmol/L veya < 70 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "< 2 pmol/L konsantrasyonlarda başlangıç değerinin ≤ ± 0.4 pmol/L'si toplam sapma ile geri kazanım; ≥ 2 pmol/L konsantrasyonlarda başlangıç değerinin ± % 10'u dahilinde geri kazanım ve ≤ ± 2x Boş Sınırı dahilinde eğim 0.9-1.1 + kesen + korelasyon katsayısı ≥ 0.95.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "FT4II-e801",
+   "kisaAd": "FT4 II",
+   "tamAd": "Elecsys FT4 II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1250"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "201"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Seyreltilmemiş Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "30 gün",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 41,
+     "degerMetni": "41",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "701 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 20,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "FT4 II.ms_06437281190.V4.tr.pdf",
+    "belgeNo": "ms_06437281190V4.0",
+    "versiyon": "V 4.0",
+    "tarih": "2019-11",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 7 gün, -20 °C'de 30 gün stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 81.8 nmol/L veya < 20 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 81.8 nmol/L veya < 20 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 81.8 nmol/L veya < 20 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (İntralipid < 2000 mg/dL), biotin (< 81.8 nmol/L veya < 20 ng/mL), IgG < 7 g/dL, IgA < 1.6 g/dL ve IgM < 1 g/dL'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Ferritin-e801",
+   "kisaAd": "Ferritin",
+   "tamAd": "Elecsys Ferritin",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "381"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "067"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, Na-heparin, K3-EDTA ve sodyum sitratlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum, Li-heparin, Na-heparin ve K3-EDTA'lı plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum, Li-heparin, Na-heparin ve K3-EDTA'lı plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum, Li-heparin, Na-heparin ve K3-EDTA'lı plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": "Numuneler iki kez dondurulabilir"
+    },
+    {
+     "numuneTipi": "Sodyum sitratlı plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Sodyum sitratlı plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.5,
+     "degerMetni": "0.5",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.31 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 3300,
+     "degerMetni": "3300",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 65,
+     "degerMetni": "65",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1112 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 50,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Ferritin.ms_03737551190.V16.tr.pdf",
+    "belgeNo": "ms_03737551190V16.0",
+    "versiyon": "V 16.0",
+    "tarih": "2020-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serum, Li-heparin, Na-heparin ve K3-EDTA'lı plazma 20-25 °C'de 24 saat, 2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 12 ay stabildir.",
+     "Numuneler iki kez dondurulabilir.",
+     "Sodyum sitratlı plazma 2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 12 ay stabildir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.31 mmol/L veya < 0.5 g/dL), lipemi (Intralipid < 3300 mg/dL) ve biotinden (< 205 nmol/L veya < 50 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.31 mmol/L veya < 0.5 g/dL), lipemi (Intralipid < 3300 mg/dL) ve biotinden (< 205 nmol/L veya < 50 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.31 mmol/L veya < 0.5 g/dL), lipemi (Intralipid < 3300 mg/dL) ve biotinden (< 205 nmol/L veya < 50 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.31 mmol/L veya < 0.5 g/dL), lipemi (Intralipid < 3300 mg/dL) ve biotinden (< 205 nmol/L veya < 50 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "FolateIII-e801",
+   "kisaAd": "Folate III",
+   "tamAd": "Elecsys Folate III",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1520"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "721"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "48 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "28 gün",
+     "kosul": "Sadece bir kez dondurun"
+    },
+    {
+     "numuneTipi": "Li-heparinli plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparinli plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "48 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparinli plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "28 gün",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": true,
+   "hemoliz": {
+    "durum": "metin",
+    "not": [
+     "Not: Kırmızı kan hücrelerinde folat konsantrasyonları yüksek olduğu için, hemoliz folat değerlerini önemli derecede yükseltebilir.",
+     "Bu nedenle hemolize numunelerin bu testte kullanımı uygun değildir."
+    ],
+    "etkiYonu": "Sonucu yükseltebilir (method sheet ifadesi)"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 29,
+     "degerMetni": "29",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "496 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 21,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren Li-heparinli plazma tüpleri kullanılabilir.",
+    "Işıktan koruyun.",
+    "Numuneler hemen ölçülemeyecekse 2-8 °C'de saklayın.",
+    "Işıktan koruyun.",
+    "Numuneler hemen ölçülemeyecekse 2-8 °C'de saklayın.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+    "Not: Kırmızı kan hücrelerinde folat konsantrasyonları yüksek olduğu için, hemoliz folat değerlerini önemli derecede yükseltebilir.",
+    "Bu nedenle hemolize numunelerin bu testte kullanımı uygun değildir.",
+    "Folat tayini için kullanılacak olan numunelerin aç karnına alınması gerekir."
+   ],
+   "kaynak": {
+    "dosya": "Folate III.07559992500.V4.tr.pdf",
+    "belgeNo": "07559992500V4.0",
+    "versiyon": "V 4.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serum: 15-25 °C'de 2 saat, 2-8 °C'de 48 saat, -20 °C (± 5 °C)'de 28 gün stabildir.",
+     "Sadece bir kez dondurun.",
+     "Li-heparinli plazma: 15-25 °C'de 2 saat, 2-8 °C'de 48 saat, -20 °C (± 5 °C)'de 28 gün stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Not: Kırmızı kan hücrelerinde folat konsantrasyonları yüksek olduğu için, hemoliz folat değerlerini önemli derecede yükseltebilir.",
+     "Bu nedenle hemolize numunelerin bu testte kullanımı uygun değildir."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin ≤ 496 µmol/L veya ≤ 29 mg/dL), lipemi (Intralipid ≤ 1500 mg/dL), biotin (≤ 86.1 nmol/L veya ≤ 21 ng/mL), ≤ 16 g/L IgG, ≤ 4.0 g/L IgA ve ≤ 10 g/L IgM'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin ≤ 496 µmol/L veya ≤ 29 mg/dL), lipemi (Intralipid ≤ 1500 mg/dL), biotin (≤ 86.1 nmol/L veya ≤ 21 ng/mL), ≤ 16 g/L IgG, ≤ 4.0 g/L IgA ve ≤ 10 g/L IgM'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin ≤ 496 µmol/L veya ≤ 29 mg/dL), lipemi (Intralipid ≤ 1500 mg/dL), biotin (≤ 86.1 nmol/L veya ≤ 21 ng/mL), ≤ 16 g/L IgG, ≤ 4.0 g/L IgA ve ≤ 10 g/L IgM'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Ayırma jeli içeren Li-heparinli plazma tüpleri kullanılabilir.",
+     "Işıktan koruyun.",
+     "Numuneler hemen ölçülemeyecekse 2-8 °C'de saklayın.",
+     "Işıktan koruyun.",
+     "Numuneler hemen ölçülemeyecekse 2-8 °C'de saklayın.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+     "Not: Kırmızı kan hücrelerinde folat konsantrasyonları yüksek olduğu için, hemoliz folat değerlerini önemli derecede yükseltebilir.",
+     "Bu nedenle hemolize numunelerin bu testte kullanımı uygun değildir.",
+     "Folat tayini için kullanılacak olan numunelerin aç karnına alınması gerekir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "HBsAgII-e801",
+   "kisaAd": "HBsAg II",
+   "tamAd": "Elecsys HBsAg II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "900"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "250"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Ayırma jeli içeren plazma tüplerinin yanı sıra Li-heparin, Na-heparin, K2-EDTA, K3-EDTA, ACD, CPD, CP2D, CPDA ve Na-sitratlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": "Canlı hastalar ve kalbi atan donörler"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": "Canlı hastalar ve kalbi atan donörler"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Canlı hastalar ve kalbi atan donörler; Numuneler 6 kez dondurulabilir"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": "Kadavra örnekleri"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": "Kadavra örnekleri"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2,
+     "degerMetni": "2",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.24 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<",
+     "diger": "22.8 mmol/L"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 40,
+     "degerMetni": "40",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "684 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 40,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Donörün kalbi hala atıyor iken elde edilen donör numuneleri de dahil olmak üzere, canlı hastalar, kan donörleri veya tek tek organ, doku veya hücre donörlerinden toplanan örnekler kullanılabilir.",
+    "Kadavra kan örneklerinin (post-mortem, kalp atımı olmadan toplanan örnekler) kullanımı için performans, ölümden 24 saat sonra elde edilen numunelerle Paul-Ehrlich-Institut önerilerine1 göre belirlenmiştir.",
+    "Canlı donörlere kıyasla kadavradan alınan katkısız (non-reaktif) veya saflığı bozulmuş (reaktif) örneklerde kalitatif farklar gözlenmemiştir.",
+    "Numuneler 3 kez dondurulabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+    "Serum ve plazma dışında vücut sıvılarıyla Elecsys HBsAg II testinin performansı belirlenmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "HBsAg II.ms_04687787190.V18.tr.pdf",
+    "belgeNo": "ms_04687787190V18.0",
+    "versiyon": "V 18.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite: Canlı hastalar için ve donörün kalbi halen atıyorken alınan donör örnekleri için: 20-25 °C'de 7 gün, 2-8 °C'de 14 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Numuneler 6 kez dondurulabilir.",
+     "Kadavra örnekleri için: 20-25 °C'de 3 gün, 2-8 °C'de 7 gün stabildir.",
+     "Numuneler 3 kez dondurulabilir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 684 µmol/L veya < 40 mg/dL), hemoliz (Hb < 1.24 mmol/L veya < 2 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotinden (< 164 nmol/L veya < 40 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 684 µmol/L veya < 40 mg/dL), hemoliz (Hb < 1.24 mmol/L veya < 2 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotinden (< 164 nmol/L veya < 40 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 684 µmol/L veya < 40 mg/dL), hemoliz (Hb < 1.24 mmol/L veya < 2 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotinden (< 164 nmol/L veya < 40 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 684 µmol/L veya < 40 mg/dL), hemoliz (Hb < 1.24 mmol/L veya < 2 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotinden (< 164 nmol/L veya < 40 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Donörün kalbi hala atıyor iken elde edilen donör numuneleri de dahil olmak üzere, canlı hastalar, kan donörleri veya tek tek organ, doku veya hücre donörlerinden toplanan örnekler kullanılabilir.",
+     "Kadavra kan örneklerinin (post-mortem, kalp atımı olmadan toplanan örnekler) kullanımı için performans, ölümden 24 saat sonra elde edilen numunelerle Paul-Ehrlich-Institut önerilerine1 göre belirlenmiştir.",
+     "Canlı donörlere kıyasla kadavradan alınan katkısız (non-reaktif) veya saflığı bozulmuş (reaktif) örneklerde kalitatif farklar gözlenmemiştir.",
+     "Numuneler 3 kez dondurulabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+     "Serum ve plazma dışında vücut sıvılarıyla Elecsys HBsAg II testinin performansı belirlenmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "HCG+β-e801",
+   "kisaAd": "HCG+β",
+   "tamAd": "Elecsys HCG+β",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "761"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "148"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1400,
+     "degerMetni": "1400",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 24,
+     "degerMetni": "24",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "410 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 80,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "HCG+beta.03271749500.V19.tr.pdf",
+    "belgeNo": "03271749500V19.0",
+    "versiyon": "V 19.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 3 gün, -20 °C (± 5 °C)'de 12 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 410 µmol/L veya < 24 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1400 mg/dL) ve biotinden (< 327 nmol/L veya < 80 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 410 µmol/L veya < 24 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1400 mg/dL) ve biotinden (< 327 nmol/L veya < 80 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 410 µmol/L veya < 24 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1400 mg/dL) ve biotinden (< 327 nmol/L veya < 80 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 410 µmol/L veya < 24 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1400 mg/dL) ve biotinden (< 327 nmol/L veya < 80 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "HIVcombiPT-e801",
+   "kisaAd": "HIV combi PT",
+   "tamAd": "Elecsys HIV combi PT",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "880"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "111"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Ayırma jeli içeren Li-heparinli plazma tüplerinin yanı sıra Li-heparin, Na-heparin, K2-EDTA, K3-EDTA, ACD, CPD, CP2D, CPDA ve Na-sitratlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": "Canlı hastalar ve kalbi atan donörler"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 hafta",
+     "kosul": "Canlı hastalar ve kalbi atan donörler"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "Canlı hastalar ve kalbi atan donörler; Numuneler 5 kez dondurulabilir"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": "Kadavra örnekleri"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": "Kadavra örnekleri"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 500,
+     "degerMetni": "500",
+     "birim": "mg/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.310 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 60,
+     "degerMetni": "60",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1026 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Donörün kalbi hala atıyor iken elde edilen donör numuneleri de dahil olmak üzere, canlı hastalar, kan donörleri veya tek tek organ, doku veya hücre donörlerinden toplanan örnekler kullanılabilir.",
+    "Kadavra kan örneklerinin (post-mortem, kalp atımı olmadan toplanan örnekler) kullanımı için performans, ölümden 24 saat sonra elde edilen numunelerle Paul-Ehrlich-Institut önerilerine1 göre belirlenmiştir.",
+    "Canlı donörlere kıyasla kadavradan alınan katkısız (non-reaktif) veya saflığı bozulmuş (reaktif) örneklerde kalitatif farklar gözlenmemiştir.",
+    "Sıvı antikoagülanlar içeren numune alma cihazlarının ayrı ayrı hasta numuneleri için daha düşük eşik indeksi (COI) değerleriyle sonuçlanan bir dilüsyon etkisi vardır.",
+    "Dilüsyon etkilerinin en aza indirilmesi amacıyla ilgili numune alma cihazlarının üreticinin talimatlarına göre tamamen doldurulması gereklidir.",
+    "Numuneler 3 kez dondurulabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+    "Serum ve plazma dışında vücut sıvılarıyla Elecsys HIV combi PT testinin performansı belirlenmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "HIV combi PT.ms_05390095190.V10.tr.pdf",
+    "belgeNo": "ms_05390095190V10.0",
+    "versiyon": "V 10.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 4",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite: Canlı hastalar için ve donörün kalbi halen atıyorken alınan donör örnekleri için: 20-25 °C'de 7 gün, 2-8 °C'de 4 hafta, -20 °C (± 5 °C)'de 3 ay stabildir.",
+     "Numuneler 5 kez dondurulabilir.",
+     "Kadavra örnekleri için: 20-25 °C'de 3 gün, 2-8 °C'de 7 gün stabildir.",
+     "Numuneler 3 kez dondurulabilir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 0.310 mmol/L veya < 500 mg/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 0.310 mmol/L veya < 500 mg/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 0.310 mmol/L veya < 500 mg/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 0.310 mmol/L veya < 500 mg/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Donörün kalbi hala atıyor iken elde edilen donör numuneleri de dahil olmak üzere, canlı hastalar, kan donörleri veya tek tek organ, doku veya hücre donörlerinden toplanan örnekler kullanılabilir.",
+     "Kadavra kan örneklerinin (post-mortem, kalp atımı olmadan toplanan örnekler) kullanımı için performans, ölümden 24 saat sonra elde edilen numunelerle Paul-Ehrlich-Institut önerilerine1 göre belirlenmiştir.",
+     "Canlı donörlere kıyasla kadavradan alınan katkısız (non-reaktif) veya saflığı bozulmuş (reaktif) örneklerde kalitatif farklar gözlenmemiştir.",
+     "Sıvı antikoagülanlar içeren numune alma cihazlarının ayrı ayrı hasta numuneleri için daha düşük eşik indeksi (COI) değerleriyle sonuçlanan bir dilüsyon etkisi vardır.",
+     "Dilüsyon etkilerinin en aza indirilmesi amacıyla ilgili numune alma cihazlarının üreticinin talimatlarına göre tamamen doldurulması gereklidir.",
+     "Numuneler 3 kez dondurulabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+     "Serum ve plazma dışında vücut sıvılarıyla Elecsys HIV combi PT testinin performansı belirlenmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "IgEII-e801",
+   "kisaAd": "IgE II",
+   "tamAd": "Elecsys IgE II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "630"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "116"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, Na-heparin, K3-EDTA ve sodyum sitratlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Numuneler 5 kez dondurulabilir"
+    }
+   ],
+   "hemolizYasak": true,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.1,
+     "degerMetni": "0.1",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.062 mmol/L"
+    },
+    "not": [
+     "Gözle görülür hemoliz belirtileri olan numuneleri analiz etmeyin."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2200,
+     "degerMetni": "2200",
+     "birim": "mg/dL",
+     "madde": "Trigliserid",
+     "isaret": "<",
+     "diger": "30.8 mmol/L"
+    },
+    "madde": "Trigliserid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 37,
+     "degerMetni": "37",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "633 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 100,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+    "Sodyum florür/potasyum oksalatlı plazma için elde edilen sonuçlar, serum ile elde edilenlerden yaklaşık % 18 düşüktür.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "IgE II.ms_04827031190.V9.tr.pdf",
+    "belgeNo": "ms_04827031190V9.0",
+    "versiyon": "V 9.0",
+    "tarih": "2020-01",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Numuneler 5 kez dondurulabilir."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 0.062 mmol/L veya < 0.1 g/dL; gözle görülür hemoliz belirtileri olan numuneleri analiz etmeyin), lipemi (trigliseridler < 30.8 mmol/L veya < 2200 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 0.062 mmol/L veya < 0.1 g/dL; gözle görülür hemoliz belirtileri olan numuneleri analiz etmeyin), lipemi (trigliseridler < 30.8 mmol/L veya < 2200 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 0.062 mmol/L veya < 0.1 g/dL; gözle görülür hemoliz belirtileri olan numuneleri analiz etmeyin), lipemi (trigliseridler < 30.8 mmol/L veya < 2200 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 0.062 mmol/L veya < 0.1 g/dL; gözle görülür hemoliz belirtileri olan numuneleri analiz etmeyin), lipemi (trigliseridler < 30.8 mmol/L veya < 2200 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+     "Sodyum florür/potasyum oksalatlı plazma için elde edilen sonuçlar, serum ile elde edilenlerden yaklaşık % 18 düşüktür.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "Insulin-e801",
+   "kisaAd": "Insulin",
+   "tamAd": "Elecsys Insulin",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "650"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "120"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "4 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "metin",
+    "not": [
+     "İnsülinin bozunmasına neden olan peptidazlar eritrositlerden salındığından, hemoliz etkileşime neden olur."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1800,
+     "degerMetni": "1800",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid",
+    "not": [
+     "Kriter: 0.2-2 µU/mL konsantrasyonlar için sapma ≤ 0.5 µU/mL'dir. > 2 µU/mL konsantrasyonlar için sapma ≤ % 10'dur."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 90,
+     "degerMetni": "90",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "1539 µmol/L"
+    },
+    "not": [
+     "Kriter: 0.2-2 µU/mL konsantrasyonlar için sapma ≤ 0.5 µU/mL'dir. > 2 µU/mL konsantrasyonlar için sapma ≤ % 10'dur."
+    ]
+   },
+   "biotin": {
+    "limit": {
+     "deger": 60,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Insulin.12017547500.V17.tr.pdf",
+    "belgeNo": "12017547500V17.0",
+    "versiyon": "V 17.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 4 saat, 2-8 °C'de 2 gün, -20 °C (± 5 °C)’de 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "İnsülinin bozunmasına neden olan peptidazlar eritrositlerden salındığından, hemoliz etkileşime neden olur."
+    ],
+    "lipemi": [
+     "Intralipid ≤ 1800 mg/dL"
+    ],
+    "ikter": [
+     "Bilirubin ≤ 1539 µmol/L veya ≤ 90 mg/dL"
+    ],
+    "biotin": [
+     "Biotin ≤ 246 nmol/L veya ≤ 60 ng/mL",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "LH-e801",
+   "kisaAd": "LH",
+   "tamAd": "Elecsys LH",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "140"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "020"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1000,
+     "degerMetni": "1000",
+     "birim": "mg/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.621 mmol/L"
+    },
+    "not": [
+     "Kriter: 0.100-20 mIU/mL üzeri konsantrasyonlarda sapma ± 2.5 mIU/mL'dir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1900,
+     "degerMetni": "1900",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid",
+    "not": [
+     "Kriter: 0.100-20 mIU/mL üzeri konsantrasyonlarda sapma ± 2.5 mIU/mL'dir."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "1129 µmol/L"
+    },
+    "not": [
+     "Kriter: 0.100-20 mIU/mL üzeri konsantrasyonlarda sapma ± 2.5 mIU/mL'dir."
+    ]
+   },
+   "biotin": {
+    "limit": {
+     "deger": 50,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "LH.11732234500.V22.tr.pdf",
+    "belgeNo": "11732234500V22.0",
+    "versiyon": "V 22.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 5 gün, 2-8 °C'de 14 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Hemoglobin ≤ 0.621 mmol/L veya ≤ 1000 mg/dL"
+    ],
+    "lipemi": [
+     "Intralipid ≤ 1900 mg/dL"
+    ],
+    "ikter": [
+     "Bilirubin ≤ 1129 µmol/L veya ≤ 66 mg/dL"
+    ],
+    "biotin": [
+     "Biotin ≤ 205 nmol/L veya ≤ 50 ng/mL",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "PTH-e801",
+   "kisaAd": "PTH",
+   "tamAd": "Elecsys PTH",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "680"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "126"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": true,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 150,
+     "degerMetni": "150",
+     "birim": "mg/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.093 mmol/L"
+    },
+    "not": [
+     "Kriter: ≤ 15 pg/mL olan numuneler için başlangıç değerinin ± 1.5 pg/mL'si ve > 15 pg/mL olan numuneler için başlangıç değerinin ± % 10'u dahilinde geri kazanım.",
+     "Test, > 150 mg/dL hemolizden etkilenir.",
+     "Hemolizin görünür belirtilerini gösteren numuneleri analiz etmeyin."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid",
+    "not": [
+     "Kriter: ≤ 15 pg/mL olan numuneler için başlangıç değerinin ± 1.5 pg/mL'si ve > 15 pg/mL olan numuneler için başlangıç değerinin ± % 10'u dahilinde geri kazanım."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "1129 µmol/L"
+    },
+    "not": [
+     "Kriter: ≤ 15 pg/mL olan numuneler için başlangıç değerinin ± 1.5 pg/mL'si ve > 15 pg/mL olan numuneler için başlangıç değerinin ± % 10'u dahilinde geri kazanım."
+    ]
+   },
+   "biotin": {
+    "limit": {
+     "deger": 50,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "PTH'nin ayrıştırılmamış serumdaki instabilitesi nedeniyle serum tüplerinin hemen santrifüj edilmesi gerekir.",
+    "Bunun aksine, PTH'nin EDTA ile antikoagüle edilmiş tam kan içinde oda sıcaklığında > 24 saat stabil olduğu bulunmuştur.",
+    "Bu nedenle, EDTA'lı plazma tercih edilmelidir."
+   ],
+   "kaynak": {
+    "dosya": "PTH.11972103500.V27.tr.pdf",
+    "belgeNo": "11972103500V27.0",
+    "versiyon": "V 27.0",
+    "tarih": "2020-01",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2, 3",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serum: 15-25 °C'de 8 saat, 2-8 °C'de 2 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Plazma: 15-25 °C'de 2 gün, 2-8 °C'de 3 gün, -20 °C'de (± 5 °C) 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Hemoglobin ≤ 0.093 mmol/L veya ≤ 150 mg/dL",
+     "Test, > 150 mg/dL hemolizden etkilenir.",
+     "Hemolizin görünür belirtilerini gösteren numuneleri analiz etmeyin."
+    ],
+    "lipemi": [
+     "Intralipid ≤ 1500 mg/dL"
+    ],
+    "ikter": [
+     "Bilirubin ≤ 1129 µmol/L veya ≤ 66 mg/dL"
+    ],
+    "biotin": [
+     "Biotin ≤ 205 nmol/L veya ≤ 50 ng/mL",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "PTH'nin ayrıştırılmamış serumdaki instabilitesi nedeniyle serum tüplerinin hemen santrifüj edilmesi gerekir.",
+     "Bunun aksine, PTH'nin EDTA ile antikoagüle edilmiş tam kan içinde oda sıcaklığında > 24 saat stabil olduğu bulunmuştur.",
+     "Bu nedenle, EDTA'lı plazma tercih edilmelidir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ProgesteroneIII-e801",
+   "kisaAd": "Progesterone III",
+   "tamAd": "Elecsys Progesterone III",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1380"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "235"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "1 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 200,
+     "degerMetni": "200",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 54,
+     "degerMetni": "54",
+     "birim": "mg/dL",
+     "madde": "Bilirubin ditaurat",
+     "isaret": "≤",
+     "diger": "923 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren Li-heparinli plazma tüpleri kullanılabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Progesterone III.07092539500.V3.tr.pdf",
+    "belgeNo": "07092539500V3.0",
+    "versiyon": "V 3.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 1 gün, 2-8 °C'de 5 gün, -20 °C'de (± 5 °C) 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin ditaurat ≤ 923 µmol/L veya ≤ 54 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 200 mg/dL) ve biotinden (≤ 123 nmol/L veya ≤ 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin ditaurat ≤ 923 µmol/L veya ≤ 54 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 200 mg/dL) ve biotinden (≤ 123 nmol/L veya ≤ 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin ditaurat ≤ 923 µmol/L veya ≤ 54 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 200 mg/dL) ve biotinden (≤ 123 nmol/L veya ≤ 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin ditaurat ≤ 923 µmol/L veya ≤ 54 mg/dL), hemoliz (Hb ≤ 0.621 mmol/L veya ≤ 1.0 g/dL), lipemi (Intralipid ≤ 200 mg/dL) ve biotinden (≤ 123 nmol/L veya ≤ 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Ayırma jeli içeren Li-heparinli plazma tüpleri kullanılabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ProlactinII-e801",
+   "kisaAd": "Prolactin II",
+   "tamAd": "Elecsys Prolactin II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "131"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "014"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    },
+    {
+     "numuneTipi": "Serum (ayırma tüpü)",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "24 saat",
+     "kosul": "tüp üreticisinin verilerini dikkate alın"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.932 mmol/L"
+    },
+    "not": [
+     "Kriter: 2-50 µlU/mL konsantrasyonlar için sapma ≤ ± 10 µlU/mL'dir. > 50-100 µlU/mL konsantrasyonlar için sapma ± % 20'dir. > 100 µlU/mL konsantrasyonlar için sapma ± % 15'tir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤"
+    },
+    "madde": "Intralipid",
+    "not": [
+     "Kriter: 2-50 µlU/mL konsantrasyonlar için sapma ≤ ± 10 µlU/mL'dir. > 50-100 µlU/mL konsantrasyonlar için sapma ± % 20'dir. > 100 µlU/mL konsantrasyonlar için sapma ± % 15'tir."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 30,
+     "degerMetni": "30",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "513 µmol/L"
+    },
+    "not": [
+     "Kriter: 2-50 µlU/mL konsantrasyonlar için sapma ≤ ± 10 µlU/mL'dir. > 50-100 µlU/mL konsantrasyonlar için sapma ± % 20'dir. > 100 µlU/mL konsantrasyonlar için sapma ± % 15'tir."
+    ]
+   },
+   "biotin": {
+    "limit": {
+     "deger": 40,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Prolactin II.ms_03203093190.V9.tr.pdf",
+    "belgeNo": "ms_03203093190V9.0",
+    "versiyon": "V 9.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 14 gün, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Sadece bir kez dondurun.",
+     "Ayırma tüpleriyle alınan serumun stabilitesi: 2-8 °C'de 24 saat (tüp üreticisinin sağladığı verileri dikkate alın)."
+    ],
+    "hemoliz": [
+     "Hemoglobin ≤ 0.932 mmol/L veya ≤ 1500 mg/dL"
+    ],
+    "lipemi": [
+     "Intralipid ≤ 1500 mg/dL"
+    ],
+    "ikter": [
+     "Bilirubin ≤ 513 µmol/L veya ≤ 30 mg/dL"
+    ],
+    "biotin": [
+     "Biotin ≤ 164 nmol/L veya ≤ 40 ng/mL",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "SHBG-e801",
+   "kisaAd": "SHBG",
+   "tamAd": "Elecsys SHBG",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "750"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "146"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.9,
+     "degerMetni": "2.9",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.8 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2700,
+     "degerMetni": "2700",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 60,
+     "degerMetni": "60",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1026 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 60,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "EDTA'lı plazma kullanmayın.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "SHBG.ms_03052001190.V12.tr.pdf",
+    "belgeNo": "ms_03052001190V12.0",
+    "versiyon": "V 12.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 3 gün, -20 °C (± 5 °C)'de 1 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.8 mmol/L veya < 2.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.8 mmol/L veya < 2.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.8 mmol/L veya < 2.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1026 µmol/L veya < 60 mg/dL), hemoliz (Hb < 1.8 mmol/L veya < 2.9 g/dL), lipemi (Intralipid < 2700 mg/dL) ve biotinden (< 246 nmol/L veya < 60 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "EDTA'lı plazma kullanmayın.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "T3-e801",
+   "kisaAd": "T3",
+   "tamAd": "Elecsys T3",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "050"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "007"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-, Na-, NH -heparin, K3-EDTA, sodyum sitratlı ve sodyum florürlü/potasyum oksalatlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.0,
+     "degerMetni": "2.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.2 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1800,
+     "degerMetni": "1800",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 35,
+     "degerMetni": "35",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "599 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "T3.ms_11731360122.V26.tr.pdf",
+    "belgeNo": "ms_11731360122V26.0",
+    "versiyon": "V 26.0",
+    "tarih": "2018-12",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 7 gün, -20 °C (± 5 °C)'de 1 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 599 µmol/L veya < 35 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 2.0 g/dL), lipemi (Intralipid < 1800 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 599 µmol/L veya < 35 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 2.0 g/dL), lipemi (Intralipid < 1800 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 599 µmol/L veya < 35 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 2.0 g/dL), lipemi (Intralipid < 1800 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 599 µmol/L veya < 35 mg/dL), hemoliz (Hb < 1.2 mmol/L veya < 2.0 g/dL), lipemi (Intralipid < 1800 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "T4-e801",
+   "kisaAd": "T4",
+   "tamAd": "Elecsys T4",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "021"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "002"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "L-, Na-heparin, K3-EDTA ve sodyum sitratlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "30 gün",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.3,
+     "degerMetni": "2.3",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.4 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2500,
+     "degerMetni": "2500",
+     "birim": "mg/dL",
+     "madde": "Trigliserid",
+     "isaret": "<",
+     "diger": "28.5 mmol/L"
+    },
+    "madde": "Trigliserid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 37,
+     "degerMetni": "37",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "633 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 100,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+    "Sodyum florür/potasyum oksalat kullanıldığında bulunan değerleri serum ile elde edilenlerden yaklaşık % 26 düşüktür.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "T4.ms_12017709122.V21.tr.pdf",
+    "belgeNo": "ms_12017709122V21.0",
+    "versiyon": "V 21.0",
+    "tarih": "2020-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 7 gün, -20 °C'de 30 gün stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.3 g/dL), lipemi (trigliseridler < 28.5 mmol/L veya < 2500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.3 g/dL), lipemi (trigliseridler < 28.5 mmol/L veya < 2500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.3 g/dL), lipemi (trigliseridler < 28.5 mmol/L veya < 2500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 633 µmol/L veya < 37 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.3 g/dL), lipemi (trigliseridler < 28.5 mmol/L veya < 2500 mg/dL) ve biotinden (< 409 nmol/L veya < 100 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Sodyum sitrat kullanıldığında, sonuçlar + % 10 ile düzeltilmelidir.",
+     "Sodyum florür/potasyum oksalat kullanıldığında bulunan değerleri serum ile elde edilenlerden yaklaşık % 26 düşüktür.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "TSH-e801",
+   "kisaAd": "TSH",
+   "tamAd": "Elecsys TSH",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "010"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "001"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-, Na-, NH -heparin, K3-EDTA, sodyum sitratlı ve sodyum florürlü/potasyum oksalatlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1,
+     "degerMetni": "1",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 41,
+     "degerMetni": "41",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "701 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 25,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "TSH.ms_11731459122.V25.tr.pdf",
+    "belgeNo": "ms_11731459122V25.0",
+    "versiyon": "V 25.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 7 gün, -20 °C'de 1 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1 g/dL), lipemi (İntralipid < 1500 mg/dL), biotin (< 102 nmol/L veya < 25 ng/mL), IgG < 2 g/dL ve IgM < 0.5 g/dL'den etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1 g/dL), lipemi (İntralipid < 1500 mg/dL), biotin (< 102 nmol/L veya < 25 ng/mL), IgG < 2 g/dL ve IgM < 0.5 g/dL'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1 g/dL), lipemi (İntralipid < 1500 mg/dL), biotin (< 102 nmol/L veya < 25 ng/mL), IgG < 2 g/dL ve IgM < 0.5 g/dL'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 701 µmol/L veya < 41 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1 g/dL), lipemi (İntralipid < 1500 mg/dL), biotin (< 102 nmol/L veya < 25 ng/mL), IgG < 2 g/dL ve IgM < 0.5 g/dL'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "TestosteroneII-e801",
+   "kisaAd": "Testosterone II",
+   "tamAd": "Elecsys Testosterone II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "111"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "216"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2 ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "1 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.6,
+     "degerMetni": "0.600",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.372 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1000,
+     "degerMetni": "1000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 30,
+     "degerMetni": "30",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "513 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Testosterone II.ms_05200067190.V10.tr.pdf",
+    "belgeNo": "ms_05200067190V10.0",
+    "versiyon": "V 10.0",
+    "tarih": "2020-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "2-8 °C'de 1 hafta, -20 °C (± 5 °C)'de 6 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.372 mmol/L veya < 0.600 g/dL), lipemi (Intralipid < 1000 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.372 mmol/L veya < 0.600 g/dL), lipemi (Intralipid < 1000 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.372 mmol/L veya < 0.600 g/dL), lipemi (Intralipid < 1000 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 513 µmol/L veya < 30 mg/dL), hemoliz (Hb < 0.372 mmol/L veya < 0.600 g/dL), lipemi (Intralipid < 1000 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "TgII-e801",
+   "kisaAd": "Tg II",
+   "tamAd": "Elecsys Tg II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1260"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "169"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2- ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "48 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "72 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.6,
+     "degerMetni": "0.6",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.373 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2000,
+     "degerMetni": "2000",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<",
+     "diger": "22.8 mmol/L"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1128 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Tg II.ms_06445896190.V4.tr.pdf",
+    "belgeNo": "ms_06445896190V4.0",
+    "versiyon": "V 4.0",
+    "tarih": "2020-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "15-25 °C'de 48 saat, 2-8 °C'de 72 saat, -20 °C'de 1 ay stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.373 mmol/L veya < 0.6 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotin (< 123 nmol/L veya < 30 ng/mL), IgG ≤ 2 g/dL, IgA ≤ 1.6 g/dL ve IgM ≤ 0.5 g/dL'den etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.373 mmol/L veya < 0.6 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotin (< 123 nmol/L veya < 30 ng/mL), IgG ≤ 2 g/dL, IgA ≤ 1.6 g/dL ve IgM ≤ 0.5 g/dL'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.373 mmol/L veya < 0.6 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotin (< 123 nmol/L veya < 30 ng/mL), IgG ≤ 2 g/dL, IgA ≤ 1.6 g/dL ve IgM ≤ 0.5 g/dL'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1128 µmol/L veya < 66 mg/dL), hemoliz (Hb < 0.373 mmol/L veya < 0.6 g/dL), lipemi (Intralipid < 22.8 mmol/L veya < 2000 mg/dL) ve biotin (< 123 nmol/L veya < 30 ng/mL), IgG ≤ 2 g/dL, IgA ≤ 1.6 g/dL ve IgM ≤ 0.5 g/dL'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "VitaminB12II-e801",
+   "kisaAd": "Vitamin B12 II",
+   "tamAd": "Elecsys Vitamin B12 II",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "1410"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "224"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Na-heparin, Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "48 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "56 gün",
+     "kosul": "Sadece bir kere dondurun"
+    },
+    {
+     "numuneTipi": "Serum (ayırma tüpü)",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "24 saat",
+     "kosul": "tüp üreticisinin verilerini dikkate alın"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 0.04,
+     "degerMetni": "0.04",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "≤",
+     "diger": "0.025 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "≤",
+     "diger": "17.1 mmol/L"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 65,
+     "degerMetni": "65",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "≤",
+     "diger": "1112 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 50,
+     "birim": "ng/mL",
+     "isaret": "≤"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren Li-heparinli plazma tüpleri kullanılabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+    "Hemolizden kaçının.",
+    "B12 vitamini tayinleri aç hastaların serum veya plazma numunelerinde yapılmalıdır."
+   ],
+   "kaynak": {
+    "dosya": "Vitamin B12 II.ms_07212771190.V5.tr.pdf",
+    "belgeNo": "ms_07212771190V5.0",
+    "versiyon": "V 5.0",
+    "tarih": "2020-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "15-25 °C'de 2 saat, 2-8 °C'de 48 saat, -20 °C (± 5 °C)'de 56 gün stabildir.",
+     "Sadece bir kere dondurun.",
+     "Ayırma tüpleriyle alınan serumun stabilitesi: 2-8 °C'de 24 saat (tüp üreticisinin sağladığı verileri dikkate alın)."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin ≤ 1112 µmol/L veya ≤ 65 mg/dL), hemoliz (Hb ≤ 0.025 mmol/L veya ≤ 0.04 g/dL), lipemi (Intralipid ≤ 17.1 mmol/L veya ≤ 1500 mg/dL), biotin (≤ 205 nmol/L veya ≤ 50 ng/mL), IgG ≤ 28 g/L, IgA ≤ 16 g/L ve IgM ≤ 10 g/L'den etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin ≤ 1112 µmol/L veya ≤ 65 mg/dL), hemoliz (Hb ≤ 0.025 mmol/L veya ≤ 0.04 g/dL), lipemi (Intralipid ≤ 17.1 mmol/L veya ≤ 1500 mg/dL), biotin (≤ 205 nmol/L veya ≤ 50 ng/mL), IgG ≤ 28 g/L, IgA ≤ 16 g/L ve IgM ≤ 10 g/L'den etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin ≤ 1112 µmol/L veya ≤ 65 mg/dL), hemoliz (Hb ≤ 0.025 mmol/L veya ≤ 0.04 g/dL), lipemi (Intralipid ≤ 17.1 mmol/L veya ≤ 1500 mg/dL), biotin (≤ 205 nmol/L veya ≤ 50 ng/mL), IgG ≤ 28 g/L, IgA ≤ 16 g/L ve IgM ≤ 10 g/L'den etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin ≤ 1112 µmol/L veya ≤ 65 mg/dL), hemoliz (Hb ≤ 0.025 mmol/L veya ≤ 0.04 g/dL), lipemi (Intralipid ≤ 17.1 mmol/L veya ≤ 1500 mg/dL), biotin (≤ 205 nmol/L veya ≤ 50 ng/mL), IgG ≤ 28 g/L, IgA ≤ 16 g/L ve IgM ≤ 10 g/L'den etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Ayırma jeli içeren Li-heparinli plazma tüpleri kullanılabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın.",
+     "Hemolizden kaçının.",
+     "B12 vitamini tayinleri aç hastaların serum veya plazma numunelerinde yapılmalıdır."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "VitaminDtotal-e801",
+   "kisaAd": "Vitamin D total",
+   "tamAd": "Elecsys Vitamin D total",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "950"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "459"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2- ve K3-EDTA'lı plazmanın yanı sıra ayırma jeli içeren Li-heparinli plazma tüpleri"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum, Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "18–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum, Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum, Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "24 hafta",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "metin",
+    "not": [
+     "Hemolizin görünür belirtilerini gösteren numuneler etkileşime neden olabilir. > 2 g/L (> 0.124 mmol/L) hemoglobin konsantrasyonları yüksek sonuçlara neden olabilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 400,
+     "degerMetni": "400",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 66,
+     "degerMetni": "66",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1129 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 70,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "Vitamin D total.ms_05894913190.V8.tr.pdf",
+    "belgeNo": "ms_05894913190V8.0",
+    "versiyon": "V 8.0",
+    "tarih": "2020-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serum, Li-heparin, K2- ve K3-EDTA'lı plazma: D Vitamini (25-OH) 18-25 °C'de 8 saat stabildir, 2-8 °C'de 4 gün stabildir, -20 °C (± 5 °C)'de 24 hafta stabildir. al Elecsys Vitamin D total testiyle bulunan D vitamininin (25-OH) stabilitesi D vitamini bağlayıcı protein testi ve kütle spektrometresinin kullanıldığı önceki çalışmalar ile uyumludur."
+    ],
+    "hemoliz": [
+     "Hemolizin görünür belirtilerini gösteren numuneler etkileşime neden olabilir. > 2 g/L (> 0.124 mmol/L) hemoglobin konsantrasyonları yüksek sonuçlara neden olabilir."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), lipemi (Intralipid < 400 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), lipemi (Intralipid < 400 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1129 µmol/L veya < 66 mg/dL), lipemi (Intralipid < 400 mg/dL) ve biotinden (< 287 nmol/L veya < 70 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "freePSA-e801",
+   "kisaAd": "free PSA",
+   "tamAd": "Elecsys free PSA",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "391"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "068"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 hafta",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1.0,
+     "degerMetni": "1.0",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "0.621 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 65,
+     "degerMetni": "65",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1112 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 30,
+     "birim": "ng/mL",
+     "isaret": "<"
+    },
+    "beklemeSuresi": "Yüksek doz biotin (> 5 mg/gün) alan hastada son dozdan sonra en az 8 saat geçmeden numune alınmamalı."
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "free PSA.ms_03289788190.V14.tr.pdf",
+    "belgeNo": "ms_03289788190V14.0",
+    "versiyon": "V 14.0",
+    "tarih": "2020-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "MODULAR ANALYTICS E170, cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 8 saat, 2-8 °C'de 5 gün, -20 °C (± 5 °C)'de 12 hafta stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 0.621 mmol/L veya < 1.0 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 123 nmol/L veya < 30 ng/mL) etkilenmez.",
+     "Yüksek dozda biotin (> 5 mg/gün) tedavi alan hastalarda son biotin uygulamasının ardından en az 8 saat geçmeden numune alınmamalıdır."
+    ],
+    "diger": [
+     "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "totalPSA-e801",
+   "kisaAd": "total PSA",
+   "tamAd": "Elecsys total PSA",
+   "cihaz": "e 801",
+   "acn": null,
+   "testKodlari": [
+    {
+     "cihaz": "cobas e 411",
+     "tur": "test numarası",
+     "kod": "2120"
+    },
+    {
+     "cihaz": "cobas e 601 / e 602",
+     "tur": "Aplikasyon Kod Numarası",
+     "kod": "499"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-EDTA ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "24 hafta",
+     "kosul": "Sadece bir kez dondurun"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 2.2,
+     "degerMetni": "2.2",
+     "birim": "g/dL",
+     "madde": "Hb",
+     "isaret": "<",
+     "diger": "1.4 mmol/L"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 1500,
+     "degerMetni": "1500",
+     "birim": "mg/dL",
+     "madde": "Intralipid",
+     "isaret": "<"
+    },
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 65,
+     "degerMetni": "65",
+     "birim": "mg/dL",
+     "madde": "Bilirubin",
+     "isaret": "<",
+     "diger": "1112 µmol/L"
+    }
+   },
+   "biotin": {
+    "limit": {
+     "deger": 1200,
+     "birim": "ng/mL",
+     "isaret": "<"
+    }
+   },
+   "digerNotlar": [
+    "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+    "Isı ile inaktive edilmiş numuneleri kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "total PSA.08791686500.V2.tr.pdf",
+    "belgeNo": "08791686500V2.0",
+    "versiyon": "V 2.0",
+    "tarih": "2020-09",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2",
+    "belgedekiCihazlar": "cobas e 411, cobas e 601, cobas e 602"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "20-25 °C'de 24 saat, 2-8 °C'de 5 gün, -20 °C (± 5 °C)'de 24 hafta stabildir.",
+     "Sadece bir kez dondurun."
+    ],
+    "hemoliz": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 4912 nmol/L veya < 1200 ng/mL) etkilenmez."
+    ],
+    "lipemi": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 4912 nmol/L veya < 1200 ng/mL) etkilenmez."
+    ],
+    "ikter": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 4912 nmol/L veya < 1200 ng/mL) etkilenmez."
+    ],
+    "biotin": [
+     "Test çalışması, ikterus (bilirubin < 1112 µmol/L veya < 65 mg/dL), hemoliz (Hb < 1.4 mmol/L veya < 2.2 g/dL), lipemi (Intralipid < 1500 mg/dL) ve biotinden (< 4912 nmol/L veya < 1200 ng/mL) etkilenmez."
+    ],
+    "diger": [
+     "Ayırma jeli içeren plazma tüpleri kullanılabilir.",
+     "Isı ile inaktive edilmiş numuneleri kullanmayın."
     ]
    },
    "dogrulandi": false

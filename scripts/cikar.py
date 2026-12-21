@@ -12,7 +12,8 @@ Kullanım:
 Kurallar:
   - Hiçbir değer tahmin edilmez. Kalıba uymayan metin "metin" olarak aynen alınır ve test şüpheli listesine girer.
   - Aynı testin birden fazla sürümü varsa en yeni tarihli olan kullanılır.
-  - c 502 kapsamı dışındaki belgeler elenir ve envantere yazılır.
+  - c 502 ve Elecsys (sitede e 801) dışındaki belgeler elenir ve envantere yazılır.
+  - Elecsys belgeleri scripts/elecsys.py ile işlenir.
   - scripts/manuel.json içindeki elle düzeltmeler en son uygulanır (her biri gerekçesiyle).
 """
 import argparse
@@ -24,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import belge_oku, cihaz_kapsami, sade  # noqa: E402
+import elecsys  # noqa: E402
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(BURASI)
@@ -485,10 +487,10 @@ def main():
         e = {'dosya': ad, 'kisaAd': b['kisaAd'], 'tamAd': b['tamAd'], 'versiyon': b['versiyon'],
              'tarih': b['tarih'], 'dil': b['dil'], 'cihaz': kapsam, 'durum': None}
         envanter.append(e)
-        if kapsam != 'c 502':
+        if kapsam not in ('c 502', 'e 801'):
             e['durum'] = f'elendi: cihaz {kapsam}'
             continue
-        belgeler.setdefault(b['kisaAd'], []).append((b['tarih'] or '', yol, b, e))
+        belgeler.setdefault((kapsam, b['kisaAd']), []).append((b['tarih'] or '', yol, b, e))
 
     kayitlar, supheli = [], {}
     for kisa, liste in sorted(belgeler.items()):
@@ -497,7 +499,7 @@ def main():
             e['durum'] = f'elendi: daha yeni sürüm var ({liste[-1][3]["dosya"]})'
         _, yol, b, e = liste[-1]
         e['durum'] = 'kullanıldı'
-        kayit, sup = isle(yol, b)
+        kayit, sup = elecsys.isle(yol, b, dipnot_temizle) if kisa[0] == 'e 801' else isle(yol, b)
         kayitlar.append(kayit)
         if sup:
             supheli[kayit['id']] = sup
@@ -534,7 +536,7 @@ def main():
         'meta': {
             'ornekVeri': False,
             'sonGuncelleme': datetime.date.today().isoformat(),
-            'kaynakNotu': 'Türkçe Roche method sheet\'leri (2015–2020 tarihli). Lab, bilgilerin güncel olduğunu bildirdi.',
+            'kaynakNotu': 'Türkçe Roche method sheet\'leri (2015–2021 tarihli). e 801 testleri cobas e 411/601/602 için yazılmış Elecsys belgelerinden alındı. Lab, bilgilerin güncel olduğunu bildirdi.',
             'testSayisi': len(kayitlar),
         },
         'testler': kayitlar,
