@@ -104,7 +104,7 @@ Anahtar testin kısa adıdır; yalnızca bir cihaz için geçerli olsun istersen
 
 Tek kaynak Roche method sheet PDF'leridir. Hiçbir değer ezberden, internetten ya da başka testlerden tahmin edilerek yazılmaz. PDF'te olmayan bilgi sitede "Method sheet'te belirtilmemiş" olarak görünür.
 
-**Şu anki veri:** cobas c 502 için 37 test, Türkçe Roche method sheet'lerinden (2015–2020 tarihli). Lab bu bilgilerin güncel olduğunu bildirdi. Her testin method sheet sürümü ve tarihi test sayfasındaki "Kaynak" kutusunda yazar. e 801 belgesi henüz yok.
+**Şu anki veri:** 77 test: 37 klinik kimya (cobas c 502) ve 40 immünoassay (Elecsys; belgeler cobas e 411/601/602 için yazılmış, lab e 801/802 için de geçerli olduğunu bildirdi). Kaynak Türkçe Roche method sheet'leri (2015–2021 tarihli); lab bu bilgilerin güncel olduğunu bildirdi. Her testin method sheet sürümü ve tarihi test sayfasındaki "Kaynak" kutusunda yazar.
 
 Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirements.txt`; kontrol için ayrıca `pdftotext` gerekir):
 

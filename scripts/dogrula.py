@@ -22,7 +22,9 @@ def main():
     a = ap.parse_args()
     metin = open(a.liste, encoding='utf-8').read()
     dogru_bolum = metin.split('DÜZELTME NOTLARI')[0]
-    idler = set(re.findall(r'[A-Za-z0-9\-]+-(?:c502|e801)\b', dogru_bolum))
+    # Kimliklerde boşluk, + ve β olabilir (örn. "CA 125 II-e801", "HCG+β-e801"): virgülle ayrılmış listeyi böl
+    satirlar = [x for x in dogru_bolum.splitlines() if x.strip() and not x.startswith('DOĞRULANAN')]
+    idler = {p.strip() for x in satirlar for p in x.split(',') if re.search(r'-(?:c502|e801)$', p.strip())}
     veri = json.load(open(a.veri, encoding='utf-8'))
     bilinen = {t['id'] for t in veri['testler']}
     for t in veri['testler']:

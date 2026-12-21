@@ -58,7 +58,8 @@ def kontrol_et(kayit, metin1, metin2, orijinal_kaynak):
 
     for s in kayit.get('stabilite', []):
         sure = s['sure'].replace('> ', '>\\s*').replace('≥ ', '≥\\s*')
-        ara(sicaklik_kalibi(s['sicaklik']) + r"\s*°C'?(?:de|da|te|ta)?\s+(?:kapalı olarak\s+)?" + sure.replace(' ', r'\s+'),
+        tol = r'(?:\s*\(± ?\d+ ?°C\))?'
+        ara(sicaklik_kalibi(s['sicaklik']) + r"\s*°C" + tol + r"\s*['’]?(?:de|da|te|ta)?" + tol + r"\s+(?:kapalı olarak\s+)?" + sure.replace(' ', r'\s+'),
             f'Stabilite "{s["numuneTipi"]} {s["sicaklik"]} {s["sure"]}"')
 
     def limit(o, harf, alan):
@@ -77,12 +78,29 @@ def kontrol_et(kayit, metin1, metin2, orijinal_kaynak):
             ara(rf'{re.escape(say(y["deger"]))} mg/dL', f'{alan} yaklaşık {y["deger"]} mg/dL')
         k = o.get('konsantrasyonLimit')
         if k:
-            ara(rf'{re.escape(say(k["deger"]))} {re.escape(k["birim"])}', f'{alan} konsantrasyon limiti {k["deger"]} {k["birim"]}')
+            isaret = re.escape(k['isaret']) + r'\s*' if k.get('isaret') else ''
+            if k.get('degerMetni') is not None and float(k['degerMetni']) != float(k['deger']):
+                hatalar.append(f'{alan}: sayı ({k["deger"]}) ile PDF yazımı ({k["degerMetni"]}) uyuşmuyor')
+            ara(rf'{isaret}{re.escape(k.get("degerMetni") or say(k["deger"]))} {re.escape(k["birim"])}', f'{alan} konsantrasyon limiti {k.get("isaret", "")}{k.get("degerMetni") or k["deger"]} {k["birim"]}')
+            if k.get('diger'):
+                ara(rf'{isaret}{re.escape(k["diger"])}', f'{alan} konsantrasyon limiti (diğer birim) {k["diger"]}')
 
     limit(kayit.get('hemoliz'), 'H', 'Hemoliz')
     limit(kayit.get('lipemi'), 'L', 'Lipemi')
     limit(kayit.get('ikter'), 'I', 'İkter')
 
+    b = kayit.get('biotin')
+    if b and b.get('limit'):
+        lim = b['limit']
+        ara(rf'(?i)biotin\w*\s*\(?[^)]{{0,40}}{re.escape(lim.get("isaret", ""))}\s*{re.escape(say(lim["deger"]))} ng/mL', f'Biotin limiti {lim["deger"]} ng/mL')
+    if b and b.get('beklemeSuresi'):
+        saat = re.search(r'en az (\d+) saat', b['beklemeSuresi']).group(1)
+        ara(rf'Yüksek dozda biotin \(> 5 mg/gün\).{{0,120}}en az {saat} saat', f'Biotin bekleme süresi {saat} saat')
+    for t in kayit.get('testKodlari', []):
+        if t['tur'] == 'test numarası':
+            ara(rf'cobas e 411 analizörü için: test numarası {t["kod"]}\b', f'e 411 test numarası {t["kod"]}')
+        else:
+            ara(rf'Aplikasyon Kod\s+Numarası {t["kod"]}\b', f'e 601/602 aplikasyon kodu {t["kod"]}')
     for a in kayit.get('acnDetay', []):
         ad = '\\s*-\\s*'.join(re.escape(x) for x in sade(a['ad']).split('-'))
         ara(rf'{ad}: ACN {a["acn"]}\b', f'ACN {a["acn"]} ({a["ad"]})')
@@ -93,6 +111,7 @@ def kontrol_et(kayit, metin1, metin2, orijinal_kaynak):
         for cumle in (liste if isinstance(liste, list) else [liste]):
             kontroller += 1
             c = re.sub(r'^(İdrar|BOS|Serum/[Pp]lazma|Serum ve plazma|Serum|Plazma): ', '', cumle)
+            c = re.sub(r'(?<=[a-zçğıöşü)])\.$', '', c)  # cümle sonu noktası dipnot numarasından ayrılmış olabilir
             if re.sub(r'\s+', '', sade(c)) not in duz1:
                 hatalar.append(f'Orijinal metin ({alan}) PDF\'te birebir bulunamadı: "{cumle[:80]}…"')
 

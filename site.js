@@ -77,6 +77,7 @@
       }
       ekle(t.kisaAd, 1);
       if (t.acn) ekle(t.acn, 1);
+      (t.testKodlari || []).forEach(function (k) { if (k.kod) ekle(k.kod, 0.9); });
       (t.acnDetay || []).forEach(function (a) {
         if (a.ad && normal(a.ad) !== normal(t.kisaAd)) ekle(a.ad, 0.97);
         if (a.acn && a.acn !== t.acn) ekle(a.acn, 0.97);
@@ -255,6 +256,9 @@
   }
 
   // Hemoliz özeti (tablo ve sıralama için)
+  // Konsantrasyon limitinin işareti: method sheet'te "<" yazıyorsa "<", yoksa "≤"
+  function isaret(k) { return k && k.isaret === '<' ? '<' : '≤'; }
+
   function hemolizOzet(t) {
     var o = t.hemoliz || {};
     if (o.durum === 'yasak' || t.hemolizYasak) return { s: 0, h: '<span class="durum-etiket yasak">' + ikon('yasak') + 'Hemoliz yasak</span>' };
@@ -262,7 +266,7 @@
     if (o.durum === 'metin') return { s: 2, h: '<span class="hil-ozet">Sayısal limit yok</span><span class="dipnot" title="Method sheet açıklaması test sayfasında">*</span>' };
     if (o.konsantrasyonLimit) {
       var k = o.konsantrasyonLimit;
-      return { s: 1, h: '<span class="hil-ozet">Hb ≤ <b>' + sayi(k.deger) + '</b> ' + esc(k.birim) + '</span>' };
+      return { s: 1, h: '<span class="hil-ozet">Hb ' + isaret(k) + ' <b>' + sayi(k.deger) + '</b> ' + esc(k.birim) + '</span>' };
     }
     return { s: 2, h: '<span class="soluk">Belirtilmemiş</span>' };
   }
@@ -448,7 +452,8 @@
       }
     } else if (o.konsantrasyonLimit) {
       var k = o.konsantrasyonLimit;
-      h += '<div class="hil-deger">' + (k.madde ? esc(k.madde) + ' ' : '') + '≤ <b>' + sayi(k.deger) + '</b> ' + esc(k.birim) + '</div>';
+      h += '<div class="hil-deger">' + (k.madde ? esc(k.madde) + ' ' : '') + isaret(k) + ' <b>' + sayi(k.deger) + '</b> ' + esc(k.birim) + '</div>';
+      if (k.diger) h += '<div class="hil-alt">' + isaret(k) + ' ' + esc(k.diger) + '</div>';
     } else {
       h += '<div class="hil-alt">' + BELIRTILMEMIS + '</div>';
     }
@@ -467,6 +472,7 @@
     var h = '<div class="hil-kutu' + (yasak ? ' yasak' : '') + '"><div class="hil-ad"><span>' + ad[0] + '</span><span class="hil-harf">' + ad[1] + '</span></div>';
     if (yasak) {
       h += '<div class="hil-deger yasak-yazi">' + ikon('yasak') + ad[2] + '</div>';
+      if (o.indexLimit != null || o.konsantrasyonLimit) h += '<div class="hil-alt">Method sheet\'te ayrıca verilen limit:</div>' + limitSatiri(o, ad[1]);
     } else if (o.durum === 'belirtilmemis' || o.durum == null) {
       h += '<div class="hil-alt">' + BELIRTILMEMIS + '</div>';
     } else if (o.durum === 'metin') {
@@ -495,7 +501,7 @@
     var ic;
     if (!b || !b.limit) ic = '<p class="soluk">' + BELIRTILMEMIS + '</p>';
     else {
-      ic = '<p class="biotin-limit">Biotin ≤ <b>' + sayi(b.limit.deger) + ' ' + esc(b.limit.birim) + '</b> düzeyine kadar anlamlı interferans yok.</p>';
+      ic = '<p class="biotin-limit">Biotin ' + isaret(b.limit) + ' <b>' + sayi(b.limit.deger) + ' ' + esc(b.limit.birim) + '</b> düzeyine kadar anlamlı interferans yok.</p>';
       ic += '<p class="biotin-bekleme">' + (b.beklemeSuresi ? '<span class="soluk">Bekleme:</span> ' + esc(b.beklemeSuresi) : '<span class="soluk">Bekleme süresi method sheet\'te belirtilmemiş</span>') + '</p>';
     }
     return bolum(ikon('hap', 'baslik-ikon') + 'Biotin', ic);
@@ -521,6 +527,7 @@
       satirlar.push(['Tarih', esc(k.tarih || '–')]);
       if (k.dil) satirlar.push(['Dil', esc(k.dil)]);
       satirlar.push(['Sayfa', k.sayfa ? esc(/^\d+$/.test(String(k.sayfa)) ? 's. ' + k.sayfa : k.sayfa) : '–']);
+      if (k.belgedekiCihazlar) satirlar.push(['Belgedeki cihazlar', esc(k.belgedekiCihazlar)]);
       if (k.belgeNo) satirlar.push(['Belge no', '<span class="dosya">' + esc(k.belgeNo) + '</span>']);
       if (k.dosya) satirlar.push(['Dosya', '<span class="dosya">' + esc(k.dosya) + '</span>']);
     }
@@ -566,6 +573,11 @@
         return '<li><b>' + esc(a.acn) + '</b> ' + esc(a.ad) + (a.aciklama ? ' <span class="soluk">' + esc(a.aciklama) + '</span>' : '') + '</li>';
       }).join('') + '</ul>';
     }
+    if (!t.acn && !bos(t.testKodlari)) {
+      return '<ul class="acn-liste">' + t.testKodlari.map(function (k) {
+        return '<li><b>' + esc(k.kod) + '</b> <span class="soluk">' + esc(k.cihaz) + (k.tur ? ', ' + esc(k.tur) : '') + '</span></li>';
+      }).join('') + '</ul>';
+    }
     return t.acn ? esc(t.acn) : '<span class="soluk">–</span>';
   }
 
@@ -577,7 +589,7 @@
     h += '<header class="detay-baslik"><div class="detay-ad"><h1>' + esc(t.kisaAd) + '</h1></div>' +
       '<p class="detay-tam">' + esc(t.tamAd) + '</p>' +
       '<dl class="detay-bilgi"><div><dt>Numune</dt><dd>' + esc(bos(tipler) ? BELIRTILMEMIS : tipler.join(', ')) + '</dd></div>' +
-      '<div><dt>ACN</dt><dd>' + acnYaz(t) + '</dd></div>' +
+      '<div><dt>' + (!t.acn && !bos(t.testKodlari) ? 'Test kodu' : 'ACN') + '</dt><dd>' + acnYaz(t) + '</dd></div>' +
       '<div><dt>Grup</dt><dd>' + (testGrubu(t) ? esc(testGrubu(t)) : '<span class="soluk">Belirtilmemiş</span>') + '</dd></div></dl></header>';
     if (t.hemolizYasak) h += '<div class="yasak-bant" role="alert">' + ikon('yasak') + '<div><b>Hemolizli numune kullanılmamalı</b><span>Method sheet bu test için hemolizli numuneyi kabul etmiyor.</span></div></div>';
     h += '<div class="detay-izgara"><div class="detay-ana">';
@@ -643,7 +655,7 @@
     }
     if (o.konsantrasyonLimit) {
       var k = o.konsantrasyonLimit;
-      var limitMetni = (k.madde ? k.madde + ' ' : '') + '≤ ' + sayi(k.deger) + ' ' + k.birim;
+      var limitMetni = (k.madde ? k.madde + ' ' : '') + isaret(k) + ' ' + sayi(k.deger) + ' ' + k.birim;
       var hedef = birimCarpani(k.birim), kaynak = birimCarpani(o.indexKarsiligi);
       if (!o.indexKarsiligi || !hedef || !kaynak) {
         return { s: 'lab', a: 'Limit: ' + limitMetni + '. Method sheet index ile konsantrasyon arasında dönüşüm vermiyor, bu yüzden karşılaştırma yapılmadı. Değerlendirmeyi lab yapmalı.' };
@@ -651,7 +663,7 @@
       var esdeger = girilen * kaynak / hedef; // index → limit birimi
       var donusum = harf + ' index ' + sayi(girilen) + ' ≈ ' + (k.madde || '') + ' ' + sayi(girilen) + ' ' + o.indexKarsiligi +
         (o.indexKarsiligi.toLowerCase() !== k.birim.toLowerCase() ? ' = ' + sayi(esdeger) + ' ' + k.birim : '');
-      var r = esdeger <= k.deger
+      var r = (isaret(k) === '<' ? esdeger < k.deger : esdeger <= k.deger)
         ? { s: 'uygun', a: 'Limit: ' + limitMetni + '.' }
         : { s: 'asildi', a: 'Limit: ' + limitMetni + '.' };
       r.d = donusum + ' (yaklaşık dönüşüm)';
@@ -690,7 +702,7 @@
     }
     if (o.durum === 'metin') return 'metin*';
     if (o.indexLimit != null) return harf + ' ≤ ' + sayi(o.indexLimit);
-    if (o.konsantrasyonLimit) return '≤ ' + sayi(o.konsantrasyonLimit.deger) + ' ' + esc(o.konsantrasyonLimit.birim);
+    if (o.konsantrasyonLimit) return isaret(o.konsantrasyonLimit) + ' ' + sayi(o.konsantrasyonLimit.deger) + ' ' + esc(o.konsantrasyonLimit.birim);
     return '<span class="soluk">–</span>';
   }
   function duvarGoster() {

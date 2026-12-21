@@ -48,9 +48,12 @@ def hil_yaz(o, harf):
             parca.append(f'{ad}: <b>{harf} index ≤ {e(o[k]["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {e(y["deger"])} {e(y["birim"])})</span>' if y else ''))
     if 'konsantrasyonLimit' in o:
         k = o['konsantrasyonLimit']
-        parca.append(f'<b>{e(k.get("madde", ""))} ≤ {e(k["deger"])} {e(k["birim"])}</b>')
+        isr = '<' if k.get('isaret') == '<' else '≤'
+        parca.append(f'<b>{e(k.get("madde", ""))} {isr} {e(k.get("degerMetni", k["deger"]))} {e(k["birim"])}</b>' + (f' <span class="soluk">({isr} {e(k["diger"])})</span>' if k.get('diger') else ''))
     if o.get('durum') == 'metin':
         parca.append('<i>Sayısal limit yok, metin aynen alındı</i>')
+    if o.get('etkiYonu'):
+        parca.append(f'<span class="soluk">Etki: {e(o["etkiYonu"])}</span>')
     if o.get('madde'):
         parca.append(f'<span class="soluk">Test edilen: {e(o["madde"])}</span>')
     if o.get('kapsam'):
@@ -98,7 +101,8 @@ def test_html(t, supheler, hatalar):
     o = t.get('orijinalMetin', {})
     k = t.get('kaynak', {})
     lang = 'tr' if k.get('dil') == 'Türkçe' else 'en'
-    acn = ', '.join(f'{a.get("acn")} {a.get("ad")}' for a in t.get('acnDetay', [])) or (t.get('acn') or '–')
+    acn = ', '.join(f'{a.get("acn")} {a.get("ad")}' for a in t.get('acnDetay', []) or []) or (t.get('acn') or '')
+    kodlar = ', '.join(f'{k.get("cihaz")} {k.get("tur")}: {k.get("kod")}' for k in t.get('testKodlari', []) or [])
     sup = ''.join(f'<li>{e(x)}</li>' for x in supheler)
     hat = ''.join(f'<li>{e(x)}</li>' for x in hatalar)
     tid = e(t['id'])
@@ -115,11 +119,20 @@ def test_html(t, supheler, hatalar):
     if hat:
         h += f'<div class="hata"><b>Otomatik kontrol hatası:</b><ul>{hat}</ul></div>'
     h += '</header>'
-    h += alan('ACN ve numune tipleri', f'<b>ACN:</b> {e(acn)}<br><b>Numune:</b> ' + e(', '.join(t.get('numuneTipleri', []))))
+    kod_satir = (f'<b>ACN:</b> {e(acn)}<br>' if acn else '') + (f'<b>Test kodu:</b> {e(kodlar)}<br>' if kodlar else '')
+    h += alan('Test kodu ve numune tipleri', kod_satir + '<b>Numune:</b> ' + e(', '.join(t.get('numuneTipleri', []))))
     h += alan('Stabilite', stabilite_yaz(t), orj(o, 'stabilite'), lang)
     h += alan('Hemoliz', hil_yaz(t.get('hemoliz'), 'H'), orj(o, 'hemoliz'), lang)
     h += alan('Lipemi', hil_yaz(t.get('lipemi'), 'L'), orj(o, 'lipemi'), lang)
     h += alan('İkter', hil_yaz(t.get('ikter'), 'I'), orj(o, 'ikter'), lang)
+    if t.get('biotin') or o.get('biotin'):
+        b = t.get('biotin') or {}
+        lim = b.get('limit')
+        bt = (f'<b>Biotin {"<" if lim.get("isaret") == "<" else "≤"} {e(lim.get("deger"))} {e(lim.get("birim"))}</b>' if lim else "<i>Method sheet'te belirtilmemiş</i>")
+        bt += f'<br><span class="soluk">Bekleme: {e(b["beklemeSuresi"])}</span>' if b.get('beklemeSuresi') else ''
+        h += alan('Biotin', bt, orj(o, 'biotin'), lang)
+    if t.get('hemolizYasak'):
+        h += alan('Hemoliz yasağı', '<b class="kirmizi">Sitede kırmızı uyarı: hemolizli numune kullanılmamalı</b>')
     diger = ''.join(f'<li>{e(x)}</li>' for x in t.get('digerNotlar', []) or [])
     h += alan('Diğer notlar', f'<ul class="notlar">{diger}</ul>' if diger else '<i>Yok</i>')
     h += f'''<div class="karar">

@@ -54,6 +54,12 @@ def belge_oku(yol):
         # başlık satırları sayfa genişliğinde olduğundan sütunlara bölünmeden okunur
         ilk = [s.strip() for s in (pdf.pages[0].extract_text(x_tolerance=1.5, y_tolerance=3) or '').split('\n') if s.strip()]
     docid, kisa, tam = ilk[0], ilk[1], ilk[2]
+    # Elecsys belgelerinde başlığın yanında analizör listesi durur ("MODULAR ANALYTICS E170", "cobas e 411");
+    # o durumda tam ad başlığın kendisidir ("Elecsys TSH"), kısa ad "Elecsys " olmadan ("TSH").
+    elecsys = bool(re.match(r'(MODULAR ANALYTICS|cobas e |Elecsys 2010)', tam))
+    if elecsys:
+        tam = kisa
+        kisa = re.sub(r'^Elecsys\s+', '', kisa)
     tam_parca = [s.strip() for s in cols[0][1] if s.strip()][2]  # sütun okumasında kesik hali (temizlik için)
     ham = '\n'.join('\n'.join(l) for _, l in cols)
     m = re.search(r'(20\d\d-\d\d), V ([\d.]+) (\w+)', ham)
@@ -66,6 +72,10 @@ def belge_oku(yol):
                 continue
             if s in (docid, kisa, tam, tam_parca) or (len(s) > 10 and tam.startswith(s)) or (len(s) > 6 and tam.endswith(s) and s != tam):
                 continue
+            # sayfa numarası başlığın kesik haline yapışabilir: "5 Elecsys Progesterone"
+            m2 = re.fullmatch(r'\d{1,2} (.+)', s)
+            if m2 and len(m2.group(1)) > 6 and tam.startswith(m2.group(1)):
+                continue
             if re.fullmatch(r'\d+ ?/|/ ?\d+|\d+ ?/ ?\d+', s):
                 continue
             if re.fullmatch(r'20\d\d-\d\d, V [\d.]+ \w+( \d+ ?/)?', s):
@@ -75,7 +85,7 @@ def belge_oku(yol):
             if s:
                 satirlar.append((sayfa, s))
     return dict(docid=docid, kisaAd=kisa, tamAd=tam, tarih=tarih, versiyon=versiyon, dil=dil,
-                satirlar=satirlar, ham=ham)
+                satirlar=satirlar, ham=ham, elecsys=elecsys)
 
 
 def cihaz_kapsami(ham):
@@ -88,4 +98,15 @@ def cihaz_kapsami(ham):
         return 'c 503'
     if 'cobas e 801' in bas or 'e 801' in bas:
         return 'e 801'
+    # Elecsys belgeleri (e 411 / e 601 / e 602, bazen MODULAR E170). Lab bu belgeleri e 801 için
+    # kullanıyor (2026-12-21 kararı); sitede "e 801" olarak gösterilir.
+    if re.search(r'cobas e (411|601|602)', bas):
+        return 'e 801'
     return 'bilinmiyor'
+
+
+def belge_cihazlari(ham):
+    """Belgenin ilk sayfasında adı geçen analizörler (kaynak satırı için)."""
+    bas = ham[:4000]
+    adlar = ['MODULAR ANALYTICS E170', 'cobas e 411', 'cobas e 601', 'cobas e 602', 'cobas e 801']
+    return [a for a in adlar if a in bas]
