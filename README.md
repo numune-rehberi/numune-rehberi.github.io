@@ -12,7 +12,7 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 2. [Telefona uygulama gibi ekleme](#telefona-uygulama-gibi-ekleme)
 3. [Yeni method sheet gelince ne yapılır?](#yeni-method-sheet-gelince-ne-yapılır)
 4. [Lab notu nasıl eklenir?](#lab-notu-nasıl-eklenir-kod-bilmeden)
-5. [Arama için yeni ad nasıl eklenir?](#arama-için-yeni-ad-nasıl-eklenir)
+5. [Testin diğer adları nasıl eklenir?](#testin-diğer-adları-nasıl-eklenir)
    - [Test grubu nasıl atanır?](#test-grubu-nasıl-atanır)
 6. [Veri nasıl çıkarılıyor ve kontrol ediliyor?](#veri-nasıl-çıkarılıyor-ve-kontrol-ediliyor)
 7. [Dosyalar](#dosyalar)
@@ -74,18 +74,18 @@ Lab notları sitede Roche bilgisinden ayrı renkte, **"Lab notu"** başlığıyl
 
 **Dikkat:** İki not arasına mutlaka virgül koyun, son notun arkasına koymayın. Kaydettikten sonra site boş açılırsa büyük ihtimalle bir virgül ya da tırnak eksiktir. Dosyanın geçmişinden (**History**) önceki hâline dönebilir ya da Claude'a "lab-notlari.json bozuldu, düzelt" diyebilirsiniz.
 
-## Arama için yeni ad nasıl eklenir?
+## Testin diğer adları nasıl eklenir?
 
-`data/es-anlamlilar.json` dosyasında her satır bir gruptur:
+`data/es-anlamlilar.json` dosyasında her testin kısa adının karşısında o testin diğer adları yazar (Türkçe adı, yaygın kısaltmalar, eski ve İngilizce adlar):
 
 ```json
-{"adlar": ["demir", "serum demiri", "Fe"], "eslesir": ["Iron"]}
+"ALTL": ["ALT", "SGPT", "GPT", "Alanin aminotransferaz", "Alanine aminotransferase"],
 ```
 
-- `adlar`: Kullanıcının arama kutusuna yazabileceği adlar. Yeni adı bu listeye ekleyin.
-- `eslesir`: Bu adların hangi testlere bağlanacağı. Testin İngilizce tam adında ya da kısa adında **tam kelime olarak** geçen bir parça (büyük/küçük harf fark etmez).
-
-Yeni bir grup eklemek için mevcut bir satırı kopyalayıp altına yapıştırın, değiştirin ve satır sonuna virgül koyun (son satır hariç).
+- Bu adlar test sayfasında test adının altında **Diğer adları** satırında görünür (uzun listede ilk 5'i, kalanı "tümünü göster" ile) ve arama bu adların hepsiyle çalışır.
+- Yeni ad eklemek için ilgili satırdaki listeye tırnak içinde, virgülle ayırarak ekleyin.
+- Bu adlar method sheet'ten değil, genel laboratuvar bilgisinden hazırlanmıştır; kontrol raporunda da ayrıca gösterilir.
+- Yalnızca kesin eş anlamlıları ekleyin. Başka bir testle karışabilecek adları (ör. "TG": trigliserid mi tiroglobulin mi?) ya da ayrı bir testin adını (ör. "demir" UIBC için) eklemeyin.
 
 ### Test grubu nasıl atanır?
 
@@ -127,7 +127,7 @@ Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirem
 | `404.html` | Bulunamayan sayfalar için. |
 | `data/testler.json` | Method sheet'lerden çıkarılan veri. Elle düzenlenmez, scriptlerle üretilir. |
 | `data/lab-notlari.json` | Labın kendi kuralları. Elle düzenlenebilir. |
-| `data/es-anlamlilar.json` | Arama için Türkçe adlar ve kısaltmalar. Elle düzenlenebilir. |
+| `data/es-anlamlilar.json` | Testlerin diğer adları (test sayfasında görünür, aramada kullanılır). Elle düzenlenebilir. |
 | `data/test-gruplari.json` | Method sheet'ten grubu çıkmayan testlerin grubu. Elle düzenlenebilir. |
 | `scripts/` | Veri çıkarma, doğrulama ve kontrol raporu scriptleri. |
 | `icons/`, `favicon.ico` | Site ve telefon ikonları, paylaşım görseli. |

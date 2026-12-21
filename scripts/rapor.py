@@ -51,6 +51,20 @@ def hb_gdl(k):
     return bool(re.match(r'(?i)^g/dl$', k.get('birim') or '')) and bool(re.match(r'(?i)^(hb|hemoglobin)', k.get('madde') or ''))
 
 
+def diger_adlar(t, es):
+    """Sitedeki "Diğer adları" satırı: data/es-anlamlilar.json, kısa ad ve tam adla aynı olanlar hariç."""
+    def kucuk(x):
+        return str(x or '').replace('İ', 'i').replace('I', 'ı').lower().strip()
+    gorulen = {kucuk(t['kisaAd']), kucuk(t.get('tamAd', ''))}
+    sonuc = []
+    for a in es.get(t['kisaAd'], []) or []:
+        n = kucuk(a)
+        if n and n not in gorulen:
+            gorulen.add(n)
+            sonuc.append(a)
+    return sonuc
+
+
 def hemoliz_turu(t):
     o = t.get('hemoliz') or {}
     if o.get('durum') == 'yasak':
@@ -141,7 +155,7 @@ def alan(baslik, cikarilan, orijinal=None, lang='tr'):
     return h + '</div></div>'
 
 
-def test_html(t, supheler, hatalar):
+def test_html(t, supheler, hatalar, es_anlamlilar=None):
     o = t.get('orijinalMetin', {})
     k = t.get('kaynak', {})
     lang = 'tr' if k.get('dil') == 'Türkçe' else 'en'
@@ -164,6 +178,9 @@ def test_html(t, supheler, hatalar):
         h += f'<div class="hata"><b>Otomatik kontrol hatası:</b><ul>{hat}</ul></div>'
     h += '</header>'
     kod_satir = (f'<b>ACN:</b> {e(acn)}<br>' if acn else '') + (f'<b>Test kodu:</b> {e(kodlar)}<br>' if kodlar else '')
+    adlar = diger_adlar(t, es_anlamlilar or {})
+    h += alan('Diğer adları <small class="soluk">(genel laboratuvar bilgisinden; method sheet\'te yok)</small>',
+              e(' · '.join(adlar)) if adlar else '<i>Yok</i>')
     h += alan('Test kodu ve numune tipleri', kod_satir + '<b>Numune:</b> ' + y(', '.join(t.get('numuneTipleri', []))))
     h += alan('Stabilite', stabilite_yaz(t), orj(o, 'stabilite'), lang)
     h += alan('Hemoliz', hil_yaz(t.get('hemoliz'), 'H', hemoliz_turu(t)), orj(o, 'hemoliz'), lang)
@@ -332,8 +349,10 @@ def main():
     kon_yol = os.path.join(BURASI, 'cikti', 'kontrol.json')
     supheli = json.load(open(sup_yol, encoding='utf-8')) if os.path.exists(sup_yol) else {}
     kontrol = json.load(open(kon_yol, encoding='utf-8')) if os.path.exists(kon_yol) else {}
+    es_yol = os.path.join(KOK, 'data', 'es-anlamlilar.json')
+    es = json.load(open(es_yol, encoding='utf-8')).get('testler', {}) if os.path.exists(es_yol) else {}
     testler = sorted(veri['testler'], key=lambda t: (not supheli.get(t['id']), t['kisaAd']))
-    govde = ''.join(test_html(t, supheli.get(t['id'], []), kontrol.get('hatalar', {}).get(t['id'], [])) for t in testler)
+    govde = ''.join(test_html(t, supheli.get(t['id'], []), kontrol.get('hatalar', {}).get(t['id'], []), es) for t in testler)
     n_sup = sum(1 for t in testler if supheli.get(t['id']))
     meta = veri.get('meta', {})
     oto = (f'Otomatik kontrol: {e(kontrol.get("kontrolSayisi"))} kontrol, <b>{e(kontrol.get("hataSayisi"))} hata</b>. '
@@ -357,6 +376,7 @@ def main():
 <p>{e(meta.get('kaynakNotu', ''))} {oto}</p>
 <ol>
 <li>Her testte <b>Sitede</b> kutusundaki değeri hemen altındaki <b>PDF'teki metin</b> ile karşılaştırın.</li>
+<li><b>Diğer adları</b> satırı method sheet'ten değil, genel laboratuvar bilgisinden hazırlandı (arama ve test sayfası için). Yanlış ya da başka bir testle karışabilecek bir ad varsa düzeltme notuna yazın.</li>
 <li>Hepsi doğruysa büyük <b>Doğru</b> kutusuna dokunun. Yanlış bir şey varsa düzeltme notu yazın.</li>
 <li>İşaretler bu cihazın tarayıcısında saklanır; sayfayı kapatıp sonra devam edebilirsiniz.</li>
 <li>Bitince en alttaki <b>Kopyala</b> düğmesine basın ve metni Claude'a yapıştırın.</li>
