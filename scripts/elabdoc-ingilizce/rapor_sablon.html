@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Numune Rehberi · Kontrol raporu</title>
+<title>Test Rehberi · Kontrol raporu</title>
 <style>
   :root { --lacivert:#0B2545; --zemin:#F4F6F9; --yuzey:#fff; --cizgi:#DDE2E9; --hafif:#EBEEF2; --yazi:#14202E; --yazi2:#3B4756; --soluk:#5B6573;
     --yesil:#2F6B4F; --yesil-z:#EEF4F0; --kirmizi:#9E3A32; --kirmizi-z:#F7EEED; --amber:#7D5A1E; --amber-z:#F6F1E7; --c502:#0B2545; --e801:#5B6573; }
@@ -59,7 +59,7 @@
 </head>
 <body>
 <header>
-  <h1>Numune Rehberi · Kontrol raporu</h1>
+  <h1>Test Rehberi · Kontrol raporu</h1>
   <p id="ust-bilgi"></p>
 </header>
 <main>
@@ -217,7 +217,7 @@
   $('#hazirla').addEventListener('click', function () {
     var d = [], z = [];
     V.testler.forEach(function (t) { var s = durum[t.id]; if (!s) return; if (s.k === 'dogru') d.push(t.id); if (s.k === 'duzelt') z.push(t.id + ' :: ' + (s.n || 'not yok')); });
-    var metin = 'NUMUNE REHBERİ KONTROL SONUCU (rapor __IMZA__, ' + V.olusturma + ')\n\nDOGRULANDI\n' + (d.join('\n') || '(yok)') + '\n\nDUZELTILECEK\n' + (z.join('\n') || '(yok)') + '\n';
+    var metin = 'TEST REHBERİ KONTROL SONUCU (rapor __IMZA__, ' + V.olusturma + ')\n\nDOGRULANDI\n' + (d.join('\n') || '(yok)') + '\n\nDUZELTILECEK\n' + (z.join('\n') || '(yok)') + '\n';
     var ta = $('#cikti'); ta.value = metin; ta.classList.remove('gizli'); $('#kopyala').classList.remove('gizli'); ta.focus(); ta.select();
   });
   $('#kopyala').addEventListener('click', function () {

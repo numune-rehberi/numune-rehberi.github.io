@@ -1,4 +1,4 @@
-# Numune Rehberi
+# Test Rehberi
 
 Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri için numune stabilitesini ve hemoliz, lipemi, ikter (HIL) şartlarını tek aramada gösteren site.
 
@@ -148,6 +148,6 @@ Kod `index.html` ve `404.html` sayfalarının en altındadır; `kontrol.html`'de
 
 ## Lisans
 
-Kod [MIT lisansı](LICENSE) ile paylaşılmıştır. Telif sahibi: Numune Rehberi.
+Kod [MIT lisansı](LICENSE) ile paylaşılmıştır. Telif sahibi: Test Rehberi.
 
 **Lisans yalnızca kodu kapsar. Test verileri Roche Diagnostics method sheet'lerinden derlenmiştir ve Roche'a aittir.**
