@@ -260,6 +260,10 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
 .detay-ad { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
 .detay-ad h1 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
 .detay-tam { margin: var(--s1) 0 var(--s3); color: var(--yazi-2); font-size: 15px; }
+.diger-adlar { margin: calc(-1 * var(--s2)) 0 var(--s3); font-size: 14px; color: var(--yazi-2); line-height: 1.5; }
+.diger-adlar-etiket { color: var(--soluk); margin-right: 2px; }
+.baglanti-btn { border: 0; background: none; padding: 0 2px; font: inherit; font-size: 13px; color: var(--ana); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.baglanti-btn:hover { color: var(--odak); }
 .detay-bilgi { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); margin: 0; padding-top: var(--s3); border-top: 1px solid var(--cizgi-hafif); }
 .detay-bilgi div { display: flex; flex-direction: column; }
 .detay-bilgi dt { font-size: 11.5px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--soluk); }
@@ -543,6 +547,8 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
 
 /* ---------------------------------------------------------------- yazdırma (A4) */
 @media print {
+  .diger-adlar-kalan { display: inline !important; }
+  .baglanti-btn { display: none !important; }
   @page { size: A4; margin: 12mm; }
   :root, [data-tema="koyu"] {
     --zemin: #fff; --yuzey: #fff; --yuzey-2: #F3F4F6; --zebra: #fff; --uzerinde: #fff;
