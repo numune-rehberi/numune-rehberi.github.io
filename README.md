@@ -142,9 +142,9 @@ Site açık ve `main` dalından yayınlanıyor. Kapanırsa: repoda **Settings �
 
 ## Ziyaret sayımı
 
-Ziyaret sayımı için Cloudflare Web Analytics kullanılır. Çerez kullanmaz, hasta verisi veya arama metni toplamaz.
+Ziyaret istatistikleri için çerezsiz Umami kullanılır. Arama metni, index değerleri veya hasta verisi toplanmaz.
 
-Kod `index.html` ve `404.html` sayfalarının en altındadır; `kontrol.html`'de yoktur. Script sayfadan sonra yüklenir, çevrimdışı önbelleğe alınmaz; internet yokken ya da engellendiğinde site normal çalışır.
+Kod `index.html` ve `404.html` sayfalarının sonundadır; `kontrol.html`'de yoktur. Script sayfadan sonra yüklenir ve çevrimdışı önbelleğe alınmaz; internet yokken ya da engellendiğinde site normal çalışır. Sayfa görüntülemelerinin yanında yalnızca şu olaylar sayılır: `test-acildi` (yalnızca testin kısa adı), `arama-yapildi` (arama yapıldığı bilgisi, metin yok), `kabul-kontrolu-kullanildi` (değerler yok), `yazdir`, `duvar-tablosu`.
 
 ## Lisans
 

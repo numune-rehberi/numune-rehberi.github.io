@@ -79,6 +79,12 @@
     });
   }
 
+  // Ziyaret istatistiği olayı (Umami). Umami yüklenmemiş ya da engellenmişse sessizce geçer.
+  // Yalnızca olay adı ve test kısa adı gönderilir; arama metni, index değerleri gönderilmez.
+  function olay(ad, veri) {
+    try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(ad, veri); } catch (e) { /* yok say */ }
+  }
+
   function dizinOlustur() {
     durum.testler.forEach(function (t) {
       var terimler = [];
@@ -453,6 +459,7 @@
     var tipler = t.numuneTipleri || [];
     var grup = testGrubu(t);
     sonBakilanaEkle(t.id);
+    olay('test-acildi', { test: t.kisaAd });
     var h = '<div class="sayfa detay">';
     h += '<div class="detay-arac"><button type="button" class="metin-btn" data-geri>' + ikon('geri') + 'Ana sayfa</button>' +
       '<div class="detay-arac-sag">' + yildizBtn(t) + '<button type="button" class="metin-btn" data-yazdir>' + ikon('yazici') + 'Yazdır</button></div></div>';
@@ -555,6 +562,10 @@
   var DURUM_YAZI = { uygun: 'Uygun', asildi: 'Limit aşıldı', lab: 'Lab değerlendirmeli' };
   var DURUM_IKON = { uygun: 'uygun', asildi: 'asildi', lab: 'bilgi' };
   function kontrolGuncelle(form) {
+    if (!form.hasAttribute('data-sayildi') && Array.prototype.some.call(form.querySelectorAll('input'), function (i) { return i.value.trim() !== ''; })) {
+      form.setAttribute('data-sayildi', '');
+      olay('kabul-kontrolu-kullanildi');
+    }
     var t = bulId(form.getAttribute('data-kontrol'));
     if (!t) return;
     var cikti = '';
@@ -615,6 +626,7 @@
   }
 
   function duvarGoster() {
+    olay('duvar-tablosu');
     var h = '<div class="sayfa duvar">';
     h += '<div class="detay-arac"><button type="button" class="metin-btn" data-geri>' + ikon('geri') + 'Ana sayfa</button>' +
       '<div class="detay-arac-sag"><button type="button" class="metin-btn birincil" data-yazdir>' + ikon('yazici') + 'Yazdır (A4)</button></div></div>';
@@ -726,7 +738,16 @@
 
   // Açılır öneri listesi (ana sayfa ve üst bar aramasında aynı bileşen)
   function oneriBagla(girdi, liste, temizle) {
-    var sonuclar = [], secili = -1, zaman;
+    var sonuclar = [], secili = -1, zaman, olayZaman, aramaSayildi = false;
+    // Bir arama oturumu bir kez sayılır (yazma durunca); arama metni gönderilmez
+    function aramaSay() {
+      clearTimeout(olayZaman);
+      if (!girdi.value.trim()) { aramaSayildi = false; return; }
+      if (aramaSayildi) return;
+      olayZaman = setTimeout(function () {
+        if (!aramaSayildi && girdi.value.trim().length >= 2) { aramaSayildi = true; olay('arama-yapildi'); }
+      }, 1000);
+    }
     function kapat() {
       liste.hidden = true; liste.innerHTML = ''; secili = -1; sonuclar = [];
       girdi.setAttribute('aria-expanded', 'false'); girdi.removeAttribute('aria-activedescendant');
@@ -759,13 +780,15 @@
     function sec(i) {
       var t = sonuclar[i];
       if (!t) return;
+      if (!aramaSayildi && girdi.value.trim()) { aramaSayildi = true; olay('arama-yapildi'); }
+      clearTimeout(olayZaman); aramaSayildi = false;
       girdi.value = ''; kapat();
       if (temizle) temizle.hidden = true;
       girdi.parentNode.classList.remove('dolu');
       girdi.blur();
       ac(t.id);
     }
-    girdi.addEventListener('input', function () { clearTimeout(zaman); zaman = setTimeout(ciz, 40); });
+    girdi.addEventListener('input', function () { clearTimeout(zaman); zaman = setTimeout(ciz, 40); aramaSay(); });
     girdi.addEventListener('focus', function () { if (girdi.value.trim()) ciz(); });
     girdi.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -777,7 +800,7 @@
       } else if (e.key === 'Enter') {
         if (sonuclar.length) { e.preventDefault(); sec(secili < 0 ? 0 : secili); }
       } else if (e.key === 'Escape') {
-        if (!liste.hidden) kapat(); else { girdi.value = ''; ciz(); }
+        if (!liste.hidden) kapat(); else { girdi.value = ''; ciz(); aramaSay(); }
       }
     });
     // mousedown: girdi odağı kaybetmeden seçim yapılır
@@ -787,7 +810,7 @@
       if (li) sec(+li.getAttribute('data-i'));
     });
     girdi.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== girdi) kapat(); }, 120); });
-    if (temizle) temizle.addEventListener('click', function () { girdi.value = ''; ciz(); girdi.focus(); });
+    if (temizle) temizle.addEventListener('click', function () { girdi.value = ''; ciz(); aramaSay(); girdi.focus(); });
   }
 
   // ---------------------------------------------------------------- yönlendirme
@@ -795,7 +818,9 @@
     for (var i = 0; i < durum.testler.length; i++) if (durum.testler[i].id === id) return durum.testler[i];
     return null;
   }
+  var gosterilenAdres = null;
   function yonlendir() {
+    gosterilenAdres = location.hash;
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
     document.body.classList.remove('gorunum-ana', 'gorunum-detay', 'gorunum-duvar');
     if (h.indexOf('t/') === 0) {
@@ -848,6 +873,7 @@
     } else if (el.hasAttribute('data-geri')) {
       anaSayfayaDon();
     } else if (el.hasAttribute('data-yazdir')) {
+      olay('yazdir');
       window.print();
     }
   });
@@ -858,8 +884,10 @@
 
   $('#ana-link').addEventListener('click', function (e) { e.preventDefault(); arama.value = ''; anaSayfayaDon(); });
   $('#duvar-btn').addEventListener('click', function () { location.hash = 'duvar'; });
-  window.addEventListener('hashchange', yonlendir);
-  window.addEventListener('popstate', yonlendir);
+  // Tarayıcı aynı adres değişikliği için hem hashchange hem popstate gönderebilir; sayfa bir kez çizilir
+  function adresDegisti() { if (location.hash !== gosterilenAdres) yonlendir(); }
+  window.addEventListener('hashchange', adresDegisti);
+  window.addEventListener('popstate', adresDegisti);
 
   // Yazdırırken orijinal metinler açık olsun
   var acilanlar = [];
