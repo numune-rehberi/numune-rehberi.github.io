@@ -148,6 +148,6 @@ Kod `index.html` ve `404.html` sayfalarının sonundadır; `kontrol.html`'de yok
 
 ## Lisans
 
-Kod [MIT lisansı](LICENSE) ile paylaşılmıştır. Telif sahibi: Test Rehberi.
+Kod [MIT lisansı](LICENSE) ile paylaşılmıştır. Telif sahibi: Zehra Yılmaz.
 
 **Lisans yalnızca kodu kapsar. Test verileri Roche Diagnostics method sheet'lerinden derlenmiştir ve Roche'a aittir.**
