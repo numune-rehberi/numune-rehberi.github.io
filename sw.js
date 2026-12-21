@@ -1,8 +1,8 @@
-/* Numune Rehberi service worker
+/* Test Rehberi service worker
    Tüm dosyalar önce internetten alınır (tarayıcı önbelleğini atlayarak yeniden doğrulanır),
    böylece yeni sürüm yayınlanınca hemen görünür. İnternet yoksa son kaydedilen kopya açılır.
    Dosya listesi değişince SURUM numarasını artırın. */
-var SURUM = 'nr-v12';
+var SURUM = 'nr-v13';
 var KABUK = [
   './',
   'index.html',

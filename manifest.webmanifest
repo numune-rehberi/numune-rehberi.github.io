@@ -1,7 +1,7 @@
 {
-  "name": "Numune Rehberi",
-  "short_name": "Numune",
-  "description": "cobas c 502 / e 801 numune stabilitesi ve hemoliz, lipemi, ikter şartları",
+  "name": "Test Rehberi",
+  "short_name": "Test Rehberi",
+  "description": "Test numune stabilitesi ve hemoliz, lipemi, ikter şartları",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-"""Numune Rehberi veri scriptlerinin ortak yardımcıları.
+"""Test Rehberi veri scriptlerinin ortak yardımcıları.
 
 Kural: Hiçbir değer tahmin edilmez. Her değer PDF metninden okunur; okunamayan alan
 "belirtilmemiş" kalır ve kayıt şüpheli listesine düşer.

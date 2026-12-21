@@ -345,13 +345,13 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B2545">
-<title>Kontrol raporu · Numune Rehberi</title>
+<title>Kontrol raporu · Test Rehberi</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>{CSS}</style>
 </head>
 <body>
-<header class="ust"><div class="ust-ic"><h1>Kontrol raporu</h1><p>Numune Rehberi · {len(testler)} test · veri tarihi {e(meta.get('sonGuncelleme'))}</p></div></header>
+<header class="ust"><div class="ust-ic"><h1>Kontrol raporu</h1><p>Test Rehberi · {len(testler)} test · veri tarihi {e(meta.get('sonGuncelleme'))}</p></div></header>
 <main>
 <div class="ozet">
 <p>{e(meta.get('kaynakNotu', ''))} {oto}</p>

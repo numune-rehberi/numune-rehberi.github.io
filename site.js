@@ -1,4 +1,4 @@
-/* Numune Rehberi – saf JavaScript, kütüphane yok. */
+/* Test Rehberi – saf JavaScript, kütüphane yok. */
 (function () {
   'use strict';
 
@@ -673,9 +673,9 @@
     var h = '<div class="ana"><div class="ana-ic">' +
       '<svg class="ana-logo" viewBox="0 0 32 32" aria-hidden="true">' +
         '<rect x=".75" y=".75" width="30.5" height="30.5" rx="4" fill="currentColor"/>' +
-        '<path d="M7.5 22.5V9.5l7 13V9.5M17.5 22.5V9.5h3.5a3.25 3.25 0 0 1 0 6.5h-3.5M21 16l3.5 6.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>' +
+        '<path d="M12.5 15.5h7v6.25a3.5 3.5 0 0 1-7 0z" fill="#fff" fill-opacity=".35"/><path d="M10.5 7.5h11M12.5 7.5v14.25a3.5 3.5 0 0 0 7 0V7.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
       '</svg>' +
-      '<h1 class="ana-baslik">Numune Rehberi</h1>' +
+      '<h1 class="ana-baslik">Test Rehberi</h1>' +
       '<p class="ana-aciklama">Test adını yazın; stabilite ve hemoliz, lipemi, ikter limitlerini görün.</p>' +
       '<div class="ana-arama arama-kutu" role="search">' +
         '<span class="arama-ikon" aria-hidden="true">' + ikon('ara') + '</span>' +
