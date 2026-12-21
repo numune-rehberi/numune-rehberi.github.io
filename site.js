@@ -155,7 +155,6 @@
   }
   function filtrele(liste) {
     return liste.filter(function (t) {
-      if (durum.cihaz && t.cihaz !== durum.cihaz) return false;
       if (durum.grup === GRUPSUZ) return !testGrubu(t);
       if (durum.grup && testGrubu(t) !== durum.grup) return false;
       return true;
@@ -269,10 +268,9 @@
   }
 
   // ---------------------------------------------------------------- liste (tablo) görünümü
-  var HEMOLIZ_IPUCU = 'c 502\'de H index, e 801\'de hemoglobin konsantrasyonu olarak method sheet\'teki gibi gösterilir.';
+  var HEMOLIZ_IPUCU = 'Method sheet\'teki gibi gösterilir: H index ya da hemoglobin konsantrasyonu.';
   var SUTUNLAR = [
     { k: 'test', ad: 'Test', sinif: 'kol-test' },
-    { k: 'cihaz', ad: 'Cihaz', sinif: 'kol-cihaz' },
     { k: 'numune', ad: 'Numune tipi', sinif: 'kol-numune', sirasiz: true },
     { k: 'oda', ad: 'Oda sıc.', sinif: 'kol-sure' },
     { k: 'buzdolabi', ad: '2–8 °C', sinif: 'kol-sure' },
@@ -282,7 +280,6 @@
 
   function siralamaAnahtari(t, k) {
     if (k === 'test') return t.kisaAd;
-    if (k === 'cihaz') return t.cihaz;
     if (k === 'hemoliz') return hemolizOzet(t).s;
     var tip = tipListesi(t)[0];
     var x = tip ? stabiliteBul(t, tip, k)[0] : null;
@@ -326,9 +323,8 @@
     return '<tr data-satir="' + esc(t.id) + '"' + (t.hemolizYasak ? ' class="satir-yasak"' : '') + '>' +
       '<td class="kol-fav">' + yildizBtn(t, 'kucuk') + '</td>' +
       '<td class="kol-test"><a class="test-link" href="#t/' + encodeURIComponent(t.id) + '" data-ac="' + esc(t.id) + '">' +
-        '<span class="test-kisa">' + esc(t.kisaAd) + '</span><span class="mobil-rozet">' + rozet(t.cihaz) + '</span>' +
+        '<span class="test-kisa">' + esc(t.kisaAd) + '</span>' +
         '<span class="test-tam">' + esc(t.tamAd) + '</span></a></td>' +
-      '<td class="kol-cihaz">' + rozet(t.cihaz) + '</td>' +
       '<td class="kol-numune" data-l="Numune">' + tipler.map(function (tip) {
         var diger = digerleri(tip);
         return '<span class="' + satirSinif(tip) + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + (tip ? esc(tip) : '<span class="soluk">–</span>') +
@@ -364,7 +360,7 @@
       var sonuc = ara(s);
       if (!sonuc.length) {
         icerik.innerHTML = '<div class="sayfa"><div class="bos">' + ikon('ara', 'bos-ikon') + '<strong>Bu test listede yok</strong><span>“' + esc(s) + '” için sonuç bulunamadı' +
-          (durum.cihaz ? ' (' + esc(durum.cihaz) + ' filtresi açık)' : '') + '. Kısa ad, Türkçe ad ya da ACN kodu ile deneyin.</span></div></div>';
+          '. Kısa ad, Türkçe ad ya da ACN kodu ile deneyin.</span></div></div>';
         return;
       }
       ust = '<div class="liste-ust"><h1 class="liste-baslik">Arama sonuçları</h1><span class="liste-sayi">' + sonuc.length + ' sonuç</span></div>';
@@ -372,7 +368,7 @@
     } else {
       var hepsi = kullaniciSiralamasi(sirala(filtrele(durum.testler)));
       var fav = hepsi.filter(function (t) { return favoriMi(t.id); });
-      ust = '<div class="liste-ust"><h1 class="liste-baslik">Testler' + (durum.cihaz ? ' · cobas ' + esc(durum.cihaz) : '') + '</h1>' +
+      ust = '<div class="liste-ust"><h1 class="liste-baslik">Testler</h1>' +
         '<div class="liste-ust-sag">' + grupSecici() + '<span class="liste-sayi">' + hepsi.length + ' test</span></div></div>';
       if (!hepsi.length) {
         icerik.innerHTML = '<div class="sayfa">' + ust + '<div class="bos"><strong>Bu süzgeçte test yok</strong><span>Cihaz ya da grup seçimini değiştirin.</span></div></div>';
@@ -494,7 +490,7 @@
   }
 
   function biotinKutusu(t) {
-    if (t.cihaz !== 'e 801') return '';
+    if (!t.biotin && !/^e/.test(t.cihaz || '')) return '';
     var b = t.biotin;
     var ic;
     if (!b || !b.limit) ic = '<p class="soluk">' + BELIRTILMEMIS + '</p>';
@@ -578,11 +574,10 @@
     var h = '<div class="sayfa detay ' + cihazSinif(t.cihaz) + '">';
     h += '<div class="detay-arac"><button type="button" class="metin-btn" data-geri>' + ikon('geri') + 'Test listesi</button>' +
       '<div class="detay-arac-sag">' + yildizBtn(t) + '<button type="button" class="metin-btn" data-yazdir>' + ikon('yazici') + 'Yazdır</button></div></div>';
-    h += '<header class="detay-baslik"><div class="detay-ad"><h1>' + esc(t.kisaAd) + '</h1>' + rozet(t.cihaz) + '</div>' +
+    h += '<header class="detay-baslik"><div class="detay-ad"><h1>' + esc(t.kisaAd) + '</h1></div>' +
       '<p class="detay-tam">' + esc(t.tamAd) + '</p>' +
       '<dl class="detay-bilgi"><div><dt>Numune</dt><dd>' + esc(bos(tipler) ? BELIRTILMEMIS : tipler.join(', ')) + '</dd></div>' +
       '<div><dt>ACN</dt><dd>' + acnYaz(t) + '</dd></div>' +
-      '<div><dt>Cihaz</dt><dd>cobas ' + esc(t.cihaz) + '</dd></div>' +
       '<div><dt>Grup</dt><dd>' + (testGrubu(t) ? esc(testGrubu(t)) : '<span class="soluk">Belirtilmemiş</span>') + '</dd></div></dl></header>';
     if (t.hemolizYasak) h += '<div class="yasak-bant" role="alert">' + ikon('yasak') + '<div><b>Hemolizli numune kullanılmamalı</b><span>Method sheet bu test için hemolizli numuneyi kabul etmiyor.</span></div></div>';
     h += '<div class="detay-izgara"><div class="detay-ana">';
@@ -707,11 +702,10 @@
       '<p class="tablo-not">“–” method sheet\'te belirtilmemiş demektir. Test adının yanındaki * lab tarafından henüz doğrulanmadı demektir. “metin*”: sayısal limit yok, açıklama sitede.' +
       (durum.meta.kaynakNotu ? ' Kaynak: ' + esc(durum.meta.kaynakNotu) : '') +
       (durum.meta.ornekVeri ? ' <b>ÖRNEK VERİ: değerler uydurmadır.</b>' : '') + '</p>';
-    ['c 502', 'e 801'].forEach(function (c) {
-      if (durum.cihaz && durum.cihaz !== c) return;
-      var liste = sirala(durum.testler.filter(function (t) { return t.cihaz === c; }));
+    [0].forEach(function () {
+      var liste = sirala(durum.testler);
       if (!liste.length) return;
-      h += '<section class="duvar-cihaz ' + cihazSinif(c) + '"><h2 class="duvar-cihaz-baslik">cobas ' + esc(c) + ' ' + rozet(c) + '</h2>' +
+      h += '<section class="duvar-cihaz">' +
         '<div class="tablo-kap"><table class="veri-tablo duvar-tablo"><thead><tr>' +
         '<th>Test</th><th>Numune</th><th>Oda sıc.</th><th>2–8 °C</th><th>−20 °C</th><th>Diğer</th><th>H</th><th>L</th><th>I</th></tr></thead>';
       liste.forEach(function (t) {
@@ -817,13 +811,6 @@
     arama.select();
   });
 
-  document.querySelectorAll('.segment-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      durum.cihaz = b.getAttribute('data-cihaz');
-      document.querySelectorAll('.segment-btn').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
-      if (location.hash.indexOf('#t/') === 0) listeyeDon(); else yonlendir();
-    });
-  });
 
   icerik.addEventListener('click', function (e) {
     var el = e.target.closest('button');

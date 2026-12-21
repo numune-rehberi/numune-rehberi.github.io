@@ -442,9 +442,9 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
   .test-kisa { font-size: 16px; }
   .test-tam { font-size: 13.5px; }
   .ana-tablo .kol-numune { grid-area: num; font-size: 13.5px; }
-  .ana-tablo .kol-sure:nth-of-type(5) { grid-area: oda; }
-  .ana-tablo .kol-sure:nth-of-type(6) { grid-area: buz; }
-  .ana-tablo .kol-sure:nth-of-type(7) { grid-area: don; }
+  .ana-tablo .kol-sure:nth-of-type(4) { grid-area: oda; }
+  .ana-tablo .kol-sure:nth-of-type(5) { grid-area: buz; }
+  .ana-tablo .kol-sure:nth-of-type(6) { grid-area: don; }
   .ana-tablo .kol-hemoliz { grid-area: hem; margin-top: var(--s3); }
   .ana-tablo td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--soluk); margin-bottom: 2px; }
   .ana-tablo .kol-hemoliz::before { display: inline !important; margin-right: var(--s2); }

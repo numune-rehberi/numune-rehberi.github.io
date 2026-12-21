@@ -23,13 +23,13 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 ## Site ne işe yarar?
 
 - **Arama:** Sayfa açılınca imleç arama kutusundadır (bilgisayarda `/` tuşu da aramaya götürür). Kısa ad (ALTL), tam ad, yaygın kısaltma (ALT, SGPT), Türkçe ad (potasyum, demir, D vitamini) ya da ACN kodu yazılabilir. Küçük yazım hatalarını tolere eder.
-- **Cihaz ve grup filtresi:** Tümü / c 502 / e 801 ve test grubu (Klinik kimya, Hormon, Tümör belirteci…).
+- **Grup filtresi:** Test grubu atanmışsa (Klinik kimya, Hormon…) tablonun üstünde grup seçimi çıkar. Cihaz ayrımı yapılmaz; testler adıyla bulunur.
 - **Test tablosu:** Ana sayfada tüm testler; başlıklara tıklayarak sıralanır. Yıldızlanan testler en üstte "Favoriler" altında durur (yalnızca o tarayıcıda saklanır).
 - **Test sayfası:** Stabilite tablosu (numune tipi × sıcaklık), hemoliz/lipemi/ikter limitleri, e 801 testlerinde biotin, diğer numune notları, labın kendi notları, kaynak (method sheet sürümü, tarihi, sayfası) ve "Orijinal metni göster" ile PDF'teki cümlelerin aynısı.
 - **Kırmızı bant:** Method sheet hemolizli numuneyi kesin olarak kabul etmiyorsa test sayfasında büyük kırmızı uyarı çıkar.
 - **"Bu numune kabul edilir mi?":** Cihazın verdiği H, L, I index değerleri girilir; site her biri için "Uygun" ya da "Limit aşıldı" yazar. e 801 limitleri konsantrasyon olarak yazılıdır; method sheet index ile konsantrasyon arasındaki karşılığı açıkça vermiyorsa site karşılaştırma yapmaz ve "Değerlendirmeyi lab yapmalı" yazar. **Bu kontrol yalnızca yardımcıdır.**
 - **Sarı etiket:** "Lab tarafından henüz doğrulanmadı" yazan kayıtlar kontrol raporuyla onaylanmamıştır.
-- **Duvar tablosu:** Üst bardaki tablo simgesi tüm testleri A4'e yazdırılabilir bir tabloda gösterir (c 502 ve e 801 ayrı sayfalarda). Tek bir test sayfası da "Yazdır" ile A4'e basılabilir.
+- **Duvar tablosu:** Üst bardaki tablo simgesi tüm testleri A4'e yazdırılabilir bir tabloda gösterir. Tek bir test sayfası da "Yazdır" ile A4'e basılabilir.
 - **İnternetsiz çalışma:** Site bir kez açıldıktan sonra internet yokken de açılır.
 
 ## Telefona uygulama gibi ekleme
