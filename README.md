@@ -18,7 +18,8 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 7. [Dosyalar](#dosyalar)
 8. [Site güncellenmiyor gibi görünürse](#site-güncellenmiyor-gibi-görünürse)
 9. [GitHub Pages ayarı](#github-pages-ayarı)
-10. [Lisans](#lisans)
+10. [Ziyaret sayımı](#ziyaret-sayımı)
+11. [Lisans](#lisans)
 
 ## Site ne işe yarar?
 
@@ -138,6 +139,12 @@ Yeni sürüm yayınlandıktan sonra ilk açılışta site kendini bir kez yenile
 ## GitHub Pages ayarı
 
 Site açık ve `main` dalından yayınlanıyor. Kapanırsa: repoda **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, `/ (root)` → Save**.
+
+## Ziyaret sayımı
+
+Ziyaret sayımı için Cloudflare Web Analytics kullanılır. Çerez kullanmaz, hasta verisi veya arama metni toplamaz.
+
+Kod `index.html` ve `404.html` sayfalarının en altındadır; `kontrol.html`'de yoktur. Script sayfadan sonra yüklenir, çevrimdışı önbelleğe alınmaz; internet yokken ya da engellendiğinde site normal çalışır.
 
 ## Lisans
 

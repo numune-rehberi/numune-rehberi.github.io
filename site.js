@@ -122,9 +122,10 @@
     if (qb.length >= 4 && !/\d/.test(qb)) {
       var tolerans = qb.length >= 8 ? 2 : 1;
       // Adın tamamına yakınsa (kreatnin → kreatinin) bir kelimesine yakın olmaktan (kreatin kinaz) önce gelir
-      if (ad && mesafe(qb, terim.b) <= tolerans) return 35;
+      // Harf hatası toleransı yalnızca ilk harf tutuyorsa (digoksin ≠ tiroksin)
+      if (ad && terim.b.charAt(0) === qb.charAt(0) && mesafe(qb, terim.b) <= tolerans) return 35;
       for (var i = 0; i < terim.k.length; i++) {
-        if (terim.k[i].length >= 4 && mesafe(qb, terim.k[i]) <= tolerans) return 30;
+        if (terim.k[i].length >= 4 && terim.k[i].charAt(0) === qb.charAt(0) && mesafe(qb, terim.k[i]) <= tolerans) return 30;
       }
     }
     return 0;
@@ -301,7 +302,7 @@
       }
     } else if (o.konsantrasyonLimit) {
       var k = o.konsantrasyonLimit;
-      h += '<div class="hil-deger">' + (k.madde ? esc(k.madde) + ' ' : '') + isaret(k) + ' <b>' + kDeger(k) + '</b> ' + esc(k.birim) + '</div>';
+      h += '<div class="hil-deger">' + (k.madde ? esc(k.madde) + ' ' : '') + isaret(k) + ' <b>' + kDeger(k) + '</b> ' + esc(kBirim(k)) + '</div>';
       if (k.diger) h += '<div class="hil-alt">' + isaret(k) + ' ' + ey(k.diger) + '</div>';
     } else {
       h += '<div class="hil-alt">' + BELIRTILMEMIS + '</div>';
@@ -310,7 +311,13 @@
   }
 
   // Konsantrasyon limiti, method sheet'teki yazılışıyla (1.00 → 1,00)
-  function kDeger(k) { return k.degerMetni != null ? esc(yaz(String(k.degerMetni))) : sayi(k.deger); }
+  function kDeger(k) {
+    if (hbGdL(k)) return sayi(Math.round(k.deger * 1000));
+    return k.degerMetni != null ? esc(yaz(String(k.degerMetni))) : sayi(k.deger);
+  }
+  // Hemoglobin limitleri her yerde mg/dL gösterilir (1 g/dL = 1000 mg/dL); orijinal metne dokunulmaz
+  function hbGdL(k) { return !!k && /^g\/dl$/i.test(k.birim || '') && /^(hb|hemoglobin)/i.test(k.madde || ''); }
+  function kBirim(k) { return hbGdL(k) ? 'mg/dL' : k.birim; }
 
   function notListesi(o) {
     if (!o || bos(o.not)) return [];
@@ -512,7 +519,7 @@
     }
     if (o.konsantrasyonLimit) {
       var k = o.konsantrasyonLimit;
-      var limitMetni = (k.madde ? k.madde + ' ' : '') + isaret(k) + ' ' + sayi(k.deger) + ' ' + k.birim;
+      var limitMetni = (k.madde ? k.madde + ' ' : '') + isaret(k) + ' ' + kDeger(k) + ' ' + kBirim(k);
       var hedef = birimCarpani(k.birim), kaynak = birimCarpani(o.indexKarsiligi);
       if (!o.indexKarsiligi || !hedef || !kaynak) {
         return { s: 'lab', a: 'Limit: ' + limitMetni + '. Method sheet index ile konsantrasyon arasında dönüşüm vermiyor, bu yüzden karşılaştırma yapılmadı. Değerlendirmeyi lab yapmalı.' };
@@ -556,16 +563,41 @@
     if (alanYasakMi(t, alan)) return '<span class="yasak-hucre">KULLANILMAZ</span>';
     if (alan === 'hemoliz' && hemolizTuru(t) === 'gozle') {
       var kk = o.konsantrasyonLimit;
-      return '<span class="gozle-hucre">Görünür hemolizde çalışılmaz</span>' + (kk ? '<br>' + isaret(kk) + ' ' + kDeger(kk) + ' ' + esc(kk.birim) : o.indexLimit != null ? '<br>' + harf + ' ≤ ' + sayi(o.indexLimit) : '');
+      return '<span class="gozle-hucre">Görünür hemolizde çalışılmaz</span>' + (kk ? '<br>' + isaret(kk) + ' ' + kDeger(kk) + ' ' + esc(kBirim(kk)) : o.indexLimit != null ? '<br>' + harf + ' ≤ ' + sayi(o.indexLimit) : '');
     }
     if (o.konjuge || o.ankonjuge) {
       return [o.konjuge ? 'konj. ≤ ' + sayi(o.konjuge.indexLimit) : '', o.ankonjuge ? 'ankonj. ≤ ' + sayi(o.ankonjuge.indexLimit) : ''].filter(Boolean).join('<br>');
     }
     if (o.durum === 'metin') return 'metin*';
     if (o.indexLimit != null) return harf + ' ≤ ' + sayi(o.indexLimit);
-    if (o.konsantrasyonLimit) return isaret(o.konsantrasyonLimit) + ' ' + sayi(o.konsantrasyonLimit.deger) + ' ' + esc(o.konsantrasyonLimit.birim);
+    if (o.konsantrasyonLimit) return isaret(o.konsantrasyonLimit) + ' ' + kDeger(o.konsantrasyonLimit) + ' ' + esc(kBirim(o.konsantrasyonLimit));
     return '<span class="soluk">–</span>';
   }
+  // Duvar tablosu satırları: numune tipi başına bir satır. Aynı sıcaklıkta farklı koşullar
+  // (ör. canlı hasta / kadavra) varsa, koşulun ilk parçasına göre ayrı, etiketli satırlara bölünür.
+  function kosulParcalari(k) { return String(k || '').split(/;\s*/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function duvarSatirlari(t) {
+    var sonuc = [];
+    var tipler = tipListesi(t);
+    if (!tipler.length) return [{ tip: '–', etiket: '', kayitlar: [] }];
+    tipler.forEach(function (tip) {
+      var kayitlar = (t.stabilite || []).filter(function (s) { return s.numuneTipi === tip; });
+      var etiketler = [];
+      kayitlar.forEach(function (s) { var e = kosulParcalari(s.kosul)[0] || ''; if (etiketler.indexOf(e) === -1) etiketler.push(e); });
+      var cakisma = kayitlar.some(function (s, i) {
+        return kayitlar.some(function (r, j) { return j !== i && r.grup === s.grup && r.sicaklik === s.sicaklik; });
+      });
+      if (etiketler.length > 1 && cakisma) {
+        etiketler.forEach(function (e) {
+          sonuc.push({ tip: tip, etiket: e, kayitlar: kayitlar.filter(function (s) { return (kosulParcalari(s.kosul)[0] || '') === e; }) });
+        });
+      } else {
+        sonuc.push({ tip: tip, etiket: '', kayitlar: kayitlar });
+      }
+    });
+    return sonuc;
+  }
+
   function duvarGoster() {
     var h = '<div class="sayfa duvar">';
     h += '<div class="detay-arac"><button type="button" class="metin-btn" data-geri>' + ikon('geri') + 'Ana sayfa</button>' +
@@ -582,28 +614,30 @@
         '<div class="tablo-kap"><table class="veri-tablo duvar-tablo"><thead><tr>' +
         '<th>Test</th><th>Numune</th><th>Oda sıc.</th><th>2–8 °C</th><th>−20 °C</th><th>Diğer</th><th>H</th><th>L</th><th>I</th></tr></thead>';
       liste.forEach(function (t) {
-        var tipler = tipListesi(t);
-        if (!tipler.length) tipler = ['–'];
+        var satirlar = duvarSatirlari(t);
         h += '<tbody class="duvar-test">';
-        tipler.forEach(function (tip, i) {
+        satirlar.forEach(function (sat, i) {
           function hucre(grup) {
-            var x = (t.stabilite || []).filter(function (s) {
-              return s.numuneTipi === tip && (grup === 'diger' ? GRUPLAR.every(function (g) { return g.k !== s.grup; }) : s.grup === grup);
+            var x = sat.kayitlar.filter(function (s) {
+              return grup === 'diger' ? GRUPLAR.every(function (g) { return g.k !== s.grup; }) : s.grup === grup;
             });
             if (!x.length) return '<td><span class="soluk">–</span></td>';
             var baslik = { buzdolabi: '2–8 °C', dondurucu: '−20 °C' }[grup];
             return '<td class="sayi">' + x.map(function (s) {
               var sicGoster = grup === 'diger' || (baslik && normal(s.sicaklik) !== normal(baslik));
-              return ey(s.sure) + (sicGoster ? ' <small>(' + esc(s.sicaklik) + ')</small>' : '');
+              var kosul = kosulParcalari(s.kosul).filter(function (k) { return k !== sat.etiket; }).join('; ');
+              return ey(s.sure) + (sicGoster ? ' <small>(' + esc(s.sicaklik) + ')</small>' : '') +
+                (kosul ? '<span class="duvar-kosul">' + ey(kosul.replace(/^\((.*)\)$/, '$1')) + '</span>' : '');
             }).join('<br>') + '</td>';
           }
           h += '<tr>';
           if (i === 0) {
-            h += '<th rowspan="' + tipler.length + '" scope="rowgroup">' + esc(t.kisaAd) + (t.dogrulandi ? '' : ' <small>*</small>') + '</th>';
+            h += '<th rowspan="' + satirlar.length + '" scope="rowgroup">' + esc(t.kisaAd) + (t.dogrulandi ? '' : ' <small>*</small>') + '</th>';
           }
-          h += '<td>' + ey(tip) + '</td>' + hucre('oda') + hucre('buzdolabi') + hucre('dondurucu') + hucre('diger');
+          h += '<td>' + ey(sat.tip) + (sat.etiket ? '<span class="duvar-etiket">' + ey(sat.etiket) + '</span>' : '') + '</td>' +
+            hucre('oda') + hucre('buzdolabi') + hucre('dondurucu') + hucre('diger');
           if (i === 0) {
-            ['hemoliz', 'lipemi', 'ikter'].forEach(function (a) { h += '<td class="sayi" rowspan="' + tipler.length + '">' + hilKisa(t, a) + '</td>'; });
+            ['hemoliz', 'lipemi', 'ikter'].forEach(function (a) { h += '<td class="sayi" rowspan="' + satirlar.length + '">' + hilKisa(t, a) + '</td>'; });
           }
           h += '</tr>';
         });
