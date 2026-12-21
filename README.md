@@ -112,7 +112,7 @@ Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirem
 |---|---|---|
 | 1 | `python3 -I scripts/cikar.py <pdf-klasörü>` | PDF'lerden kısa ad, tam ad, ACN, numune tipleri, stabilite, HIL, notlar, kaynak ve orijinal cümleleri çıkarır, `data/testler.json`'a yazar. Aynı testin birden fazla sürümü varsa en yeni tarihliyi seçer. c 502 dışındaki belgeleri ayırır. Kalıba uymayan metni tahmin etmeden aynen alır ve testi **şüpheli** listesine koyar. `scripts/manuel.json` içindeki elle düzeltmeler (her biri gerekçesiyle) en son uygulanır. |
 | 2 | `python3 -I scripts/kontrol.py <pdf-klasörü>` | Her değeri iki ayrı PDF okuyucuyla (pdfplumber ve pdftotext) PDF'te arar. Sıcaklık ile süre aynı ifadede, HIL limiti anahtar kelimesiyle birlikte bulunmalıdır. Hata varsa listeler. |
-| 3 | `python3 -I scripts/rapor.py` | Laboratuvar için kontrol raporunu üretir (`scripts/cikti/kontrol-raporu.html`). |
+| 3 | `python3 -I scripts/rapor.py` | Laboratuvar için kontrol raporu sayfasını üretir (`kontrol.html`). Sayfa sitede https://numune-rehberi.github.io/kontrol.html adresindedir; ana sayfadan link verilmez, arama motorları indekslemez. Telefonda kullanılabilir, işaretler tarayıcıda saklanır, bir testin verisi değişirse o testin işareti kendiliğinden düşer. |
 | 4 | `python3 -I scripts/dogrula.py <liste.txt>` | Rapordan kopyalanan listeyi işler; doğru işaretlenen testler `dogrulandi: true` olur. |
 
 Çıktılar (`scripts/cikti/`) ve PDF'ler repoya girmez (`.gitignore`). `scripts/elabdoc-ingilizce/` klasörü eLabDoc'taki İngilizce method sheet'ler için hazırlanmış eski hattır; İngilizce PDF'ler gelirse oradan başlanabilir.

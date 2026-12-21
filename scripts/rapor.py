@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Lab doğrulaması için tek sayfalık HTML kontrol raporu üretir.
+"""Lab doğrulaması için kontrol raporu sayfasını (kontrol.html) üretir.
 
 Kullanım:
-    python3 -I scripts/rapor.py [--veri data/testler.json] [--cikti scripts/cikti/kontrol-raporu.html]
+    python3 -I scripts/rapor.py [--veri data/testler.json] [--cikti kontrol.html]
 
-Rapor tarayıcıda açılır. Her testte çıkarılan değer ile PDF'teki orijinal cümle yan yana durur.
-"Doğru" işaretlenen testler en alttaki kutuda kopyalanabilir liste olarak toplanır.
-Bu liste Claude'a yapıştırılınca scripts/dogrula.py ile ilgili kayıtların dogrulandi alanı true yapılır.
+Sayfa sitede numune-rehberi.github.io/kontrol.html adresinde yayınlanır (ana sayfadan link yok,
+arama motorları indekslemez). Telefonda rahat kullanılacak şekilde: her test alt alta, her alanda
+çıkarılan değer ile PDF'teki orijinal metin, büyük "Doğru" kutusu ve düzeltme notu.
+İşaretler tarayıcıda saklanır. Bir testin verisi sonradan değişirse o testin işareti kendiliğinden düşer.
+En alttaki "Kopyala" ile çıkan metin Claude'a yapıştırılır; scripts/dogrula.py bu metni işler.
+
+scripts/cikti/supheli.json ve scripts/cikti/kontrol.json varsa (cikar.py ve kontrol.py üretir)
+şüpheli testler en üstte sarı kenarla, otomatik kontrol sonucu da özet kutusunda gösterilir.
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -21,6 +27,12 @@ def e(s):
     return html.escape(str(s if s is not None else ''))
 
 
+def parmak_izi(t):
+    """Testin verisinden kısa bir özet. Veri değişince işaret geçersiz olur."""
+    kopya = {k: v for k, v in t.items() if k != 'dogrulandi'}
+    return hashlib.sha1(json.dumps(kopya, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:12]
+
+
 def hil_yaz(o, harf):
     if not o or o.get('durum') in (None, 'belirtilmemis'):
         return "<i>Method sheet'te belirtilmemiş</i>"
@@ -29,113 +41,235 @@ def hil_yaz(o, harf):
     parca = []
     if 'indexLimit' in o:
         y = o.get('yaklasikKonsantrasyon')
-        parca.append(f'<b>{harf} index ≤ {e(o["indexLimit"])}</b>' + (f' (≈ {e(y["deger"])} {e(y["birim"])})' if y else ''))
+        parca.append(f'<b>{harf} index ≤ {e(o["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {e(y["deger"])} {e(y["birim"])})</span>' if y else ''))
     for k, ad in (('konjuge', 'Konjuge'), ('ankonjuge', 'Ankonjuge')):
         if k in o:
             y = o[k].get('yaklasikKonsantrasyon')
-            parca.append(f'{ad}: <b>{harf} index ≤ {e(o[k]["indexLimit"])}</b>' + (f' (≈ {e(y["deger"])} {e(y["birim"])})' if y else ''))
+            parca.append(f'{ad}: <b>{harf} index ≤ {e(o[k]["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {e(y["deger"])} {e(y["birim"])})</span>' if y else ''))
     if 'konsantrasyonLimit' in o:
         k = o['konsantrasyonLimit']
         parca.append(f'<b>{e(k.get("madde", ""))} ≤ {e(k["deger"])} {e(k["birim"])}</b>')
     if o.get('durum') == 'metin':
         parca.append('<i>Sayısal limit yok, metin aynen alındı</i>')
+    if o.get('madde'):
+        parca.append(f'<span class="soluk">Test edilen: {e(o["madde"])}</span>')
     if o.get('kapsam'):
-        parca.append(f'Kapsam: {e(o["kapsam"])}')
+        parca.append(f'<span class="soluk">Geçerli numune: {e(o["kapsam"])}</span>')
     for n in o.get('not', []) or []:
         parca.append(f'<span class="not">Not: {e(n)}</span>')
     return '<br>'.join(parca)
 
 
+def stabilite_yaz(t):
+    satirlar = t.get('stabilite', [])
+    if not satirlar:
+        return '<i>Stabilite bulunamadı</i>'
+    h = ''
+    tipler = []
+    for s in satirlar:
+        if s['numuneTipi'] not in tipler:
+            tipler.append(s['numuneTipi'])
+    for tip in tipler:
+        h += f'<div class="stab-tip">{e(tip)}</div><ul class="stab">'
+        for s in satirlar:
+            if s['numuneTipi'] != tip:
+                continue
+            h += f'<li><span class="sic">{e(s["sicaklik"])}</span><b>{e(s["sure"])}</b>' + (f'<span class="soluk"> · {e(s["kosul"])}</span>' if s.get('kosul') else '') + '</li>'
+        h += '</ul>'
+    return h
+
+
+def orj(o, alan):
+    v = o.get(alan) or []
+    v = v if isinstance(v, list) else [v]
+    if not v:
+        return "<i>PDF'ten metin alınmadı</i>"
+    return ''.join(f'<p>{e(x)}</p>' for x in v)
+
+
+def alan(baslik, cikarilan, orijinal=None, lang='tr'):
+    h = f'<div class="alan"><h3>{baslik}</h3><div class="ikili"><div class="cikan"><span class="etiket">Sitede</span>{cikarilan}</div>'
+    if orijinal is not None:
+        h += f'<div class="orj" lang="{lang}"><span class="etiket">PDF\'teki metin</span>{orijinal}</div>'
+    return h + '</div></div>'
+
+
 def test_html(t, supheler, hatalar):
     o = t.get('orijinalMetin', {})
-    stab = ''.join(f'<tr><td>{e(s["numuneTipi"])}</td><td>{e(s["sicaklik"])}</td><td><b>{e(s["sure"])}</b></td><td>{e(s.get("kosul", ""))}</td></tr>'
-                   for s in t.get('stabilite', [])) or '<tr><td colspan="4"><i>Stabilite bulunamadı</i></td></tr>'
-
-    def orj(alan):
-        v = o.get(alan) or []
-        v = v if isinstance(v, list) else [v]
-        return '<br><br>'.join(e(x) for x in v) or "<i>PDF'te yok</i>"
-
+    k = t.get('kaynak', {})
+    lang = 'tr' if k.get('dil') == 'Türkçe' else 'en'
+    acn = ', '.join(f'{a.get("acn")} {a.get("ad")}' for a in t.get('acnDetay', [])) or (t.get('acn') or '–')
     sup = ''.join(f'<li>{e(x)}</li>' for x in supheler)
     hat = ''.join(f'<li>{e(x)}</li>' for x in hatalar)
-    k = t.get('kaynak', {})
-    return f'''
-<section class="test{' supheli' if supheler else ''}" id="{e(t['id'])}">
-  <header>
-    <label class="dogru"><input type="checkbox" data-id="{e(t['id'])}"> Doğru</label>
-    <h2>{e(t['kisaAd'])} <small>{e(t['tamAd'])}</small></h2>
-    <p class="kaynak">{e(k.get('dosya'))} · {e(k.get('versiyon'))} · {e(k.get('tarih'))} · {e(k.get('sayfa'))}</p>
-    {f'<div class="uyari"><b>Elle bakılmalı:</b><ul>{sup}</ul></div>' if sup else ''}
-    {f'<div class="hata"><b>Otomatik kontrol hatası:</b><ul>{hat}</ul></div>' if hat else ''}
-  </header>
-  <table>
-    <thead><tr><th>Alan</th><th>Çıkarılan değer</th><th>PDF'teki orijinal metin</th></tr></thead>
-    <tbody>
-      <tr><td>ACN (c 502)</td><td>{e(t.get('acn'))}</td><td></td></tr>
-      <tr><td>Numune tipleri</td><td>{'<br>'.join(e(x) for x in t.get('numuneTipleri', []))}</td><td></td></tr>
-      <tr><td>Stabilite</td><td><table class="ic"><tr><th>Numune</th><th>Sıcaklık</th><th>Süre</th><th>Koşul</th></tr>{stab}</table></td><td>{orj('stabilite')}</td></tr>
-      <tr><td>Hemoliz</td><td>{hil_yaz(t.get('hemoliz'), 'H')}</td><td>{orj('hemoliz')}</td></tr>
-      <tr><td>Lipemi</td><td>{hil_yaz(t.get('lipemi'), 'L')}</td><td>{orj('lipemi')}</td></tr>
-      <tr><td>İkter</td><td>{hil_yaz(t.get('ikter'), 'I')}</td><td>{orj('ikter')}</td></tr>
-      <tr><td>Diğer notlar</td><td colspan="2">{'<br>'.join('• ' + e(x) for x in t.get('digerNotlar', [])) or '<i>Yok</i>'}</td></tr>
-    </tbody>
-  </table>
-  <label class="notkutu">Düzeltme notu (yanlış bir şey varsa yazın): <input type="text" data-not="{e(t['id'])}"></label>
-</section>'''
+    tid = e(t['id'])
+    kaynak = ' · '.join(e(x) for x in (k.get('versiyon'), k.get('tarih'), k.get('sayfa'), k.get('dosya')) if x)
+    h = f'<section class="test{" supheli" if supheler else ""}" id="{tid}" data-test="{tid}" data-h="{parmak_izi(t)}">'
+    h += f'<header><h2>{e(t["kisaAd"])} <span class="rozet">{e(t.get("cihaz"))}</span></h2><p class="tam">{e(t["tamAd"])}</p>'
+    h += f'<p class="kaynak">{kaynak}</p>'
+    if t.get('dogrulandi'):
+        h += '<p class="onceden">Daha önce doğrulandı olarak işlenmiş.</p>'
+    if sup:
+        h += f'<div class="uyari"><b>Önce buna bakın:</b><ul>{sup}</ul></div>'
+    if t.get('elleDuzenleme'):
+        h += f'<div class="uyari"><b>Elle aktarıldı:</b> {e(t["elleDuzenleme"])}</div>'
+    if hat:
+        h += f'<div class="hata"><b>Otomatik kontrol hatası:</b><ul>{hat}</ul></div>'
+    h += '</header>'
+    h += alan('ACN ve numune tipleri', f'<b>ACN:</b> {e(acn)}<br><b>Numune:</b> ' + e(', '.join(t.get('numuneTipleri', []))))
+    h += alan('Stabilite', stabilite_yaz(t), orj(o, 'stabilite'), lang)
+    h += alan('Hemoliz', hil_yaz(t.get('hemoliz'), 'H'), orj(o, 'hemoliz'), lang)
+    h += alan('Lipemi', hil_yaz(t.get('lipemi'), 'L'), orj(o, 'lipemi'), lang)
+    h += alan('İkter', hil_yaz(t.get('ikter'), 'I'), orj(o, 'ikter'), lang)
+    diger = ''.join(f'<li>{e(x)}</li>' for x in t.get('digerNotlar', []) or [])
+    h += alan('Diğer notlar', f'<ul class="notlar">{diger}</ul>' if diger else '<i>Yok</i>')
+    h += f'''<div class="karar">
+  <label class="dogru"><input type="checkbox" data-id="{tid}"><span class="kutu" aria-hidden="true"></span><span class="yazi">Doğru</span></label>
+  <label class="notkutu"><span>Düzeltme notu <small>(yanlış bir şey varsa yazın)</small></span><textarea rows="2" data-not="{tid}" placeholder="Örn. 2–8 °C süresi PDF'te 5 gün yazıyor"></textarea></label>
+</div></section>'''
+    return h
 
 
 CSS = '''
-body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f8fa;color:#1b1f24}
-main{max-width:1200px;margin:auto;padding:16px 16px 260px}
-h1{font-size:1.4rem;margin:8px 0}
-.ozet{background:#fff;border:1px solid #d8dee4;border-radius:10px;padding:12px 16px}
-.test{background:#fff;border:1px solid #d8dee4;border-radius:12px;margin:16px 0;padding:12px 16px;break-inside:avoid}
-.test.supheli{border-left:6px solid #d4a72c}
-.test.isaretli{border-color:#1a7f37;box-shadow:0 0 0 2px #1a7f37 inset}
-h2{margin:0;font-size:1.25rem}h2 small{font-weight:400;color:#57606a;font-size:.9rem}
-.kaynak{color:#57606a;font-size:.85rem;margin:2px 0 8px}
-.dogru{float:right;font-weight:700;font-size:1.1rem;background:#e3f6e8;color:#1a7f37;padding:6px 12px;border-radius:8px;cursor:pointer}
-.dogru input{width:20px;height:20px;vertical-align:middle}
-.uyari{background:#fff3c4;border-radius:8px;padding:6px 12px;margin:6px 0;font-size:.9rem}
-.hata{background:#fdeceb;color:#b42318;border-radius:8px;padding:6px 12px;margin:6px 0}
-.uyari ul,.hata ul{margin:4px 0;padding-left:18px}
-table{border-collapse:collapse;width:100%}
-th,td{border:1px solid #d8dee4;padding:6px 8px;vertical-align:top;text-align:left}
-thead th{background:#eef1f4}
-td:first-child{width:110px;font-weight:600}
-td:nth-child(2){width:42%}
-table.ic td,table.ic th{font-size:.85rem;padding:3px 5px;font-weight:400}
-table.ic td:first-child{width:auto}
-.not{color:#57606a;font-size:.85rem}
-.kirmizi{color:#b42318}
-.notkutu{display:block;margin-top:8px;font-size:.9rem}.notkutu input{width:100%;padding:6px;font:inherit}
-#cikti{position:fixed;left:0;right:0;bottom:0;background:#1b1f24;color:#fff;padding:10px 16px;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
-#cikti textarea{width:100%;height:110px;font:13px ui-monospace,monospace}
-#cikti button{font:inherit;padding:6px 14px;border-radius:8px;border:0;margin-right:8px;cursor:pointer}
-@media print{#cikti,.notkutu{display:none}main{padding-bottom:0}}
+:root{--ana:#0B2545;--zemin:#F4F6F9;--yuzey:#fff;--yuzey-2:#F8F9FB;--cizgi:#D5DAE1;--cizgi-hafif:#E6E9EE;--yazi:#1A2230;--yazi-2:#3D4756;--soluk:#5B6573;
+--yesil:#2F6B4F;--yesil-z:#EEF4F0;--kirmizi:#9E3A32;--kirmizi-z:#F7EEED;--amber:#7D5A1E;--amber-z:#F6F1E7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.5 Inter,"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.ust{background:var(--ana);color:#fff}
+.ust-ic{max-width:960px;margin:auto;padding:16px}
+.ust h1{margin:0;font-size:20px;font-weight:500}
+.ust p{margin:4px 0 0;color:#B8C4D6;font-size:14px}
+main{max-width:960px;margin:auto;padding:16px 16px 120px}
+.ozet,.test,.bitir{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:16px;margin:0 0 16px}
+.ozet p{margin:0 0 8px}.ozet p:last-child{margin:0}
+.ozet ol{margin:0 0 8px;padding-left:20px}
+.filtre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.filtre button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi-2);border-radius:4px;cursor:pointer}
+.filtre button[aria-pressed="true"]{background:var(--ana);border-color:var(--ana);color:#fff}
+.test.supheli{border-left:4px solid var(--amber)}
+.test.isaretli{border-color:var(--yesil);border-left-width:4px}
+.test header{margin-bottom:8px}
+h2{margin:0;font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rozet{font-size:12px;font-weight:500;border:1px solid var(--ana);color:var(--ana);border-radius:4px;padding:1px 6px}
+.tam{margin:2px 0 0;color:var(--yazi-2)}
+.kaynak{margin:4px 0 0;color:var(--soluk);font-size:13px;word-break:break-word}
+.onceden{margin:8px 0 0;color:var(--yesil);font-size:14px}
+.uyari,.hata{border-radius:4px;padding:8px 12px;margin:8px 0 0;font-size:14px}
+.uyari{background:var(--amber-z);color:#4A3714;border:1px solid #E3D5B8}
+.hata{background:var(--kirmizi-z);color:var(--kirmizi);border:1px solid #E5C9C6}
+.uyari ul,.hata ul{margin:4px 0 0;padding-left:18px}
+.alan{border-top:1px solid var(--cizgi-hafif);padding:12px 0}
+.alan h3{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soluk)}
+.ikili{display:grid;grid-template-columns:1fr;gap:8px}
+.cikan,.orj{border-radius:4px;padding:8px 12px;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.cikan{background:var(--yuzey-2);border:1px solid var(--cizgi-hafif)}
+.orj{background:#fff;border:1px dashed var(--cizgi)}
+.orj p{margin:0 0 6px}.orj p:last-child{margin:0}
+.etiket{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soluk);margin-bottom:4px}
+.stab-tip{font-weight:600;margin-top:6px}.stab-tip:first-of-type{margin-top:0}
+ul.stab{list-style:none;margin:2px 0 0;padding:0}
+ul.stab li{display:flex;gap:12px;padding:2px 0}
+.sic{min-width:118px;color:var(--yazi-2)}
+.notlar{margin:0;padding-left:18px}
+.soluk,.not{color:var(--soluk)}.not{font-size:14px}
+.kirmizi{color:var(--kirmizi)}
+.karar{border-top:1px solid var(--cizgi-hafif);padding-top:12px;display:grid;gap:12px}
+.dogru{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:2px solid var(--cizgi);border-radius:6px;cursor:pointer;font-size:19px;font-weight:600;color:var(--yazi-2);background:var(--yuzey);-webkit-tap-highlight-color:transparent;user-select:none}
+.dogru input{position:absolute;opacity:0;width:1px;height:1px}
+.kutu{width:30px;height:30px;border:2px solid var(--soluk);border-radius:4px;flex:none;display:grid;place-items:center;background:#fff}
+.dogru input:checked~.kutu{background:var(--yesil);border-color:var(--yesil)}
+.dogru input:checked~.kutu::after{content:"";width:9px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.dogru:has(input:checked){border-color:var(--yesil);background:var(--yesil-z);color:var(--yesil)}
+.dogru input:focus-visible~.kutu{outline:3px solid #7FA3D1;outline-offset:2px}
+.notkutu span{display:block;font-size:15px;font-weight:500;margin-bottom:4px}
+.notkutu small{font-weight:400;color:var(--soluk)}
+.notkutu textarea{width:100%;min-height:56px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--cizgi);border-radius:4px;resize:vertical;background:#fff;color:var(--yazi)}
+.notkutu textarea:focus{outline:2px solid var(--ana);outline-offset:1px}
+.bitir h2{font-size:18px;font-weight:500}
+.bitir textarea{width:100%;min-height:140px;margin:8px 0;padding:10px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--cizgi);border-radius:4px;background:var(--yuzey-2);color:var(--yazi)}
+.btn{font:inherit;font-size:17px;font-weight:600;min-height:52px;padding:0 20px;border-radius:6px;border:1px solid var(--ana);background:var(--ana);color:#fff;cursor:pointer;width:100%}
+.btn.ikincil{background:#fff;color:var(--ana)}
+.kopya-durum{min-height:22px;margin:8px 0 0;font-size:14px;color:var(--yesil)}
+.alt-cubuk{position:fixed;left:0;right:0;bottom:0;background:var(--yuzey);border-top:1px solid var(--cizgi);padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.alt-ic{max-width:960px;margin:auto;display:flex;align-items:center;gap:12px}
+.ilerleme{flex:1;font-size:15px}
+.ilerleme b{font-weight:600}
+.cubuk{height:6px;background:var(--cizgi-hafif);border-radius:3px;margin-top:4px;overflow:hidden}
+.cubuk i{display:block;height:100%;background:var(--yesil);width:0}
+.alt-cubuk .btn{width:auto;min-height:44px;font-size:15px}
+.gizli{display:none!important}
+@media (min-width:760px){.ikili{grid-template-columns:1fr 1fr}.karar{grid-template-columns:220px 1fr;align-items:start}.dogru{min-height:64px}}
+@media print{.alt-cubuk,.karar,.filtre,.bitir{display:none}main{padding-bottom:0}.test{break-inside:avoid}}
 '''
 
-JS = '''
-const anahtar='nr-rapor-'+document.body.dataset.surum;
-let durum={};try{durum=JSON.parse(localStorage.getItem(anahtar)||'{}')}catch(e){}
-function kaydet(){try{localStorage.setItem(anahtar,JSON.stringify(durum))}catch(e){}}
-function guncelle(){
-  const dogru=[],notlar=[];
-  document.querySelectorAll('[data-id]').forEach(c=>{c.closest('section').classList.toggle('isaretli',c.checked);if(c.checked)dogru.push(c.dataset.id)});
-  document.querySelectorAll('[data-not]').forEach(i=>{if(i.value.trim())notlar.push(i.dataset.not+': '+i.value.trim())});
-  document.getElementById('liste').value='DOĞRULANAN ('+dogru.length+'/'+document.querySelectorAll('[data-id]').length+'):\\n'+dogru.join(', ')+(notlar.length?'\\n\\nDÜZELTME NOTLARI:\\n'+notlar.join('\\n'):'');
+JS = r'''
+(function(){
+var ANAHTAR='nr-kontrol-isaretleri';
+var durum={};
+try{durum=JSON.parse(localStorage.getItem(ANAHTAR)||'{}')||{}}catch(e){durum={}}
+durum.d=durum.d||{};durum.n=durum.n||{};
+function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(durum))}catch(e){}}
+var testler=[].slice.call(document.querySelectorAll('[data-test]'));
+var toplam=testler.length;
+var filtre='hepsi';
+function izi(id){var s=document.getElementById(id);return s?s.getAttribute('data-h'):''}
+// Kayıtlı işaret, verinin o anki haline aitse geçerli
+function isaretli(id){var x=durum.d[id];return !!x&&x===izi(id)}
+function metin(){
+  var dogru=[],notlar=[];
+  testler.forEach(function(s){var id=s.getAttribute('data-test');if(isaretli(id))dogru.push(id);var n=(durum.n[id]||'').trim();if(n)notlar.push(id+': '+n.replace(/\s*\n\s*/g,' '))});
+  return 'DOĞRULANAN ('+dogru.length+'/'+toplam+'):\n'+(dogru.join(', ')||'-')+(notlar.length?'\n\nDÜZELTME NOTLARI:\n'+notlar.join('\n'):'');
 }
-document.querySelectorAll('[data-id]').forEach(c=>{c.checked=!!(durum.d||{})[c.dataset.id];c.addEventListener('change',()=>{durum.d=durum.d||{};durum.d[c.dataset.id]=c.checked;kaydet();guncelle()})});
-document.querySelectorAll('[data-not]').forEach(i=>{i.value=(durum.n||{})[i.dataset.not]||'';i.addEventListener('input',()=>{durum.n=durum.n||{};durum.n[i.dataset.not]=i.value;kaydet();guncelle()})});
-document.getElementById('kopyala').addEventListener('click',()=>{const t=document.getElementById('liste');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}});
+function guncelle(){
+  var say=0;
+  testler.forEach(function(s){var id=s.getAttribute('data-test');var v=isaretli(id);if(v)say++;s.classList.toggle('isaretli',v);
+    s.classList.toggle('gizli',(filtre==='kalan'&&v)||(filtre==='supheli'&&!s.classList.contains('supheli')))});
+  document.getElementById('sayac').textContent=say+' / '+toplam;
+  document.getElementById('cubuk').style.width=(toplam?say*100/toplam:0)+'%';
+  document.getElementById('liste').value=metin();
+}
+testler.forEach(function(s){
+  var id=s.getAttribute('data-test');
+  var c=s.querySelector('[data-id]'),n=s.querySelector('[data-not]');
+  c.checked=isaretli(id);
+  c.addEventListener('change',function(){if(c.checked)durum.d[id]=izi(id);else delete durum.d[id];kaydet();guncelle()});
+  n.value=durum.n[id]||'';
+  function boyut(){n.style.height='auto';n.style.height=Math.max(56,n.scrollHeight+2)+'px'}
+  n.addEventListener('input',function(){durum.n[id]=n.value;if(!n.value)delete durum.n[id];kaydet();guncelle();boyut()});
+  if(n.value)boyut();
+});
+[].forEach.call(document.querySelectorAll('[data-filtre]'),function(b){
+  b.addEventListener('click',function(){filtre=b.getAttribute('data-filtre');
+    [].forEach.call(document.querySelectorAll('[data-filtre]'),function(x){x.setAttribute('aria-pressed',String(x===b))});guncelle()});
+});
+function eskiYol(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';ta.style.fontSize='16px';
+  document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function kopyala(){
+  var t=metin(),d=document.getElementById('kopya-durum');
+  function oldu(){d.textContent='Kopyalandı. Şimdi Claude\u2019a yapıştırabilirsiniz.'}
+  function olmadi(){if(eskiYol(t)){oldu();return}var l=document.getElementById('liste');l.focus();l.select();d.textContent='Otomatik kopyalanamadı. Metin seçildi; uzun basıp Kopyala deyin.'}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(oldu,olmadi)}else olmadi();
+}
+document.getElementById('kopyala').addEventListener('click',kopyala);
+document.getElementById('kopyala-alt').addEventListener('click',function(){document.getElementById('bitir').scrollIntoView({behavior:'smooth'});kopyala()});
+document.getElementById('temizle').addEventListener('click',function(){
+  if(!window.confirm('Bu cihazdaki tüm işaretler ve notlar silinsin mi?'))return;
+  durum={d:{},n:{}};kaydet();testler.forEach(function(s){s.querySelector('[data-id]').checked=false;var n=s.querySelector('[data-not]');n.value='';n.style.height=''});guncelle();
+});
 guncelle();
+})();
 '''
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--veri', default=os.path.join(KOK, 'data', 'testler.json'))
-    ap.add_argument('--cikti', default=os.path.join(BURASI, 'cikti', 'kontrol-raporu.html'))
+    ap.add_argument('--cikti', default=os.path.join(KOK, 'kontrol.html'))
     a = ap.parse_args()
     veri = json.load(open(a.veri, encoding='utf-8'))
     sup_yol = os.path.join(BURASI, 'cikti', 'supheli.json')
@@ -145,22 +279,55 @@ def main():
     testler = sorted(veri['testler'], key=lambda t: (not supheli.get(t['id']), t['kisaAd']))
     govde = ''.join(test_html(t, supheli.get(t['id'], []), kontrol.get('hatalar', {}).get(t['id'], [])) for t in testler)
     n_sup = sum(1 for t in testler if supheli.get(t['id']))
-    sayfa = f'''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Numune Rehberi – Kontrol raporu</title><style>{CSS}</style></head>
-<body data-surum="{e(veri['meta'].get('sonGuncelleme'))}"><main>
-<h1>Numune Rehberi – Kontrol raporu</h1>
+    meta = veri.get('meta', {})
+    oto = (f'Otomatik kontrol: {e(kontrol.get("kontrolSayisi"))} kontrol, <b>{e(kontrol.get("hataSayisi"))} hata</b>. '
+           'Her sayı PDF metninde iki ayrı okuyucuyla arandı.') if kontrol else ''
+    sayfa = f'''<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B2545">
+<title>Kontrol raporu · Numune Rehberi</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>{CSS}</style>
+</head>
+<body>
+<header class="ust"><div class="ust-ic"><h1>Kontrol raporu</h1><p>Numune Rehberi · {len(testler)} test · veri tarihi {e(meta.get('sonGuncelleme'))}</p></div></header>
+<main>
 <div class="ozet">
-<p><b>{len(testler)} test</b> (cobas c 502). Veri tarihi: {e(veri['meta'].get('sonGuncelleme'))}. {e(veri['meta'].get('kaynakNotu', ''))}</p>
-<p>Otomatik kontrol: {e(kontrol.get('kontrolSayisi', '–'))} kontrol, <b>{e(kontrol.get('hataSayisi', '–'))} hata</b>. Her sayı PDF metninde iki ayrı okuyucuyla arandı.</p>
-<p><b>{n_sup} test sarı kenarlı</b>: bunlarda PDF düzeni farklıydı veya ek bilgi var; en üstte listelendi, önce bunlara bakın.</p>
-<p>Nasıl kullanılır: Her testte soldaki çıkarılan değeri sağdaki PDF metniyle karşılaştırın. Doğruysa sağ üstteki <b>Doğru</b> kutusunu işaretleyin. Yanlışsa düzeltme notu yazın.
-İşaretler bu tarayıcıda saklanır. Bitince alttaki <b>Kopyala</b> düğmesine basın ve metni Claude'a yapıştırın.</p>
+<p>{e(meta.get('kaynakNotu', ''))} {oto}</p>
+<ol>
+<li>Her testte <b>Sitede</b> kutusundaki değeri hemen altındaki <b>PDF'teki metin</b> ile karşılaştırın.</li>
+<li>Hepsi doğruysa büyük <b>Doğru</b> kutusuna dokunun. Yanlış bir şey varsa düzeltme notu yazın.</li>
+<li>İşaretler bu cihazın tarayıcısında saklanır; sayfayı kapatıp sonra devam edebilirsiniz.</li>
+<li>Bitince en alttaki <b>Kopyala</b> düğmesine basın ve metni Claude'a yapıştırın.</li>
+</ol>
+{f'<p><b>{n_sup} test sarı kenarlı</b> ve en üstte: PDF düzeni farklıydı ya da ek bilgi var, önce bunlara bakın.</p>' if n_sup else ''}
+</div>
+<div class="filtre" role="group" aria-label="Göster">
+<button type="button" data-filtre="hepsi" aria-pressed="true">Tümü</button>
+<button type="button" data-filtre="kalan" aria-pressed="false">İşaretlenmemiş</button>
+{'<button type="button" data-filtre="supheli" aria-pressed="false">Sarı kenarlılar</button>' if n_sup else ''}
 </div>
 {govde}
+<section class="bitir" id="bitir">
+<h2>Bitince</h2>
+<p>Aşağıdaki metni kopyalayıp Claude'a yapıştırın. Doğru işaretlenen testlerin sitedeki sarı "doğrulanmadı" etiketi kalkar, notlar düzeltilir.</p>
+<textarea id="liste" readonly aria-label="Claude'a yapıştırılacak metin"></textarea>
+<button type="button" class="btn" id="kopyala">Kopyala</button>
+<p class="kopya-durum" id="kopya-durum" role="status"></p>
+<button type="button" class="btn ikincil" id="temizle">Bu cihazdaki işaretleri sıfırla</button>
+</section>
 </main>
-<div id="cikti"><textarea id="liste" readonly></textarea><button id="kopyala" type="button">Kopyala</button><small>Bu metni Claude'a yapıştırın.</small></div>
-<script>{JS}</script></body></html>'''
-    os.makedirs(os.path.dirname(a.cikti), exist_ok=True)
+<div class="alt-cubuk"><div class="alt-ic"><div class="ilerleme"><b id="sayac">0 / {len(testler)}</b> doğru işaretlendi<div class="cubuk"><i id="cubuk"></i></div></div>
+<button type="button" class="btn" id="kopyala-alt">Kopyala</button></div></div>
+<script>{JS}</script>
+</body>
+</html>
+'''
     with open(a.cikti, 'w', encoding='utf-8') as f:
         f.write(sayfa)
     print('Rapor yazıldı:', a.cikti)
