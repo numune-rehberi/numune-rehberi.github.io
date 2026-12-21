@@ -423,7 +423,7 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
   .ana-tablo tbody tr[data-satir] {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
     grid-template-areas: "test test test test" "num oda buz don" "hem hem hem hem";
     column-gap: var(--s2);
     padding: var(--s3) var(--s4);
@@ -526,3 +526,14 @@ tbody:first-of-type .grup-satir th { border-top: 0; }
   .alt-ic { padding-top: 6pt; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Gerçek veri: farklı sıcaklıklar, diğer sıcaklıklar, metin limitleri */
+.tip-satir.iki-satir { min-height: 38px; }
+.hucre-sic, .diger-sic { display: block; font-size: 11.5px; line-height: 18px; color: var(--soluk); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hil-metin { font-size: 15px; font-weight: 500; color: var(--yazi-2); }
+.hil-notlar { list-style: none; margin: var(--s2) 0 0; padding: 0; font-size: 12.5px; color: var(--yazi-2); }
+.hil-notlar li { padding: var(--s1) 0 0; margin-top: var(--s1); border-top: 1px dashed var(--cizgi-hafif); line-height: 1.45; }
+.acn-liste { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.acn-liste li { line-height: 1.5; }
+.acn-liste b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.stab-not { font-size: 12.5px; color: var(--soluk); margin: var(--s2) 0 0; }

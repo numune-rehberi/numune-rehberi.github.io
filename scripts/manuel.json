@@ -1,0 +1,246 @@
+{
+  "aciklama": "Otomatik çıkarmanın PDF düzeni yüzünden doğru okuyamadığı alanlar. Her değer PDF'teki satırlardan elle alınmıştır; kontrol.py bunları da PDF metnine karşı doğrular.",
+  "duzeltmeler": {
+    "CREJ2-c502": {
+      "gerekce": "İdrar stabilitesi başlığı ('koruyucu madde olmadan') iki satıra bölünmüş; satırlar elle eşleştirildi.",
+      "alanlar": {
+        "stabilite": [
+          {
+            "numuneTipi": "Serum/plazma",
+            "sicaklik": "15–25 °C",
+            "grup": "oda",
+            "sure": "7 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum/plazma",
+            "sicaklik": "2–8 °C",
+            "grup": "buzdolabi",
+            "sure": "7 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum/plazma",
+            "sicaklik": "(−15)–(−25) °C",
+            "grup": "dondurucu",
+            "sure": "3 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (koruyucu madde olmadan)",
+            "sicaklik": "15–25 °C",
+            "grup": "oda",
+            "sure": "2 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (koruyucu madde olmadan)",
+            "sicaklik": "2–8 °C",
+            "grup": "buzdolabi",
+            "sure": "6 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (koruyucu madde olmadan)",
+            "sicaklik": "(−15)–(−25) °C",
+            "grup": "dondurucu",
+            "sure": "6 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (koruyucu madde ile)",
+            "sicaklik": "15–25 °C",
+            "grup": "oda",
+            "sure": "3 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (koruyucu madde ile)",
+            "sicaklik": "2–8 °C",
+            "grup": "buzdolabi",
+            "sure": "8 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (koruyucu madde ile)",
+            "sicaklik": "(−15)–(−25) °C",
+            "grup": "dondurucu",
+            "sure": "3 hafta",
+            "kosul": ""
+          }
+        ]
+      }
+    },
+    "HDLC4-c502": {
+      "gerekce": "Plazma stabilitesi başlığı ('Li-heparin, K2- ve K3-EDTA'lı plazmada stabilite') iki satıra bölünmüş; satırlar elle eşleştirildi.",
+      "alanlar": {
+        "stabilite": [
+          {
+            "numuneTipi": "Serum",
+            "sicaklik": "15–25 °C",
+            "grup": "oda",
+            "sure": "72 saat",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum",
+            "sicaklik": "2–8 °C",
+            "grup": "buzdolabi",
+            "sure": "7 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum",
+            "sicaklik": "−20 °C",
+            "grup": "dondurucu",
+            "sure": "12 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum",
+            "sicaklik": "−70 °C",
+            "grup": "diger",
+            "sure": "24 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+            "sicaklik": "15–25 °C",
+            "grup": "oda",
+            "sure": "72 saat",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+            "sicaklik": "2–8 °C",
+            "grup": "buzdolabi",
+            "sure": "7 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+            "sicaklik": "(−15)–(−25) °C",
+            "grup": "dondurucu",
+            "sure": "3 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+            "sicaklik": "−70 °C",
+            "grup": "diger",
+            "sure": "18 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+            "sicaklik": "−80 °C",
+            "grup": "diger",
+            "sure": "18 ay",
+            "kosul": ""
+          }
+        ]
+      }
+    },
+    "UA2-c502": {
+      "gerekce": "İdrar stabilitesi başlığı ('NaOH eklenmesi üzerine') iki satıra bölünmüş; satırlar elle eşleştirildi.",
+      "alanlar": {
+        "stabilite": [
+          {
+            "numuneTipi": "Serum/plazma",
+            "sicaklik": "4–8 °C",
+            "grup": "buzdolabi",
+            "sure": "7 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum/plazma",
+            "sicaklik": "20–25 °C",
+            "grup": "oda",
+            "sure": "3 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum/plazma",
+            "sicaklik": "−20 °C",
+            "grup": "dondurucu",
+            "sure": "6 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar (NaOH eklenmesi üzerine)",
+            "sicaklik": "20–25 °C",
+            "grup": "oda",
+            "sure": "4 gün",
+            "kosul": ""
+          }
+        ]
+      }
+    },
+    "ETOH2-c502": {
+      "gerekce": "Her numune tipinin stabilitesi ayrı 'Stabilite:' satırında verilmiş; numune tipleri elle eşleştirildi.",
+      "alanlar": {
+        "numuneTipleri": [
+          "Serum",
+          "Li-heparin ve K2-EDTA'lı plazma",
+          "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+          "İdrar"
+        ],
+        "stabilite": [
+          {
+            "numuneTipi": "Serum, Li-heparin ve K2-EDTA'lı plazma",
+            "sicaklik": "25 °C",
+            "grup": "diger",
+            "sure": "2 gün",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum, Li-heparin ve K2-EDTA'lı plazma",
+            "sicaklik": "5 °C",
+            "grup": "diger",
+            "sure": "2 hafta",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "Serum, Li-heparin ve K2-EDTA'lı plazma",
+            "sicaklik": "−15 °C",
+            "grup": "diger",
+            "sure": "4 hafta",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+            "sicaklik": "25 °C",
+            "grup": "diger",
+            "sure": "2 hafta",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+            "sicaklik": "5 °C",
+            "grup": "diger",
+            "sure": "3 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+            "sicaklik": "−15 °C",
+            "grup": "diger",
+            "sure": "6 ay",
+            "kosul": ""
+          },
+          {
+            "numuneTipi": "İdrar",
+            "sicaklik": "4 °C",
+            "grup": "diger",
+            "sure": "30 gün",
+            "kosul": "Numuneler sıkıca kapatılmalıdır"
+          }
+        ]
+      },
+      "notCikar": [
+        "Serum, Plazma: Li-heparin ve K2-EDTA'lı",
+        "Plazma: NaF/Na2 EDTA"
+      ]
+    }
+  }
+}

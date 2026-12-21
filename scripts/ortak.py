@@ -1,92 +1,91 @@
-"""Numune Rehberi veri scriptlerinin ortak yardımcıları.
-
-Kural: Hiçbir değer tahmin edilmez. Her değer PDF metninden okunur; okunamayan alan
-"belirtilmemiş" kalır ve kayıt şüpheli listesine düşer.
-"""
-import hashlib
-import json
+"""PDF okuma ve ortak yardımcılar (cikar.py, kontrol.py, rapor.py kullanır)."""
 import re
-import subprocess
 import unicodedata
-from pathlib import Path
 
-KOK = Path(__file__).resolve().parent.parent
-VERI = KOK / "data" / "testler.json"
-METIN_KLASORU = KOK / "metin"          # .gitignore'da; PDF'ten çıkan ham metin
-RAPOR_KLASORU = KOK / "rapor"          # .gitignore'da; şüpheli listesi, kontrol raporu
-BELIRTILMEMIS = "Method sheet'te belirtilmemiş"
-HEDEF_CIHAZLAR = ("c 502", "e 801")
+import pdfplumber
+
+TIRE = '\u2011\u2010\u2012\u2013\u2014\u2212'  # PDF'teki farklı tire karakterleri
 
 
-# ------------------------------------------------------------------ metin
-
-def normal_metin(s: str) -> str:
-    """PDF'ten gelen özel karakterleri sadeleştirir (anlamı değiştirmeden)."""
-    s = unicodedata.normalize("NFKC", s)
-    s = (s.replace("\u2011", "-").replace("\u2010", "-").replace("\u2012", "-")
-          .replace("\u2013", "-").replace("\u2212", "-").replace("\u00ad", "")
-          .replace("\u00a0", " ").replace("\u2009", " ").replace("\u202f", " ")
-          .replace("μ", "µ").replace("\ufb01", "fi").replace("\ufb02", "fl"))
-    return s
+def sade(s):
+    """Karşılaştırma için metni sadeleştirir: tireleri '-', boşlukları tek yapar."""
+    s = unicodedata.normalize('NFC', s)
+    for t in TIRE:
+        s = s.replace(t, '-')
+    s = s.replace('μ', 'µ').replace('\u00a0', ' ')
+    return re.sub(r'\s+', ' ', s).strip()
 
 
-def tek_satir(s: str) -> str:
-    """Satır sonlarını birleştirir; satır sonunda bölünmüş kelimeleri ("hemo-\\nlyzed") onarır."""
-    s = re.sub(r"(\w)-\n(\w)", r"\1\2", s)
-    s = re.sub(r"\s*\n\s*", " ", s)
-    return re.sub(r"[ \t]+", " ", s).strip()
+def _alt_indisleri_hizala(chars):
+    """K2-EDTA'daki '2' gibi küçük alt/üst indis karakterlerini bir önceki karakterin satırına taşır.
+    Böylece 'K2-EDTA' tek parça okunur (yoksa '2' ayrı satıra düşer)."""
+    out = []
+    for i, c in enumerate(chars):
+        c = dict(c)
+        if i and c['size'] < chars[i - 1]['size'] * 0.8 and abs(c['top'] - chars[i - 1]['top']) < 6 \
+                and -2 <= c['x0'] - chars[i - 1]['x1'] < 2:
+            for k in ('top', 'bottom', 'doctop', 'y0', 'y1'):
+                if k in chars[i - 1]:
+                    c[k] = chars[i - 1][k]
+        out.append(c)
+    return out
 
 
-def karsilastirma_metni(s: str) -> str:
-    """Doğrulama için: boşlukları ve binlik ayırıcıları yok sayan biçim."""
-    s = tek_satir(normal_metin(s)).lower()
-    s = re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", "", s)   # 1 000 / 1,000 -> 1000
-    return re.sub(r"\s+", " ", s)
+def sutunlar(yol):
+    """Her sayfayı sol ve sağ sütun olarak okur. [(sayfa_no, [satırlar])] döner."""
+    from pdfplumber.utils import extract_text
+    out = []
+    with pdfplumber.open(yol) as pdf:
+        for n, p in enumerate(pdf.pages, 1):
+            orta = p.width / 2
+            chars = _alt_indisleri_hizala(p.chars)
+            for x0, x1 in ((0, orta), (orta, p.width)):
+                cs = [c for c in chars if x0 <= (c['x0'] + c['x1']) / 2 < x1]
+                t = extract_text(cs, x_tolerance=1.5, y_tolerance=3) or ''
+                out.append((n, t.split('\n')))
+    return out
 
 
-def pdf_sayfalari(yol: Path) -> list[str]:
-    """PDF'i sayfa sayfa metne çevirir. Önce pdfplumber, olmazsa pdftotext."""
-    sayfalar: list[str] = []
-    try:
-        import pdfplumber
-        with pdfplumber.open(str(yol)) as pdf:
-            for sayfa in pdf.pages:
-                sayfalar.append(sayfa.extract_text(x_tolerance=1.5, y_tolerance=3) or "")
-    except Exception as hata:  # bozuk PDF ya da kütüphane yok
-        print(f"  ! pdfplumber okuyamadı ({hata}); pdftotext deneniyor")
-        sayfalar = []
-    if not any(s.strip() for s in sayfalar):
-        try:
-            cikti = subprocess.run(["pdftotext", "-layout", str(yol), "-"], capture_output=True, text=True, check=True).stdout
-            sayfalar = cikti.split("\f")
-        except Exception as hata:
-            print(f"  ! pdftotext de okuyamadı: {hata}")
-    return [normal_metin(s) for s in sayfalar]
+def belge_oku(yol):
+    """PDF'i okur; başlık/altlık satırlarını temizler.
+    Döner: dict(docid, kisaAd, tamAd, tarih, versiyon, dil, satirlar=[(sayfa, satır)], ham=metin)"""
+    cols = sutunlar(yol)
+    with pdfplumber.open(yol) as pdf:
+        # başlık satırları sayfa genişliğinde olduğundan sütunlara bölünmeden okunur
+        ilk = [s.strip() for s in (pdf.pages[0].extract_text(x_tolerance=1.5, y_tolerance=3) or '').split('\n') if s.strip()]
+    docid, kisa, tam = ilk[0], ilk[1], ilk[2]
+    tam_parca = [s.strip() for s in cols[0][1] if s.strip()][2]  # sütun okumasında kesik hali (temizlik için)
+    ham = '\n'.join('\n'.join(l) for _, l in cols)
+    m = re.search(r'(20\d\d-\d\d), V ([\d.]+) (\w+)', ham)
+    tarih, versiyon, dil = (m.group(1), m.group(2), m.group(3)) if m else (None, None, None)
+    satirlar = []
+    for sayfa, lines in cols:
+        for s in lines:
+            s = s.strip()
+            if not s:
+                continue
+            if s in (docid, kisa, tam, tam_parca) or (len(s) > 10 and tam.startswith(s)) or (len(s) > 6 and tam.endswith(s) and s != tam):
+                continue
+            if re.fullmatch(r'\d+ ?/|/ ?\d+|\d+ ?/ ?\d+', s):
+                continue
+            if re.fullmatch(r'20\d\d-\d\d, V [\d.]+ \w+( \d+ ?/)?', s):
+                continue
+            # altlık bazen satırın sonuna yapışır: "... 2019-03, V 5.0 Türkçe 3 /"
+            s = re.sub(r'\s*20\d\d-\d\d, V [\d.]+ Türkçe\s*\d* ?/?\s*$', '', s)
+            if s:
+                satirlar.append((sayfa, s))
+    return dict(docid=docid, kisaAd=kisa, tamAd=tam, tarih=tarih, versiyon=versiyon, dil=dil,
+                satirlar=satirlar, ham=ham)
 
 
-def dosya_ozeti(yol: Path) -> str:
-    return hashlib.sha256(yol.read_bytes()).hexdigest()
-
-
-# ------------------------------------------------------------------ sayı
-
-def sayi_oku(s: str):
-    """'1,200' / '1 200' / '0.7' / '0,7' -> float. Belirsizse None."""
-    s = s.strip().replace(" ", "")
-    if re.fullmatch(r"\d{1,3}(,\d{3})+", s):
-        s = s.replace(",", "")
-    elif re.fullmatch(r"\d+,\d+", s):
-        s = s.replace(",", ".")
-    try:
-        return float(s) if "." in s else int(s)
-    except ValueError:
-        return None
-
-
-def json_yaz(yol: Path, veri) -> None:
-    yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text(json.dumps(veri, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def json_oku(yol: Path):
-    return json.loads(Path(yol).read_text(encoding="utf-8"))
+def cihaz_kapsami(ham):
+    bas = ham[:4000]
+    if 'COBAS INTEGRA' in bas:
+        return 'COBAS INTEGRA'
+    if re.search(r'c 501/502|cobas c 502', bas):
+        return 'c 502'
+    if 'cobas c 503' in bas:
+        return 'c 503'
+    if 'cobas e 801' in bas or 'e 801' in bas:
+        return 'e 801'
+    return 'bilinmiyor'

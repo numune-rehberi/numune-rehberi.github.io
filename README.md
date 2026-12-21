@@ -25,7 +25,7 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 - **Arama:** Sayfa açılınca imleç arama kutusundadır (bilgisayarda `/` tuşu da aramaya götürür). Kısa ad (ALTL), tam ad, yaygın kısaltma (ALT, SGPT), Türkçe ad (potasyum, demir, D vitamini) ya da ACN kodu yazılabilir. Küçük yazım hatalarını tolere eder.
 - **Cihaz ve grup filtresi:** Tümü / c 502 / e 801 ve test grubu (Klinik kimya, Hormon, Tümör belirteci…).
 - **Test tablosu:** Ana sayfada tüm testler; başlıklara tıklayarak sıralanır. Yıldızlanan testler en üstte "Favoriler" altında durur (yalnızca o tarayıcıda saklanır).
-- **Test sayfası:** Stabilite tablosu (numune tipi × sıcaklık), hemoliz/lipemi/ikter limitleri, e 801 testlerinde biotin, diğer numune notları, labın kendi notları, kaynak (method sheet sürümü, tarihi, sayfası) ve "Orijinal metni göster" ile PDF'teki İngilizce cümleler.
+- **Test sayfası:** Stabilite tablosu (numune tipi × sıcaklık), hemoliz/lipemi/ikter limitleri, e 801 testlerinde biotin, diğer numune notları, labın kendi notları, kaynak (method sheet sürümü, tarihi, sayfası) ve "Orijinal metni göster" ile PDF'teki cümlelerin aynısı.
 - **Kırmızı bant:** Method sheet hemolizli numuneyi kesin olarak kabul etmiyorsa test sayfasında büyük kırmızı uyarı çıkar.
 - **"Bu numune kabul edilir mi?":** Cihazın verdiği H, L, I index değerleri girilir; site her biri için "Uygun" ya da "Limit aşıldı" yazar. e 801 limitleri konsantrasyon olarak yazılıdır; method sheet index ile konsantrasyon arasındaki karşılığı açıkça vermiyorsa site karşılaştırma yapmaz ve "Değerlendirmeyi lab yapmalı" yazar. **Bu kontrol yalnızca yardımcıdır.**
 - **Sarı etiket:** "Lab tarafından henüz doğrulanmadı" yazan kayıtlar kontrol raporuyla onaylanmamıştır.
@@ -42,7 +42,7 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 1. Roche eLabDoc'tan yeni PDF'leri indirin ve hepsini tek bir **zip** dosyası yapın.
 2. Claude'a zip'i yükleyip şunu yazın:
 
-> "Yeni method sheet'ler ekte. README'deki güncelleme adımlarını izle: `scripts/hepsini_calistir.py` ile veriyi çıkar, otomatik kontrolü çalıştır, değişen testleri, şüpheli testleri, cihaz dışı PDF'leri ve sürüm çakışmalarını bana listele, kontrol raporunu hazırla. Ben onaylayınca yayına al. PDF'leri repoya koyma."
+> "Yeni method sheet'ler ekte. README'deki güncelleme adımlarını izle: `scripts/cikar.py` ile veriyi çıkar, `scripts/kontrol.py` ile otomatik kontrolü çalıştır, değişen testleri, şüpheli testleri, cihaz dışı PDF'leri ve sürüm çakışmalarını bana listele, `scripts/rapor.py` ile kontrol raporunu hazırla. Ben onaylayınca yayına al. PDF'leri repoya koyma."
 
 3. Claude size bir **kontrol raporu** (tek HTML sayfa) verir. Her testte çıkarılan değerle PDF'teki orijinal cümle yan yana durur. Her test için **Doğru** ya da **Düzeltilecek** işaretleyin, en altta **Listeyi hazırla** deyip çıkan metni Claude'a yapıştırın.
 4. Doğru işaretlenen testlerin sarı "doğrulanmadı" etiketi kalkar. Bir testin PDF'i değişirse o testin onayı kendiliğinden düşer ve yeniden kontrol edilmesi gerekir.
@@ -104,18 +104,18 @@ Anahtar testin kısa adıdır; yalnızca bir cihaz için geçerli olsun istersen
 
 Tek kaynak Roche method sheet PDF'leridir. Hiçbir değer ezberden, internetten ya da başka testlerden tahmin edilerek yazılmaz. PDF'te olmayan bilgi sitede "Method sheet'te belirtilmemiş" olarak görünür.
 
-Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirements.txt`):
+**Şu anki veri:** cobas c 502 için 37 test, Türkçe Roche method sheet'lerinden (2015–2020 tarihli). Lab bu bilgilerin güncel olduğunu bildirdi. Her testin method sheet sürümü ve tarihi test sayfasındaki "Kaynak" kutusunda yazar. e 801 belgesi henüz yok.
+
+Scriptler `scripts/` klasöründedir (Python 3, `pip install -r scripts/requirements.txt`; kontrol için ayrıca `pdftotext` gerekir):
 
 | Adım | Komut | Ne yapar |
 |---|---|---|
-| Hepsi | `python3 scripts/hepsini_calistir.py <pdf-klasörü>` | Aşağıdaki 1–4'ü sırayla çalıştırır. Site verisine dokunmaz. |
-| 1 | `metin_cikar.py <pdf-klasörü>` | PDF'leri sayfa sayfa metne çevirir (`metin/`). |
-| 2 | `veri_cikar.py [--yayinla]` | Kısa ad, tam ad, ACN, numune tipleri, stabilite, HIL, biotin, notlar, kaynak ve orijinal cümleleri çıkarır. Aynı testin birden fazla sürümü varsa en yeni tarihliyi seçer. c 502 / e 801 dışındaki PDF'leri ayrı listeler. Emin olamadığı her kaydı **şüpheli** listesine koyar. |
-| 3 | `dogrula.py` | Veri dosyasındaki her sayının (süre, limit, konsantrasyon, ACN) PDF metninde ve ilgili orijinal cümlede gerçekten geçtiğini, orijinal cümlelerin PDF'te kelimesi kelimesine bulunduğunu kontrol eder. Geçmeyen her değeri listeler. |
-| 4 | `rapor.py` | Laboratuvar için kontrol raporunu üretir (`rapor/kontrol-raporu.html`). |
-| 5 | `dogrulandi_isle.py <liste.txt>` | Rapordan kopyalanan listeyi işler; doğru işaretlenen testler `dogrulandi: true` olur. |
+| 1 | `python3 -I scripts/cikar.py <pdf-klasörü>` | PDF'lerden kısa ad, tam ad, ACN, numune tipleri, stabilite, HIL, notlar, kaynak ve orijinal cümleleri çıkarır, `data/testler.json`'a yazar. Aynı testin birden fazla sürümü varsa en yeni tarihliyi seçer. c 502 dışındaki belgeleri ayırır. Kalıba uymayan metni tahmin etmeden aynen alır ve testi **şüpheli** listesine koyar. `scripts/manuel.json` içindeki elle düzeltmeler (her biri gerekçesiyle) en son uygulanır. |
+| 2 | `python3 -I scripts/kontrol.py <pdf-klasörü>` | Her değeri iki ayrı PDF okuyucuyla (pdfplumber ve pdftotext) PDF'te arar. Sıcaklık ile süre aynı ifadede, HIL limiti anahtar kelimesiyle birlikte bulunmalıdır. Hata varsa listeler. |
+| 3 | `python3 -I scripts/rapor.py` | Laboratuvar için kontrol raporunu üretir (`scripts/cikti/kontrol-raporu.html`). |
+| 4 | `python3 -I scripts/dogrula.py <liste.txt>` | Rapordan kopyalanan listeyi işler; doğru işaretlenen testler `dogrulandi: true` olur. |
 
-`--yayinla` verilene kadar sitedeki veri değişmez; her şey önce `rapor/` klasörüne yazılır. `metin/` ve `rapor/` klasörleri ile PDF'ler repoya girmez (`.gitignore`).
+Çıktılar (`scripts/cikti/`) ve PDF'ler repoya girmez (`.gitignore`). `scripts/elabdoc-ingilizce/` klasörü eLabDoc'taki İngilizce method sheet'ler için hazırlanmış eski hattır; İngilizce PDF'ler gelirse oradan başlanabilir.
 
 ## Dosyalar
 

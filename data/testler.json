@@ -1,346 +1,4538 @@
 {
-  "meta": {
-    "ornekVeri": true,
-    "sonGuncelleme": "2026-12-19",
-    "aciklama": "ÖRNEK VERİ. Bu dosyadaki tüm test adları ve değerler uydurmadır ve yalnızca sitenin görünümünü denemek içindir. Gerçek veri Roche method sheet PDF'lerinden çıkarılınca bu dosya tamamen değiştirilecek."
-  },
-  "testler": [
+ "meta": {
+  "ornekVeri": false,
+  "sonGuncelleme": "2026-12-21",
+  "kaynakNotu": "Türkçe Roche method sheet'leri (2015–2020 tarihli). Lab, bilgilerin güncel olduğunu bildirdi.",
+  "testSayisi": 37
+ },
+ "testler": [
+  {
+   "id": "ALB2-c502",
+   "kisaAd": "ALB2",
+   "tamAd": "Albumin Gen.2",
+   "cihaz": "c 502",
+   "acn": "8413",
+   "acnDetay": [
     {
-      "id": "TESTA-c502",
-      "ornek": true,
-      "kisaAd": "TESTA",
-      "tamAd": "Test A — Klinik kimya örneği",
-      "cihaz": "c 502",
-      "grup": "Klinik kimya",
-      "acn": "9001",
-      "numuneTipleri": [
-        "Serum",
-        "Li-heparin plazma"
-      ],
-      "stabilite": [
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "15–25 °C",
-          "grup": "oda",
-          "sure": "1 gün",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "2 gün",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "−20 °C",
-          "grup": "dondurucu",
-          "sure": "3 ay",
-          "kosul": "Bir kez dondurulabilir"
-        },
-        {
-          "numuneTipi": "Li-heparin plazma",
-          "sicaklik": "15–25 °C",
-          "grup": "oda",
-          "sure": "4 saat",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "Li-heparin plazma",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "1 gün",
-          "kosul": ""
-        }
-      ],
-      "hemolizYasak": false,
-      "hemoliz": {
-        "durum": "limit",
-        "indexLimit": 111,
-        "yaklasikKonsantrasyon": {
-          "deger": 111,
-          "birim": "mg/dL",
-          "madde": "hemoglobin"
-        },
-        "etkiYonu": ""
-      },
-      "lipemi": {
-        "durum": "limit",
-        "indexLimit": 222,
-        "yaklasikKonsantrasyon": {
-          "deger": 222,
-          "birim": "mg/dL",
-          "madde": "Intralipid"
-        },
-        "etkiYonu": ""
-      },
-      "ikter": {
-        "durum": "limit",
-        "konjuge": {
-          "indexLimit": 33,
-          "yaklasikKonsantrasyon": {
-            "deger": 33,
-            "birim": "mg/dL",
-            "madde": "konjuge bilirubin"
-          }
-        },
-        "ankonjuge": {
-          "indexLimit": 44,
-          "yaklasikKonsantrasyon": {
-            "deger": 44,
-            "birim": "mg/dL",
-            "madde": "ankonjuge bilirubin"
-          }
-        }
-      },
-      "biotin": null,
-      "digerNotlar": [
-        "Kan alındıktan sonra uydurma bir süre içinde ayrılmalı."
-      ],
-      "kaynak": {
-        "dosya": "ornek.pdf",
-        "versiyon": "V 0.0",
-        "tarih": "ÖRNEK",
-        "sayfa": 1
-      },
-      "orijinalMetin": {
-        "stabilite": "EXAMPLE TEXT – not from a real method sheet. Stable for 1 day at 15-25 °C (EXAMPLE).",
-        "hemoliz": "EXAMPLE TEXT – No significant interference up to an H index of 111 (approximate hemoglobin concentration: 111 mg/dL).",
-        "lipemi": "EXAMPLE TEXT – No significant interference up to an L index of 222.",
-        "ikter": "EXAMPLE TEXT – No significant interference up to an I index of 33 for conjugated and 44 for unconjugated bilirubin."
-      },
-      "dogrulandi": false
-    },
-    {
-      "id": "TESTB-c502",
-      "ornek": true,
-      "kisaAd": "TESTB",
-      "tamAd": "Test B — Klinik kimya örneği (hemoliz yasak)",
-      "cihaz": "c 502",
-      "grup": "Klinik kimya",
-      "acn": "9002",
-      "numuneTipleri": [
-        "Serum",
-        "İdrar"
-      ],
-      "stabilite": [
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "15–25 °C",
-          "grup": "oda",
-          "sure": "6 saat",
-          "kosul": "Santrifüj sonrası"
-        },
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "5 gün",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "İdrar",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "3 gün",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "İdrar",
-          "sicaklik": "−70 °C",
-          "grup": "diger",
-          "sure": "1 yıl",
-          "kosul": "ek sıcaklık sütunu denemesi"
-        }
-      ],
-      "hemolizYasak": true,
-      "hemoliz": {
-        "durum": "yasak",
-        "etkiYonu": "Sonucu artırır"
-      },
-      "lipemi": {
-        "durum": "limit",
-        "indexLimit": 555,
-        "etkiYonu": ""
-      },
-      "ikter": {
-        "durum": "limit",
-        "indexLimit": 66
-      },
-      "biotin": null,
-      "digerNotlar": [
-        "Işıktan korunmalı."
-      ],
-      "kaynak": {
-        "dosya": "ornek.pdf",
-        "versiyon": "V 0.0",
-        "tarih": "ÖRNEK",
-        "sayfa": 2
-      },
-      "orijinalMetin": {
-        "stabilite": "EXAMPLE TEXT – not from a real method sheet.",
-        "hemoliz": "EXAMPLE TEXT – Do not use hemolyzed samples.",
-        "lipemi": "EXAMPLE TEXT – No significant interference up to an L index of 555.",
-        "ikter": "EXAMPLE TEXT – No significant interference up to an I index of 66."
-      },
-      "dogrulandi": false
-    },
-    {
-      "id": "TESTC-e801",
-      "ornek": true,
-      "kisaAd": "TESTC",
-      "tamAd": "Test C — İmmünoassay örneği",
-      "cihaz": "e 801",
-      "grup": "Hormon",
-      "acn": "9003",
-      "numuneTipleri": [
-        "Serum",
-        "K2-EDTA plazma"
-      ],
-      "stabilite": [
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "20–25 °C",
-          "grup": "oda",
-          "sure": "8 saat",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "7 gün",
-          "kosul": ""
-        },
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "−20 °C",
-          "grup": "dondurucu",
-          "sure": "6 ay",
-          "kosul": "Bir kez dondurulabilir"
-        },
-        {
-          "numuneTipi": "K2-EDTA plazma",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "3 gün",
-          "kosul": ""
-        }
-      ],
-      "hemolizYasak": false,
-      "hemoliz": {
-        "durum": "limit",
-        "konsantrasyonLimit": {
-          "deger": 0.7,
-          "birim": "g/dL",
-          "madde": "Hemoglobin"
-        },
-        "indexKarsiligi": "mg/dL",
-        "etkiYonu": ""
-      },
-      "lipemi": {
-        "durum": "limit",
-        "konsantrasyonLimit": {
-          "deger": 1800,
-          "birim": "mg/dL",
-          "madde": "Intralipid"
-        },
-        "indexKarsiligi": null
-      },
-      "ikter": {
-        "durum": "limit",
-        "konsantrasyonLimit": {
-          "deger": 25,
-          "birim": "mg/dL",
-          "madde": "Bilirubin"
-        },
-        "indexKarsiligi": null
-      },
-      "biotin": {
-        "limit": {
-          "deger": 99,
-          "birim": "ng/mL"
-        },
-        "beklemeSuresi": "son biotin alımından en az 8 saat sonra numune alınmalı"
-      },
-      "digerNotlar": [],
-      "kaynak": {
-        "dosya": "ornek.pdf",
-        "versiyon": "V 0.0",
-        "tarih": "ÖRNEK",
-        "sayfa": 3
-      },
-      "orijinalMetin": {
-        "stabilite": "EXAMPLE TEXT – not from a real method sheet.",
-        "hemoliz": "EXAMPLE TEXT – Hemoglobin ≤ 0.7 g/dL.",
-        "lipemi": "EXAMPLE TEXT – Intralipid ≤ 1800 mg/dL.",
-        "ikter": "EXAMPLE TEXT – Bilirubin ≤ 25 mg/dL.",
-        "biotin": "EXAMPLE TEXT – Biotin ≤ 99 ng/mL."
-      },
-      "dogrulandi": false
-    },
-    {
-      "id": "TESTD-e801",
-      "ornek": true,
-      "kisaAd": "TESTD",
-      "tamAd": "Test D — İmmünoassay örneği (eksik bilgi)",
-      "cihaz": "e 801",
-      "grup": null,
-      "acn": null,
-      "numuneTipleri": [
-        "Serum"
-      ],
-      "stabilite": [
-        {
-          "numuneTipi": "Serum",
-          "sicaklik": "2–8 °C",
-          "grup": "buzdolabi",
-          "sure": "14 gün",
-          "kosul": ""
-        }
-      ],
-      "hemolizYasak": false,
-      "hemoliz": {
-        "durum": "limit",
-        "konsantrasyonLimit": {
-          "deger": 0.4,
-          "birim": "g/dL",
-          "madde": "Hemoglobin"
-        },
-        "indexKarsiligi": null
-      },
-      "lipemi": {
-        "durum": "belirtilmemis"
-      },
-      "ikter": {
-        "durum": "limit",
-        "konsantrasyonLimit": {
-          "deger": 428,
-          "birim": "µmol/L",
-          "madde": "Bilirubin"
-        },
-        "indexKarsiligi": null
-      },
-      "biotin": {
-        "limit": {
-          "deger": 20,
-          "birim": "ng/mL"
-        },
-        "beklemeSuresi": null
-      },
-      "digerNotlar": [],
-      "kaynak": {
-        "dosya": "ornek.pdf",
-        "versiyon": "V 0.0",
-        "tarih": "ÖRNEK",
-        "sayfa": 4
-      },
-      "orijinalMetin": {
-        "hemoliz": "EXAMPLE TEXT – Hemoglobin ≤ 0.4 g/dL.",
-        "ikter": "EXAMPLE TEXT – Bilirubin ≤ 428 µmol/L."
-      },
-      "dogrulandi": false
+     "ad": "ALB2",
+     "acn": "8413",
+     "aciklama": ""
     }
-  ]
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2.5 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "4 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 550,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Florürlü plazma kullanmayın."
+   ],
+   "kaynak": {
+    "dosya": "ALB2.0003183688122c501.V10.tr.pdf",
+    "belgeNo": "0003183688122c501V10.0",
+    "versiyon": "V 10.0",
+    "tarih": "2019-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2, 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:4 20-25 °C'de 2.5 ay",
+     "4-8 °C'de 5 ay",
+     "-20 °C'de 4 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:6 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL). / 4"
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):6 L indeksi 550 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:6 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Florürlü plazma kullanmayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ALP2-c502",
+   "kisaAd": "ALP2",
+   "tamAd": "Alkaline Phosphatase acc. to IFCC Gen.2",
+   "cihaz": "c 502",
+   "acn": "8158 (ALP2S); 8683 (ALP2L)",
+   "acnDetay": [
+    {
+     "ad": "ALP2S",
+     "acn": "8158",
+     "aciklama": ""
+    },
+    {
+     "ad": "ALP2L",
+     "acn": "8683",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "2 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 200,
+    "yaklasikKonsantrasyon": {
+     "deger": 200,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [],
+   "kaynak": {
+    "dosya": "ALP2.0003333752190c501.V13.tr.pdf",
+    "belgeNo": "0003333752190c501V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2019-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:7 20-25 °C'de 7 gün",
+     "4-8 °C'de 7 gün",
+     "-20 °C'de 2 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:8 H indeksi 200 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 124 µmol/L veya 200 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):8 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:8 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": []
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ALTL-c502",
+   "kisaAd": "ALTL",
+   "tamAd": "Alanine Aminotransferase acc. to IFCC without pyridoxal phosphate activation",
+   "cihaz": "c 502",
+   "acn": "8685",
+   "acnDetay": [
+    {
+     "ad": "ALTL",
+     "acn": "8685",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−60)–(−80) °C",
+     "grup": "diger",
+     "sure": "> 7 gün",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 90,
+    "yaklasikKonsantrasyon": {
+     "deger": 90,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir.",
+     "Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 150,
+    "madde": "Intralipid",
+    "not": [
+     "Lipemik numuneler > Abs uyarısının verilmesine neden olabilir.",
+     "Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin. / 4"
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum veya plazmayı hemen pıhtı veya hücrelerden ayırın."
+   ],
+   "kaynak": {
+    "dosya": "ALTL.0020764957322c501.V13.tr.pdf",
+    "belgeNo": "0020764957322c501V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2018-09",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite: 15-25 °C'de 3 gün5",
+     "2-8 °C'de 7 gün5",
+     "(-60)-(-80) °C'de > 7 gün"
+    ],
+    "hemoliz": [
+     "Hemoliz:7 H indeksi 90 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 56 µmol/L veya 90 mg/dL). Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir. Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):7 L indeksi 150 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Lipemik numuneler > Abs uyarısının verilmesine neden olabilir. Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin. / 4"
+    ],
+    "ikter": [
+     "İkterus:7 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Serum veya plazmayı hemen pıhtı veya hücrelerden ayırın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "AMYL2-c502",
+   "kisaAd": "AMYL2",
+   "tamAd": "α-Amylase EPS ver.2",
+   "cihaz": "c 502",
+   "acn": "8570; 8566 (SAMY2)",
+   "acnDetay": [
+    {
+     "ad": "AMYL2",
+     "acn": "8570",
+     "aciklama": ""
+    },
+    {
+     "ad": "SAMY2",
+     "acn": "8566",
+     "aciklama": "(STAT, reaksiyon süresi: 7)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "1 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "10 gün",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "yaklasikKonsantrasyon": {
+     "deger": 500,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "İdrar: Hemoliz:15 311 µmol/L veya 500 mg/dL hemoglobin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1500,
+    "madde": "Intralipid",
+    "not": [
+     "Nadir durumlarda, yüksek türbidite (L indeksi) ile birlikte yüksek Amilaz aktivitesi olan numuneler >React veya >Abs uyarısının verilmesine neden olabilir.",
+     "Çok bulanık ve gözle görünür derece lipemik numuneler Abs. uyarı işaretlerinin verilmesine neden olabilir."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "İdrar: Katkı maddeleri olmadan idrar alın. α-Amilaz asitli idrarda stabil değildir. Hemen test edin veya saklamadan önce pH düzeyini alkalin aralığa (pH 7'nin biraz üzeri) ayarlayın.13"
+   ],
+   "kaynak": {
+    "dosya": "AMYL2.0003183742122c501.V11.tr.pdf",
+    "belgeNo": "0003183742122c501V11.0",
+    "versiyon": "V 11.0",
+    "tarih": "2019-12",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serum veya plazmada stabilite:13 15-25 °C'de 7 gün",
+     "2-8 °C'de 1 ay",
+     "İdrarda stabilite:14 15-25 °C'de 2 gün",
+     "2-8 °C'de 10 gün"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:15 H indeksi 500 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 311 µmol/L veya 500 mg/dL).",
+     "İdrar: Hemoliz:15 311 µmol/L veya 500 mg/dL hemoglobin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):15 L indeksi 1500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Nadir durumlarda, yüksek türbidite (L indeksi) ile birlikte yüksek Amilaz aktivitesi olan numuneler >React veya >Abs uyarısının verilmesine neden olabilir. Çok bulanık ve gözle görünür derece lipemik numuneler Abs. uyarı işaretlerinin verilmesine neden olabilir."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:15 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "İdrar: Katkı maddeleri olmadan idrar alın. α-Amilaz asitli idrarda stabil değildir. Hemen test edin veya saklamadan önce pH düzeyini alkalin aralığa (pH 7'nin biraz üzeri) ayarlayın.13"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ASLOT-c502",
+   "kisaAd": "ASLOT",
+   "tamAd": "Tina-quant Antistreptolysin O",
+   "cihaz": "c 502",
+   "acn": "8037",
+   "acnDetay": [
+    {
+     "ad": "ASLOT",
+     "acn": "8037",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "8 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Plazma kullanılması antistreptolizin O aktivitesinde yaklaşık % 7'lik bir azalmaya yol açabilir.",
+    "Aktivitesi 100 IU/mL'nin altında olan numuneler için plazmada geri kazanım seruma kıyasla azalabilir veya artabilir."
+   ],
+   "kaynak": {
+    "dosya": "ASLOT.0104489403190c501.V11.tr.pdf",
+    "belgeNo": "0104489403190c501V11.0",
+    "versiyon": "V 11.0",
+    "tarih": "2019-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:8 20-25 °C'de 2 gün",
+     "4-8 °C'de 8 gün",
+     "-20 °C'de 6 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:9 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):9 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. / 4"
+    ],
+    "ikter": [
+     "İkterus:9 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Plazma kullanılması antistreptolizin O aktivitesinde yaklaşık % 7'lik bir azalmaya yol açabilir.",
+     "Aktivitesi 100 IU/mL'nin altında olan numuneler için plazmada geri kazanım seruma kıyasla azalabilir veya artabilir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ASTL-c502",
+   "kisaAd": "ASTL",
+   "tamAd": "Aspartate Aminotransferase acc. to IFCC without pyridoxal phosphate activation",
+   "cihaz": "c 502",
+   "acn": "8687; 8587 (SASTL)",
+   "acnDetay": [
+    {
+     "ad": "ASTL",
+     "acn": "8687",
+     "aciklama": ""
+    },
+    {
+     "ad": "SASTL",
+     "acn": "8587",
+     "aciklama": "(STAT, reaksiyon süresi: 7)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 40,
+    "yaklasikKonsantrasyon": {
+     "deger": 40,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir.",
+     "Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 150,
+    "madde": "Intralipid",
+    "not": [
+     "Lipemik örnekler > Abs uyarısının verilmesine neden olabilir.",
+     "Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [],
+   "kaynak": {
+    "dosya": "ASTL.0020764949322c501.V14.tr.pdf",
+    "belgeNo": "0020764949322c501V14.0",
+    "versiyon": "V 14.0",
+    "tarih": "2018-09",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2, 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:5 20-25 °C'de 4 gün",
+     "4-8 °C'de 7 gün",
+     "-20 °C'de 3 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:7 H indeksi 40 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 25.6 µmol/L veya 40 mg/dL). Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir. Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):7 L indeksi 150 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Lipemik örnekler > Abs uyarısının verilmesine neden olabilir. Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
+    ],
+    "ikter": [
+     "İkterus:7 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL). / 4"
+    ],
+    "diger": []
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "BILD2-c502",
+   "kisaAd": "BILD2",
+   "tamAd": "Bilirubin Direct Gen.2",
+   "cihaz": "c 502",
+   "acn": "8734",
+   "acnDetay": [
+    {
+     "ad": "BILD2",
+     "acn": "8734",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli, K2-, K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 25,
+    "yaklasikKonsantrasyon": {
+     "deger": 25,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 750,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "belirtilmemis"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Örnekleri ışığa maruziyetten koruyun.",
+    "a) Işığa maruziyetin önlenmesine dikkat edilirse"
+   ],
+   "kaynak": {
+    "dosya": "BILD2.0505589061190c501.V6.tr.pdf",
+    "belgeNo": "0505589061190c501V6.0",
+    "versiyon": "V 6.0",
+    "tarih": "2016-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:a,3,4 15-25 °C'de 2 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 6 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:6 H indeksi 25 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 15.5 µmol/L veya 25 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):6 L indeksi 750 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [],
+    "diger": [
+     "Örnekleri ışığa maruziyetten koruyun.",
+     "a) Işığa maruziyetin önlenmesine dikkat edilirse"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "BILT3-c502",
+   "kisaAd": "BILT3",
+   "tamAd": "Bilirubin Total Gen.3",
+   "cihaz": "c 502",
+   "acn": "8712; 8711 (SBIL3)",
+   "acnDetay": [
+    {
+     "ad": "BILT3",
+     "acn": "8712",
+     "aciklama": ""
+    },
+    {
+     "ad": "SBIL3",
+     "acn": "8711",
+     "aciklama": "(STAT, reaksiyon süresi: 4)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-, K3-EDTA'lı plazma (Yüksek hematokritte EDTA-'lı plazma kullanımı biraz daha düşük değerlere neden olabilir.)"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "1 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 800,
+    "yaklasikKonsantrasyon": {
+     "deger": 800,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Yenidoğanlarda hemoliz:5 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "belirtilmemis"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "a) Işığa maruziyetin önlenmesine dikkat edilirse"
+   ],
+   "kaynak": {
+    "dosya": "BILT3.0105795397190c501.V10.tr.pdf",
+    "belgeNo": "0105795397190c501V10.0",
+    "versiyon": "V 10.0",
+    "tarih": "2020-01",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:a,3 15-25 °C'de 1 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 6 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:5 H indeksi 800 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 497 µmol/L veya 800 mg/dL).",
+     "Yenidoğanlarda hemoliz:5 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):5 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [],
+    "diger": [
+     "a) Işığa maruziyetin önlenmesine dikkat edilirse"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CA2-c502",
+   "kisaAd": "CA2",
+   "tamAd": "Calcium Gen.2",
+   "cihaz": "c 502",
+   "acn": "8698; 8699 (S-CA2)",
+   "acnDetay": [
+    {
+     "ad": "CA2",
+     "acn": "8698",
+     "aciklama": ""
+    },
+    {
+     "ad": "S-CA2",
+     "acn": "8699",
+     "aciklama": "(STAT, reaksiyon süresi: 3)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "8 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "3 hafta",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "İdrar: Hemoliz: Hemoglobin konsantrasyonu 621 µmol/L veya 1000 mg/dL olana kadar belirgin etkileşim yok."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "not": [
+     "İdrar: İkterus: Konjuge edilmiş bilirubin konsantrasyonu 1026 µmol/L veya 60 mg/dL olana kadar belirgin etkileşim yok."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Örnek olarak, aç karnına alınan taze serumun kullanılması tercih edilir.",
+    "Pıhtı ile uzun süreli temas kalsiyum değerlerinin düşmesine neden olabileceğinden, serum veya plazma en kısa sürede kan hücrelerinden ayrılmalıdır.2 EDTA kalsiyumu şelatlayarak NM-BAPTA ile reaksiyona giremez hale getireceğinden, EDTA (hiperkalsemi tedavisi) alan hastalardan alınan serumlar analiz için uygun değildir.",
+    "Saklama veya dondurma durumunda kalsiyumun fibrin (heparinli plazma), lipidler veya denatüre protein ile birlikte çökeldiği rapor edilmiştir.1,3  Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "İdrar örnekleri, asitle yılanmış şişelerde toplanmalıdır.",
+    "Kalsiyum tuzu çökelmesini önlemek için 24 saatlik örnekler, 20-30 mL 6 mol/L'lik HCl içeren kaplarda toplanmalıdır.",
+    "Çökelen kalsiyum tuzları, idrar alımından sonra HCI eklenmesiyle tamamen çözülmeyebilir.4",
+    "Saklanan serum veya idrar örnekleri, analizden önce iyice karıştırılmalıdır."
+   ],
+   "kaynak": {
+    "dosya": "CA2.0005061482190c501.V5.tr.pdf",
+    "belgeNo": "0005061482190c501V5.0",
+    "versiyon": "V 5.0",
+    "tarih": "2019-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda/plazmada stabilite:5 15-25 °C'de 7 gün",
+     "2-8 °C'de 3 hafta",
+     "(-15)-(-25) °C'de 8 ay",
+     "İdrarda stabilite:5 15-25 °C'de 2 gün",
+     "2-8 °C'de 4 gün",
+     "(-15)-(-25) °C'de 3 hafta"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:6 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL).",
+     "İdrar: Hemoliz: Hemoglobin konsantrasyonu 621 µmol/L veya 1000 mg/dL olana kadar belirgin etkileşim yok."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):6 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliseridlerin konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:6 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL).",
+     "İdrar: İkterus: Konjuge edilmiş bilirubin konsantrasyonu 1026 µmol/L veya 60 mg/dL olana kadar belirgin etkileşim yok."
+    ],
+    "diger": [
+     "Serum: Örnek olarak, aç karnına alınan taze serumun kullanılması tercih edilir.",
+     "Pıhtı ile uzun süreli temas kalsiyum değerlerinin düşmesine neden olabileceğinden, serum veya plazma en kısa sürede kan hücrelerinden ayrılmalıdır.2 EDTA kalsiyumu şelatlayarak NM-BAPTA ile reaksiyona giremez hale getireceğinden, EDTA (hiperkalsemi tedavisi) alan hastalardan alınan serumlar analiz için uygun değildir.",
+     "Saklama veya dondurma durumunda kalsiyumun fibrin (heparinli plazma), lipidler veya denatüre protein ile birlikte çökeldiği rapor edilmiştir.1,3  Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+     "İdrar örnekleri, asitle yılanmış şişelerde toplanmalıdır.",
+     "Kalsiyum tuzu çökelmesini önlemek için 24 saatlik örnekler, 20-30 mL 6 mol/L'lik HCl içeren kaplarda toplanmalıdır.",
+     "Çökelen kalsiyum tuzları, idrar alımından sonra HCI eklenmesiyle tamamen çözülmeyebilir.4",
+     "Saklanan serum veya idrar örnekleri, analizden önce iyice karıştırılmalıdır."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CARB4-c502",
+   "kisaAd": "CARB4",
+   "tamAd": "ONLINE TDM Carbamazepine Gen.4",
+   "cihaz": "c 502",
+   "acn": "8144",
+   "acnDetay": [
+    {
+     "ad": "CARB4",
+     "acn": "8144",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "K2- ve K3-EDTA, sodyum veya lityumlu plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": "kapalı olarak"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": "kapalı olarak"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "4 hafta",
+     "kosul": "kapalı olarak"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "kapsam": "Serum/Plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid",
+    "not": [
+     "1000 mg/dL (11.3 mmol/L) konsantrasyona kadar trigliseridlerden önemli etkileşim yok."
+    ],
+    "kapsam": "Serum/Plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 50,
+    "yaklasikKonsantrasyon": {
+     "deger": 50,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/Plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Standart numune alma tüplerini kullanarak serum alın.",
+    "Örnekler tekrar tekrar dondurulup çözdürülmemelidir.",
+    "Buzu çözdürülen örnekleri test edilmeden önce birkaç kere alt üst edin.",
+    "Normal numune alma süresi istenen pik veya en düşük değerlerin ölçümüne bağlı olarak değişkenlik gösterir.8"
+   ],
+   "kaynak": {
+    "dosya": "CARB4.0007258062190c501.V1.tr.pdf",
+    "belgeNo": "0007258062190c501V1.0",
+    "versiyon": "V 1.0",
+    "tarih": "2016-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:7 20-25 °C'de kapalı olarak 2 gün",
+     "2-8 °C'de kapalı olarak 7 gün",
+     "-20 °C'de kapalı olarak 4 hafta"
+    ],
+    "hemoliz": [
+     "Serum/Plazma: Hemoliz:10 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 1000 mg/dL veya 621 µmol/L)."
+    ],
+    "lipemi": [
+     "Serum/Plazma: Lipemi (Intralipid):10 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. 1000 mg/dL (11.3 mmol/L) konsantrasyona kadar trigliseridlerden önemli etkileşim yok."
+    ],
+    "ikter": [
+     "Serum/Plazma: İkterus:10 Konjuge ve konjuge olmayan bilirubin için I indeksi 50 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 50 mg/dL veya 855 µmol/L)."
+    ],
+    "diger": [
+     "Serum: Standart numune alma tüplerini kullanarak serum alın.",
+     "Örnekler tekrar tekrar dondurulup çözdürülmemelidir.",
+     "Buzu çözdürülen örnekleri test edilmeden önce birkaç kere alt üst edin.",
+     "Normal numune alma süresi istenen pik veya en düşük değerlerin ölçümüne bağlı olarak değişkenlik gösterir.8"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CHOL2-c502",
+   "kisaAd": "CHOL2",
+   "tamAd": "Cholesterol Gen.2",
+   "cihaz": "c 502",
+   "acn": "8798 (CHO2I); 8433 (CHO2A)",
+   "acnDetay": [
+    {
+     "ad": "CHO2I",
+     "acn": "8798",
+     "aciklama": "ID/MS Standardizasyonu"
+    },
+    {
+     "ad": "CHO2A",
+     "acn": "8433",
+     "aciklama": "Abell/Kendall Standardizasyonu"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 700,
+    "yaklasikKonsantrasyon": {
+     "deger": 700,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 16,
+     "yaklasikKonsantrasyon": {
+      "deger": 16,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 14,
+     "yaklasikKonsantrasyon": {
+      "deger": 14,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Sitrat, oksalat veya florür kullanmayın.13 Aç karnına ve tok karnına alınan numuneler kullanılabilir.11 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "CHOL2.0003039773190c501.V13.tr.pdf",
+    "belgeNo": "0003039773190c501V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2019-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:14,15 15-25 °C'de 7 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 3 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:17 H indeksi 700 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 435 µmol/L veya 700 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):17 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:17 I indeksi konjuge bilirubin için 16 ve konjuge olmayan bilirubin için 14 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 274 µmol/L veya 16 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 239 µmol/L veya 14 mg/dL)."
+    ],
+    "diger": [
+     "Sitrat, oksalat veya florür kullanmayın.13 Aç karnına ve tok karnına alınan numuneler kullanılabilir.11 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CK-c502",
+   "kisaAd": "CK",
+   "tamAd": "Kreatin Kinaz",
+   "cihaz": "c 502",
+   "acn": "8550 (CK2)",
+   "acnDetay": [
+    {
+     "ad": "CK2",
+     "acn": "8550",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-, K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "4 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "EDTA/heparinli plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "EDTA/heparinli plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "EDTA/heparinli plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "4 hafta",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 100,
+    "yaklasikKonsantrasyon": {
+     "deger": 100,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Etkileşim düzeyi kesin eritrosit içeriğine bağlı olarak değişebilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid",
+    "not": [
+     "Yüksek derecede lipemik örnekler (L indeksi > 1000) yüksek absorbans uyarısının verilmesine neden olabilir.",
+     "Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Hemolizsiz serum tercih edilen örnektir ve ayrıca IFCC tarafından da tavsiye edilir.",
+    "Lütfen dikkat: Kullanılan kan numune alma prosedürlerinden kaynaklanan hemoliz derecesindeki farklılıklar serum ve plazmada sapma gösteren sonuçlara yol açabilir."
+   ],
+   "kaynak": {
+    "dosya": "CK.0007190794190c501.V1.tr.pdf",
+    "belgeNo": "0007190794190c501V1.0",
+    "versiyon": "V 1.0",
+    "tarih": "2017-05",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda stabilite:10 20-25 °C'de 2 gün",
+     "4-8 °C'de 7 gün",
+     "-20 °C'de 4 hafta",
+     "EDTA/heparinli plazmada stabilite:11 15-25 °C'de 2 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 4 hafta"
+    ],
+    "hemoliz": [
+     "Hemoliz:12 H indeksi 100 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 62.1 µmol/L veya 100 mg/dL). Etkileşim düzeyi kesin eritrosit içeriğine bağlı olarak değişebilir."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):12 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Yüksek derecede lipemik örnekler (L indeksi > 1000) yüksek absorbans uyarısının verilmesine neden olabilir. Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
+    ],
+    "ikter": [
+     "İkterus:12 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Serum: Hemolizsiz serum tercih edilen örnektir ve ayrıca IFCC tarafından da tavsiye edilir.",
+     "Lütfen dikkat: Kullanılan kan numune alma prosedürlerinden kaynaklanan hemoliz derecesindeki farklılıklar serum ve plazmada sapma gösteren sonuçlara yol açabilir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CKMB-c502",
+   "kisaAd": "CKMB",
+   "tamAd": "Kreatin Kinaz-MB",
+   "cihaz": "c 502",
+   "acn": "8546 (CKMB2)",
+   "acnDetay": [
+    {
+     "ad": "CKMB2",
+     "acn": "8546",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2-, K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "20–24 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "8 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "4 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Heparinli plazma",
+     "sicaklik": "20–24 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Heparinli plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "5 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Heparinli plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "8 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "EDTA'lı plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "EDTA'lı plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "EDTA'lı plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 20,
+    "yaklasikKonsantrasyon": {
+     "deger": 20,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "madde": "Intralipid",
+    "not": [
+     "Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 60,
+     "yaklasikKonsantrasyon": {
+      "deger": 60,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 20,
+     "yaklasikKonsantrasyon": {
+      "deger": 20,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Hemolizsiz serum tercih edilen örnektir ve ayrıca IFCC tarafından da tavsiye edilir.",
+    "Normal konsantrasyonda Li-heparin test ile etkileşime girmez, ancak IFCC, kullanımıyla ilgili uyarıda bulunmaktadır.5 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "CKMB.0107190808190c501.V1.tr.pdf",
+    "belgeNo": "0107190808190c501V1.0",
+    "versiyon": "V 1.0",
+    "tarih": "2017-08",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda stabilite:7 20-24 °C'de 8 saat",
+     "2-8 °C'de 8 gün",
+     "-20 °C'de 4 hafta",
+     "Heparinli plazmada stabilite:7 20-24 °C'de 8 saat",
+     "2-8 °C'de 5 gün",
+     "-20 °C'de 8 gün",
+     "EDTA'lı plazmada stabilite:8 20-25 °C'de 2 gün",
+     "4-8 °C'de 7 gün",
+     "-20 °C'de 1 yıl"
+    ],
+    "hemoliz": [
+     "Hemoliz:10 H indeksi 20 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 12.4 µmol/L veya 20 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):10 L indeksi 500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
+    ],
+    "ikter": [
+     "İkterus:10 I indeksi konjuge bilirubin için 60 ve konjuge olmayan bilirubin için 20 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL ve yaklaşık konjuge olmayan bilirubin konsantrasyonu: 342 µmol/L veya 20 mg/dL)."
+    ],
+    "diger": [
+     "Serum: Hemolizsiz serum tercih edilen örnektir ve ayrıca IFCC tarafından da tavsiye edilir.",
+     "Normal konsantrasyonda Li-heparin test ile etkileşime girmez, ancak IFCC, kullanımıyla ilgili uyarıda bulunmaktadır.5 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CO2-L-c502",
+   "kisaAd": "CO2-L",
+   "tamAd": "Bicarbonate Liquid",
+   "cihaz": "c 502",
+   "acn": "8156; 8763 (SCO2L)",
+   "acnDetay": [
+    {
+     "ad": "CO2-L",
+     "acn": "8156",
+     "aciklama": ""
+    },
+    {
+     "ad": "SCO2L",
+     "acn": "8763",
+     "aciklama": "(STAT, reaksiyon süresi: 5)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "40 saat",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 600,
+    "yaklasikKonsantrasyon": {
+     "deger": 600,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1800,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Tercih edilen örnek, bikarbonat analizine yönelik normal yolla venöz kandan anaerobik olarak alınan örnektir.",
+    "Ağzı açık tüplerde bikarbonat içeriği 1 saatten sonra yaklaşık 4 mmol/L azalır.6 Açık kaplarda saklanan alkalinize serumun 4 saate kadar stabil olduğu rapor edilmiştir.6 Serumun -20 °C veya -80 °C'de 6 aya kadar saklanmasının anlamlı bir etkisi yoktur.7 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "Eritrositlerden ayırın ve sıkıca kapatılmış bir halde saklayın."
+   ],
+   "kaynak": {
+    "dosya": "Insert.CO2-L.0003289923190c501.V12.tr.pdf",
+    "belgeNo": "0003289923190c501V12.0",
+    "versiyon": "V 12.0",
+    "tarih": "2018-12",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite: 4-8 °C'de 7 gün8",
+     "15-25 °C'de 40 saat9,10"
+    ],
+    "hemoliz": [
+     "Hemoliz:11 H indeksi 600 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 372.6 µmol/L veya 600 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):11 L indeksi 1800 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:11 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Tercih edilen örnek, bikarbonat analizine yönelik normal yolla venöz kandan anaerobik olarak alınan örnektir.",
+     "Ağzı açık tüplerde bikarbonat içeriği 1 saatten sonra yaklaşık 4 mmol/L azalır.6 Açık kaplarda saklanan alkalinize serumun 4 saate kadar stabil olduğu rapor edilmiştir.6 Serumun -20 °C veya -80 °C'de 6 aya kadar saklanmasının anlamlı bir etkisi yoktur.7 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+     "Eritrositlerden ayırın ve sıkıca kapatılmış bir halde saklayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "CREJ2-c502",
+   "kisaAd": "CREJ2",
+   "tamAd": "Creatinine Jaffé Gen.2",
+   "cihaz": "c 502",
+   "acn": "8690; 8691 (CRJ2U); 8773 (SCRE2); 8774 (SCR2U)",
+   "acnDetay": [
+    {
+     "ad": "CREJ2",
+     "acn": "8690",
+     "aciklama": "(Hız-boş okuma, kompanse, serum ve plazma)"
+    },
+    {
+     "ad": "CRJ2U",
+     "acn": "8691",
+     "aciklama": "(Hız-boş okuma, idrar)"
+    },
+    {
+     "ad": "SCRE2",
+     "acn": "8773",
+     "aciklama": "(STAT, telafi, serum ve plazma, reaksiyon süresi: 4)"
+    },
+    {
+     "ad": "SCR2U",
+     "acn": "8774",
+     "aciklama": "(STAT, idrar, reaksiyon süresi: 4)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2EDTA'lı plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (koruyucu madde olmadan)",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (koruyucu madde olmadan)",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "6 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (koruyucu madde olmadan)",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (koruyucu madde ile)",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (koruyucu madde ile)",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "8 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (koruyucu madde ile)",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "3 hafta",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "İdrar: Hemoliz: 621 µmol/L veya 1000 mg/dL hemoglobin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 800,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 5,
+     "yaklasikKonsantrasyon": {
+      "deger": 5,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 10,
+     "yaklasikKonsantrasyon": {
+      "deger": 10,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    },
+    "not": [
+     "İkterus (SCRE2):15 I indeksi konjuge bilirubin için 2 ve konjuge olmayan bilirubin için 3 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 34 µmol/L veya 2 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 51 µmol/L veya 3 mg/dL).",
+     "İdrar: İkterus: 855 µmol/L veya 50 mg/dL konjuge bilirubin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "İdrarı katkı maddeleri kullanmadan alın.",
+    "İdrarın diğer analitler için koruyucu maddeyle alınması gerekiyorsa, yalnızca hidroklorik asit (14 ila 47 mmol/L idrar, örn. idrar litresi başına 5 mL % 10'luk HCl veya 5 mL % 30'luk HCl) veya borik asit (81 mmol/L, örn. idrar litresi başına 5 g) kullanılabilir."
+   ],
+   "kaynak": {
+    "dosya": "CREJ2.0004810716190c501.V20.tr (2).pdf",
+    "belgeNo": "0004810716190c501V20.0",
+    "versiyon": "V 20.0",
+    "tarih": "2019-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 4"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda/plazmada stabilite:14 15-25 °C'de 7 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 3 ay",
+     "İdrarda stabilite (koruyucu madde 15-25 °C'de 2 gün",
+     "2-8 °C'de 6 gün",
+     "(-15)-(-25) °C'de 6 ay",
+     "İdrarda stabilite (koruyucu madde ile): 15-25 °C'de 3 gün",
+     "2-8 °C'de 8 gün",
+     "(-15)-(-25) °C'de 3 hafta"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:15 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL).",
+     "İdrar: Hemoliz: 621 µmol/L veya 1000 mg/dL hemoglobin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):15 L indeksi 800 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus (CREJ2):15 I indeksi konjuge bilirubin için 5 ve konjuge olmayan bilirubin için 10 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 86 µmol/L veya 5 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 171 µmol/L veya 10 mg/dL).",
+     "Serum/plazma: İkterus (SCRE2):15 I indeksi konjuge bilirubin için 2 ve konjuge olmayan bilirubin için 3 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 34 µmol/L veya 2 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 51 µmol/L veya 3 mg/dL).",
+     "İdrar: İkterus: 855 µmol/L veya 50 mg/dL konjuge bilirubin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "diger": [
+     "İdrarı katkı maddeleri kullanmadan alın.",
+     "İdrarın diğer analitler için koruyucu maddeyle alınması gerekiyorsa, yalnızca hidroklorik asit (14 ila 47 mmol/L idrar, örn. idrar litresi başına 5 mL % 10'luk HCl veya 5 mL % 30'luk HCl) veya borik asit (81 mmol/L, örn. idrar litresi başına 5 g) kullanılabilir."
+    ]
+   },
+   "dogrulandi": false,
+   "elleDuzenleme": "İdrar stabilitesi başlığı ('koruyucu madde olmadan') iki satıra bölünmüş; satırlar elle eşleştirildi."
+  },
+  {
+   "id": "D-DI2-c502",
+   "kisaAd": "D-DI2",
+   "tamAd": "Tina-quant D-Dimer Gen.2",
+   "cihaz": "c 502",
+   "acn": "8102; 8403 (DDI2H)",
+   "acnDetay": [
+    {
+     "ad": "D-DI2",
+     "acn": "8102",
+     "aciklama": "(Sitratlı plazma)"
+    },
+    {
+     "ad": "DDI2H",
+     "acn": "8403",
+     "aciklama": "(Heparin/EDTA'lı plazma)"
+    }
+   ],
+   "numuneTipleri": [
+    "Sitratlı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Sitratlı plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Sitratlı plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Sitratlı plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "yaklasikKonsantrasyon": {
+     "deger": 500,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid",
+    "not": [
+     "100 IU/mL'ye kadar romatoid faktörler etkileşime neden olmaz.",
+     "100 IU/mL'ye kadar heparin konsantrasyonları etkileşime neden olmaz."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 60,
+     "yaklasikKonsantrasyon": {
+      "deger": 60,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 30,
+     "yaklasikKonsantrasyon": {
+      "deger": 30,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Venöz kanı pıhtılaşma testlerine yönelik standart numune alma tüplerini kullanarak alın; steril 0.11 molar sodyum sitrat solüsyonu kullanın.",
+    "Sodyum sitrat ve kan için tam ölçülmüş 1 + 9 oranında bir karışımı muhafaza edin.",
+    "Gerekirse, üst fazı pipetle alın ve tapalı plastik bir tüpte saklayın.",
+    "Li-heparin26 ve K2- veya K3-EDTA'lı plazma da kullanılabilir.",
+    "Sitratlı tüplerin aksine, heparin ve EDTA'lı tüpler kullanılırken numune dilüsyonu yapılmaz.",
+    "Bu nedenle, heparin veya EDTA'lı plazma içindeki D-Dimer değerleri, tüm ölçüm aralığının ortalama % 19 üzerindedir.",
+    "Ancak, düzeltilmiş kalibratör ve kontrol değerlerinin kullanılmasıyla, tüm numune materyalleri ile hasta örneklerinde özdeş değerler ölçülür.",
+    "Hatalı hasta sonuçlarından kaçınılması için, tüm D-Dimer ölçümlerinin laboratuvarda daima aynı biçimde sitratlı plazma ve heparin/EDTA'lı plazma ile yapılmasını öneririz.",
+    "Donmuş numuneleri 37 °C'de tamamen çözdürün ve ardından iyice karıştırın.",
+    "Kullanmadan önce 15 dakika oda sıcaklığında bekletin; ardından hemen test edin.",
+    "Dondurulmuş bir numune bir kez çözdürüldükten sonra koagülasyon analizi için tekrar tekrar dondurulamaz.",
+    "Numuneleri seyreltilmeden kullanın."
+   ],
+   "kaynak": {
+    "dosya": "D-DI2.0104912551190c501.V6.tr.pdf",
+    "belgeNo": "0104912551190c501V6.0",
+    "versiyon": "V 6.0",
+    "tarih": "2015-10",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:27 15-25 °C'de 8 saat",
+     "2-8 °C'de 4 gün",
+     "(-15)-(-25) °C'de 6 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:29 H indeksi 500 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 310 µmol/L veya 500 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):29 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliseridlerin konsantrasyonu arasında zayıf bir korelasyon vardır. 100 IU/mL'ye kadar romatoid faktörler etkileşime neden olmaz. 100 IU/mL'ye kadar heparin konsantrasyonları etkileşime neden olmaz."
+    ],
+    "ikter": [
+     "İkterus:29 I indeksi konjuge bilirubin için 60 ve konjuge olmayan bilirubin için 30 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL ve yaklaşık konjuge olmayan bilirubin konsantrasyonu: 513 µmol/L veya 30 mg/dL)."
+    ],
+    "diger": [
+     "Venöz kanı pıhtılaşma testlerine yönelik standart numune alma tüplerini kullanarak alın; steril 0.11 molar sodyum sitrat solüsyonu kullanın.",
+     "Sodyum sitrat ve kan için tam ölçülmüş 1 + 9 oranında bir karışımı muhafaza edin.",
+     "Gerekirse, üst fazı pipetle alın ve tapalı plastik bir tüpte saklayın.",
+     "Li-heparin26 ve K2- veya K3-EDTA'lı plazma da kullanılabilir.",
+     "Sitratlı tüplerin aksine, heparin ve EDTA'lı tüpler kullanılırken numune dilüsyonu yapılmaz.",
+     "Bu nedenle, heparin veya EDTA'lı plazma içindeki D-Dimer değerleri, tüm ölçüm aralığının ortalama % 19 üzerindedir.",
+     "Ancak, düzeltilmiş kalibratör ve kontrol değerlerinin kullanılmasıyla, tüm numune materyalleri ile hasta örneklerinde özdeş değerler ölçülür.",
+     "Hatalı hasta sonuçlarından kaçınılması için, tüm D-Dimer ölçümlerinin laboratuvarda daima aynı biçimde sitratlı plazma ve heparin/EDTA'lı plazma ile yapılmasını öneririz.",
+     "Donmuş numuneleri 37 °C'de tamamen çözdürün ve ardından iyice karıştırın.",
+     "Kullanmadan önce 15 dakika oda sıcaklığında bekletin; ardından hemen test edin.",
+     "Dondurulmuş bir numune bir kez çözdürüldükten sonra koagülasyon analizi için tekrar tekrar dondurulamaz.",
+     "Numuneleri seyreltilmeden kullanın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "ETOH2-c502",
+   "kisaAd": "ETOH2",
+   "tamAd": "Ethanol Gen.2",
+   "cihaz": "c 502",
+   "acn": "8703; 8671 (SETH2)",
+   "acnDetay": [
+    {
+     "ad": "ETOH2",
+     "acn": "8703",
+     "aciklama": ""
+    },
+    {
+     "ad": "SETH2",
+     "acn": "8671",
+     "aciklama": "(STAT, reaksiyon süresi: 5)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma",
+    "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum, Li-heparin ve K2-EDTA'lı plazma",
+     "sicaklik": "25 °C",
+     "grup": "diger",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum, Li-heparin ve K2-EDTA'lı plazma",
+     "sicaklik": "5 °C",
+     "grup": "diger",
+     "sure": "2 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum, Li-heparin ve K2-EDTA'lı plazma",
+     "sicaklik": "−15 °C",
+     "grup": "diger",
+     "sure": "4 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+     "sicaklik": "25 °C",
+     "grup": "diger",
+     "sure": "2 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+     "sicaklik": "5 °C",
+     "grup": "diger",
+     "sure": "3 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "NaF/Na2 EDTA ve NaF/K-Oksalatlı plazma",
+     "sicaklik": "−15 °C",
+     "grup": "diger",
+     "sure": "6 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "4 °C",
+     "grup": "diger",
+     "sure": "30 gün",
+     "kosul": "Numuneler sıkıca kapatılmalıdır"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 200,
+    "yaklasikKonsantrasyon": {
+     "deger": 200,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 30,
+     "yaklasikKonsantrasyon": {
+      "deger": 30,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 60,
+     "yaklasikKonsantrasyon": {
+      "deger": 60,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "İdrar: Rasgele idrar kullanın.",
+    "Ven ponksiyonu yerinde alkol veya başka uçucu dezenfektanlar kullanmayın.",
+    "Sulu Zephiran (benzalkonyum klorür), sulu Merthiolate (timerosal) veya povidon-iyot kullanılabilir.",
+    "Saklama: Numuneler sıkıca kapatılmalıdır.",
+    "Her laboratuvar, örneklerin kabul edilebilirliğini belirlemek için kılavuzlar ve bir örneğin kabul edilemez olması durumunda yapılacak düzeltici eylemleri belirlemelidir.",
+    "Adli tıpta kullanılmak üzere alınan örnekler için her yargı sisteminin canlı deneklerden örneklerin alınması ve saklanmasına ilişkin özel şartları olabilir, bu şartlara mümkün olduğunca sıkı bir şekilde uyulması gerekir.7"
+   ],
+   "kaynak": {
+    "dosya": "ETOH2.0003183777190c501.V15.tr.pdf",
+    "belgeNo": "0003183777190c501V15.0",
+    "versiyon": "V 15.0",
+    "tarih": "2018-12",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:5 25 °C'de 2 gün",
+     "5 °C'de 2 hafta",
+     "-15 °C'de 4 hafta",
+     "Stabilite:5 25 °C'de 2 hafta",
+     "5 °C'de 3 ay",
+     "-15 °C'de 6 ay",
+     "Stabilite:6 4 °C'de 30 gün"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:9 H indeksi 200 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 124.2 µmol/L veya 200 mg/dL)."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):9 L indeksi 500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:9 I indeksi konjuge bilirubin için 30 ve konjuge olmayan bilirubin için 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 513 µmol/L veya 30 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "İdrar: Rasgele idrar kullanın.",
+     "Ven ponksiyonu yerinde alkol veya başka uçucu dezenfektanlar kullanmayın.",
+     "Sulu Zephiran (benzalkonyum klorür), sulu Merthiolate (timerosal) veya povidon-iyot kullanılabilir.",
+     "Saklama: Numuneler sıkıca kapatılmalıdır.",
+     "Her laboratuvar, örneklerin kabul edilebilirliğini belirlemek için kılavuzlar ve bir örneğin kabul edilemez olması durumunda yapılacak düzeltici eylemleri belirlemelidir.",
+     "Adli tıpta kullanılmak üzere alınan örnekler için her yargı sisteminin canlı deneklerden örneklerin alınması ve saklanmasına ilişkin özel şartları olabilir, bu şartlara mümkün olduğunca sıkı bir şekilde uyulması gerekir.7"
+    ]
+   },
+   "dogrulandi": false,
+   "elleDuzenleme": "Her numune tipinin stabilitesi ayrı 'Stabilite:' satırında verilmiş; numune tipleri elle eşleştirildi."
+  },
+  {
+   "id": "GGT-2-c502",
+   "kisaAd": "GGT-2",
+   "tamAd": "γ-Glutamyltransferase ver.2 Standardized against IFCC / Szasz",
+   "cihaz": "c 502",
+   "acn": "8220 (GGTI2); 8480 (GGTS2)",
+   "acnDetay": [
+    {
+     "ad": "GGTI2",
+     "acn": "8220",
+     "aciklama": "test IFCC'ye göre standardize edilmiştir"
+    },
+    {
+     "ad": "GGTS2",
+     "acn": "8480",
+     "aciklama": "test Szasz'a göre standardize edilmiştir"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 200,
+    "yaklasikKonsantrasyon": {
+     "deger": 200,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1500,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 50,
+     "yaklasikKonsantrasyon": {
+      "deger": 50,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 20,
+     "yaklasikKonsantrasyon": {
+      "deger": 20,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Standart numune alma tüplerini kullanarak serum alın."
+   ],
+   "kaynak": {
+    "dosya": "GGT-2.0003002721122c501.V10.tr.pdf",
+    "belgeNo": "0003002721122c501V10.0",
+    "versiyon": "V 10.0",
+    "tarih": "2017-01",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2, 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:8,9 15-25 °C'de 7 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 1 yıl"
+    ],
+    "hemoliz": [
+     "Hemoliz:10 H indeksi 200 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 124 µmol/L veya 200 mg/dL). / 4"
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):10 L indeksi 1500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:10 I indeksi konjuge bilirubin için 50 ve konjuge olmayan bilirubin için 20 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 855 µmol/L veya 50 mg/dL ve yaklaşık konjuge olmayan bilirubin konsantrasyonu: 342 µmol/L veya 20 mg/dL)."
+    ],
+    "diger": [
+     "Serum: Standart numune alma tüplerini kullanarak serum alın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "GLUC3-c502",
+   "kisaAd": "GLUC3",
+   "tamAd": "Glucose HK",
+   "cihaz": "c 502",
+   "acn": "8717; 8668 (SGLU3)",
+   "acnDetay": [
+    {
+     "ad": "GLUC3",
+     "acn": "8717",
+     "aciklama": ""
+    },
+    {
+     "ad": "SGLU3",
+     "acn": "8668",
+     "aciklama": "(STAT, reaksiyon süresi: 7)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Plazma (Li-heparin, K2-EDTA, NaF/Na2EDTA, KF/Na2EDTA, NaF/K-Oksalat ve NaF/sitrat/Na2-EDTA)",
+    "İdrar",
+    "BOS"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "72 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Florürlü plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Örneklerdeki glikozun stabilitesi saklama sıcaklığı, bakteriyel kontaminasyon ve glikolizden etkilenir.",
+    "Koruyucu madde (NaF) içermeyen plazma veya serum numuneleri alındıktan sonra yarım saat içinde hücrelerden veya pıhtıdan ayrılmalıdır.",
+    "Kan alındığında ve oda sıcaklığında pıhtılaşmasına ve santrifüje tabi tutulmadan beklemesine izin verildiğinde, serum glikozunda ortalama azalma 1 saatte ~ % 7'dir (0.28 ila 0.56 mmol/L veya 5 ila 10 mg/dL).",
+    "Bu azalma glikolizin sonucudur.",
+    "Glikoliz örneklerin florürlü tüplere alınmasıyla önlenebilir.1 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "İdrarı koyu renk bir şişeye alın.",
+    "24 saatlik idrar alımı için glikoz, alımdan önce kaba 5 mL susuz asetik asit eklenmesi yoluyla korunabilir.",
+    "Korunmayan idrar numuneleri, oda sıcaklığında 24 saat saklamanın ardından glikozun % 40'ına kadar kaybedebilir.3 Bu nedenle numuneleri toplama sırasında buzda tutun.5",
+    "Beyin omurilik sıvısı bakterilerle kontamine olabilir ve sıklıkla diğer hücresel bileşenleri içerir.",
+    "Bu nedenle BOS numunelerinde glikoz analizi hemen yapılmalı veya numuneler 4 °C veya -20 °C'de saklanmalıdır.3,5 Testi yapmadan önce çökelti içeren numuneleri santrifüje tabi tutun."
+   ],
+   "kaynak": {
+    "dosya": "GLUC3.0104404483190c501.V15.tr.pdf",
+    "belgeNo": "0104404483190c501V15.0",
+    "versiyon": "V 15.0",
+    "tarih": "2019-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1, 2; HIL s. 2, 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:5 15-25 °C'de 8 saat",
+     "2-8 °C'de 72 saat",
+     "Florürlü plazmada stabilite:6 15-25 °C'de 3 gün"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:7 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):7 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:7 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL). / 4"
+    ],
+    "diger": [
+     "Örneklerdeki glikozun stabilitesi saklama sıcaklığı, bakteriyel kontaminasyon ve glikolizden etkilenir.",
+     "Koruyucu madde (NaF) içermeyen plazma veya serum numuneleri alındıktan sonra yarım saat içinde hücrelerden veya pıhtıdan ayrılmalıdır.",
+     "Kan alındığında ve oda sıcaklığında pıhtılaşmasına ve santrifüje tabi tutulmadan beklemesine izin verildiğinde, serum glikozunda ortalama azalma 1 saatte ~ % 7'dir (0.28 ila 0.56 mmol/L veya 5 ila 10 mg/dL).",
+     "Bu azalma glikolizin sonucudur.",
+     "Glikoliz örneklerin florürlü tüplere alınmasıyla önlenebilir.1 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+     "İdrarı koyu renk bir şişeye alın.",
+     "24 saatlik idrar alımı için glikoz, alımdan önce kaba 5 mL susuz asetik asit eklenmesi yoluyla korunabilir.",
+     "Korunmayan idrar numuneleri, oda sıcaklığında 24 saat saklamanın ardından glikozun % 40'ına kadar kaybedebilir.3 Bu nedenle numuneleri toplama sırasında buzda tutun.5",
+     "Beyin omurilik sıvısı bakterilerle kontamine olabilir ve sıklıkla diğer hücresel bileşenleri içerir.",
+     "Bu nedenle BOS numunelerinde glikoz analizi hemen yapılmalı veya numuneler 4 °C veya -20 °C'de saklanmalıdır.3,5 Testi yapmadan önce çökelti içeren numuneleri santrifüje tabi tutun."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "HDLC4-c502",
+   "kisaAd": "HDLC4",
+   "tamAd": "HDL-Kolesterol Jenerasyon 4",
+   "cihaz": "c 502",
+   "acn": "8454",
+   "acnDetay": [
+    {
+     "ad": "HDLC4",
+     "acn": "8454",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin, K2- ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "72 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−70 °C",
+     "grup": "diger",
+     "sure": "24 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "72 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "−70 °C",
+     "grup": "diger",
+     "sure": "18 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Li-heparin, K2- ve K3-EDTA'lı plazma",
+     "sicaklik": "−80 °C",
+     "grup": "diger",
+     "sure": "18 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1200,
+    "yaklasikKonsantrasyon": {
+     "deger": 1200,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid",
+    "not": [
+     "13.7 mmol/L veya 1200 mg/dL'ye kadar doğal trigliseridlerden kaynaklanan önemli bir etkileşim yoktur."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Vakumlu tüp veya şırınga kullanarak kanı alın.",
+    "Örnekler tercihen alındıkları gün analiz edilmelidir.",
+    "Aç karnına ve tok karnına alınan numuneler kullanılabilir.11,12",
+    "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir.16"
+   ],
+   "kaynak": {
+    "dosya": "HDLC4.0107528566190c501.V3.tr.pdf",
+    "belgeNo": "0107528566190c501V3.0",
+    "versiyon": "V 3.0",
+    "tarih": "2018-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2, 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda stabilite: 15-25 °C'de 72 saat",
+     "2-8 °C'de 7 gün",
+     "-20 °C'de 12 ay13",
+     "-70 °C'de 24 ay14",
+     "Li-heparin, K2- ve K3-EDTA'lı 15-25 °C'de 72 saat",
+     "plazmada stabilite:",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 3 ay",
+     "-70 °C'de 18 ay",
+     "-80 °C'de 18 ay15"
+    ],
+    "hemoliz": [
+     "Hemoliz:18 H indeksi 1200 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 745 µmol/L veya 1200 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):18 L indeksi 2000 olana kadar belirgin etkileşim yok. 13.7 mmol/L veya 1200 mg/dL'ye kadar doğal trigliseridlerden kaynaklanan önemli bir etkileşim yoktur. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:18 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL). / 5"
+    ],
+    "diger": [
+     "Vakumlu tüp veya şırınga kullanarak kanı alın.",
+     "Örnekler tercihen alındıkları gün analiz edilmelidir.",
+     "Aç karnına ve tok karnına alınan numuneler kullanılabilir.11,12",
+     "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir.16"
+    ]
+   },
+   "dogrulandi": false,
+   "elleDuzenleme": "Plazma stabilitesi başlığı ('Li-heparin, K2- ve K3-EDTA'lı plazmada stabilite') iki satıra bölünmüş; satırlar elle eşleştirildi."
+  },
+  {
+   "id": "IRON2-c502",
+   "kisaAd": "IRON2",
+   "tamAd": "Iron Gen.2",
+   "cihaz": "c 502",
+   "acn": "8661",
+   "acnDetay": [
+    {
+     "ad": "IRON2",
+     "acn": "8661",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "birkaç yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 200,
+    "yaklasikKonsantrasyon": {
+     "deger": 200,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Numunenin hemoglobine bağlanan demirle kontamine olması nedeniyle, yüksek hemoglobin konsantrasyonları yapay olarak yükselmiş değerlere yol açar."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1500,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "EDTA'lı veya oksalatlı plazma kullanmayın.",
+    "Serum veya plazmayı 1 saat içerisinde pıhtı veya hücrelerden ayırın."
+   ],
+   "kaynak": {
+    "dosya": "IRON2.0103183696122c501.V14.tr.pdf",
+    "belgeNo": "0103183696122c501V14.0",
+    "versiyon": "V 14.0",
+    "tarih": "2019-09",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:6,7 15-25 °C'de 7 gün",
+     "2-8 °C'de 3 hafta",
+     "(-15)-(-25) °C'de birkaç yıl"
+    ],
+    "hemoliz": [
+     "Hemoliz:8 H indeksi 200 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 125 µmol/L veya 200 mg/dL). Numunenin hemoglobine bağlanan demirle kontamine olması nedeniyle, yüksek hemoglobin konsantrasyonları yapay olarak yükselmiş değerlere yol açar."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):8 L indeksi 1500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:8 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "EDTA'lı veya oksalatlı plazma kullanmayın.",
+     "Serum veya plazmayı 1 saat içerisinde pıhtı veya hücrelerden ayırın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "LACT2-c502",
+   "kisaAd": "LACT2",
+   "tamAd": "Lactate Gen.2",
+   "cihaz": "c 502",
+   "acn": "8040; 8047 (SLAC2)",
+   "acnDetay": [
+    {
+     "ad": "LACT2",
+     "acn": "8040",
+     "aciklama": ""
+    },
+    {
+     "ad": "SLAC2",
+     "acn": "8047",
+     "aciklama": "(STAT, reaksiyon süresi: 7)"
+    }
+   ],
+   "numuneTipleri": [
+    "Na-florür/K-oksalat ve Na-florür/Na-heparinli plazma",
+    "BOS"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Plazma (ayrılmış)",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "8 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma (ayrılmış)",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "14 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma (heparinli)",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "38 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "BOS",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "3 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "BOS",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "BOS",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "2 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "kapsam": "Plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1500,
+    "madde": "Intralipid",
+    "not": [
+     "Çok bulanık ve gözle görünür derece lipemik numuneler Abs. uyarı işaretlerinin verilmesine neden olabilir."
+    ],
+    "kapsam": "Plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 28,
+     "yaklasikKonsantrasyon": {
+      "deger": 28,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 60,
+     "yaklasikKonsantrasyon": {
+      "deger": 60,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    },
+    "kapsam": "Plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Serum örnekler kullanmayın.",
+    "BOS: Alındığı şekilde kullanılabilir.",
+    "Örneği topladıktan sonra 15 dakika içinde santrifüjleyin.",
+    "Laktat düzeyi, fiziksel egzersizle hızla artar.",
+    "Normal laktat değerlerine dönüş için gereken zaman gönüllünün fiziksel zindeliğine bağlıdır.",
+    "Bu amaçla 30 dakikalık dinlenme genellikle yeterlidir.",
+    "Kan numuneleri, staz durumu olmayan bir toplardamardan alınmalıdır.",
+    "Ancak, minimal hemostaz (30 saniyeden daha kısa) laktat düzeylerini etkilemeyecektir.",
+    "Mümkünse turnike kullanmaktan kaçının.5 3.",
+    "Kan numunelerinde glikoliz laktat düzeylerini hızla yükseltebilir.",
+    "Hücreler glikolize katkı sağlar ve doğru bir laktat analizi için çabuk uzaklaştırılmaları önemlidir.6 Heparinize plazma kabul edilebilir, ancak tam kanı buz üzerinde tutup ondan sonra 15 dakika içinde plazmayı hücrelerden ayırarak glikolizi yavaşlatmak için gereken önlemler alınmalıdır."
+   ],
+   "kaynak": {
+    "dosya": "LACT2.0003183700190c501.V12.tr.pdf",
+    "belgeNo": "0003183700190c501V12.0",
+    "versiyon": "V 12.0",
+    "tarih": "2018-11",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Plazmada (ayrılmış) stabilite:7 15-25 °C'de 8 saat",
+     "2-8 °C'de 14 gün",
+     "Plazmada (heparinli) stabilite:8 -20 °C'de 38 gün",
+     "BOS içinde stabilite:9 15-25 °C'de 3 saat",
+     "2-8 °C'de 24 saat",
+     "(-15)-(-25) °C'de 2 ay"
+    ],
+    "hemoliz": [
+     "Plazma: Hemoliz:10 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Plazma: Lipemi (Intralipid):10 L indeksi 1500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Çok bulanık ve gözle görünür derece lipemik numuneler Abs. uyarı işaretlerinin verilmesine neden olabilir."
+    ],
+    "ikter": [
+     "Plazma: İkterus:10 I indeksi konjuge bilirubin için 28 ve konjuge olmayan bilirubin için 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 479 µmol/L veya 28 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Serum: Serum örnekler kullanmayın.",
+     "BOS: Alındığı şekilde kullanılabilir.",
+     "Örneği topladıktan sonra 15 dakika içinde santrifüjleyin.",
+     "Laktat düzeyi, fiziksel egzersizle hızla artar.",
+     "Normal laktat değerlerine dönüş için gereken zaman gönüllünün fiziksel zindeliğine bağlıdır.",
+     "Bu amaçla 30 dakikalık dinlenme genellikle yeterlidir.",
+     "Kan numuneleri, staz durumu olmayan bir toplardamardan alınmalıdır.",
+     "Ancak, minimal hemostaz (30 saniyeden daha kısa) laktat düzeylerini etkilemeyecektir.",
+     "Mümkünse turnike kullanmaktan kaçının.5 3.",
+     "Kan numunelerinde glikoliz laktat düzeylerini hızla yükseltebilir.",
+     "Hücreler glikolize katkı sağlar ve doğru bir laktat analizi için çabuk uzaklaştırılmaları önemlidir.6 Heparinize plazma kabul edilebilir, ancak tam kanı buz üzerinde tutup ondan sonra 15 dakika içinde plazmayı hücrelerden ayırarak glikolizi yavaşlatmak için gereken önlemler alınmalıdır."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "LDHI2-c502",
+   "kisaAd": "LDHI2",
+   "tamAd": "Lactate Dehydrogenase acc. to IFCC ver.2",
+   "cihaz": "c 502",
+   "acn": "8080; 8147 (LDIP2)",
+   "acnDetay": [
+    {
+     "ad": "LDHI2",
+     "acn": "8080",
+     "aciklama": ""
+    },
+    {
+     "ad": "LDIP2",
+     "acn": "8147",
+     "aciklama": "(otomatik numune ön dilüsyonu ile)a)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 hafta",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 15,
+    "yaklasikKonsantrasyon": {
+     "deger": 15,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir.",
+     "Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 900,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Dikkat: Üreticinin talimatlarına göre işleme tabi tutulan primer tüplerdeki plazmada halen hücre kalabilir ve beklenmedik yüksek sonuçlara yol açabilir.",
+    "Bu durumlar için bir seçenek de, otomatik numune ön dilüsyonu (ACN 147/ACN 8147) yapılabilen bir aplikasyondur.",
+    "Alternatif olarak plazmanın primer tüpten sekonder bir numune tüpüne aktarılması önerilir.",
+    "Serum veya plazmayı hemen pıhtı veya hücrelerden ayırın.",
+    "Belirli hastalıklarla (örn. hepatopati, iskelet kası hastalıkları, malign tümörler) bağlantılı olarak, LDH-4 ve LDH-5 izoenzim miktarları artar ve soğutulmuş ve dondurulmuş numunelerde stabil değildir; bu durum, bu tür hastalıkların görüldüğü hastalardan alınan numunelerde hatalı LDH değerine yol açabilir."
+   ],
+   "kaynak": {
+    "dosya": "LDHI2.0003004732122c501.V12.tr.pdf",
+    "belgeNo": "0003004732122c501V12.0",
+    "versiyon": "V 12.0",
+    "tarih": "2019-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:7 15-25 °C'de 7 gün",
+     "Numune 2-8 °C'de 4 gün veya -20 °C'de 6 hafta"
+    ],
+    "hemoliz": [
+     "Hemoliz:8 H indeksi 15 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 9.6 µmol/L veya 15 mg/dL). Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir. Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):8 L indeksi 900 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:8 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Dikkat: Üreticinin talimatlarına göre işleme tabi tutulan primer tüplerdeki plazmada halen hücre kalabilir ve beklenmedik yüksek sonuçlara yol açabilir.",
+     "Bu durumlar için bir seçenek de, otomatik numune ön dilüsyonu (ACN 147/ACN 8147) yapılabilen bir aplikasyondur.",
+     "Alternatif olarak plazmanın primer tüpten sekonder bir numune tüpüne aktarılması önerilir.",
+     "Serum veya plazmayı hemen pıhtı veya hücrelerden ayırın.",
+     "Belirli hastalıklarla (örn. hepatopati, iskelet kası hastalıkları, malign tümörler) bağlantılı olarak, LDH-4 ve LDH-5 izoenzim miktarları artar ve soğutulmuş ve dondurulmuş numunelerde stabil değildir; bu durum, bu tür hastalıkların görüldüğü hastalardan alınan numunelerde hatalı LDH değerine yol açabilir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "LDLC3-c502",
+   "kisaAd": "LDLC3",
+   "tamAd": "LDL-Kolesterol Gen.3",
+   "cihaz": "c 502",
+   "acn": "8552",
+   "acnDetay": [
+    {
+     "ad": "LDLC3",
+     "acn": "8552",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli, K2- ve K3-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "12 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−70 °C",
+     "grup": "diger",
+     "sure": "12 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid",
+    "not": [
+     "HDL-C (≤ 3.03 mmol/L veya ≤ 117 mg/dL), VLDL-C (≤ 3.63 mmol/L veya ≤ 140 mg/dL) veya şilomikronlardan (≤ 22.6 mmol/L veya ≤ 2000 mg/dL trigliseridler) belirgin etkileşim yok."
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Aç karnına ve tok karnına alınan numuneler kullanılabilir.6  Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir.13"
+   ],
+   "kaynak": {
+    "dosya": "LDLC3.0107005717190c501.V4.tr.pdf",
+    "belgeNo": "0107005717190c501V4.0",
+    "versiyon": "V 4.0",
+    "tarih": "2019-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:14,15 2-8 °C'de 7 gün",
+     "-20 °C'de 12 ay",
+     "-70 °C'de 12 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:17 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):17 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. HDL-C (≤ 3.03 mmol/L veya ≤ 117 mg/dL), VLDL-C (≤ 3.63 mmol/L veya ≤ 140 mg/dL) veya şilomikronlardan (≤ 22.6 mmol/L veya ≤ 2000 mg/dL trigliseridler) belirgin etkileşim yok."
+    ],
+    "ikter": [
+     "İkterus:17 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Aç karnına ve tok karnına alınan numuneler kullanılabilir.6  Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+     "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir.13"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "LI-c502",
+   "kisaAd": "LI",
+   "tamAd": "Lithium",
+   "cihaz": "c 502",
+   "acn": "8136",
+   "acnDetay": [
+    {
+     "ad": "LI",
+     "acn": "8136",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "K2-EDTA ve Na-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "1 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 43,
+     "yaklasikKonsantrasyon": {
+      "deger": 43,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 37,
+     "yaklasikKonsantrasyon": {
+      "deger": 37,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Lityum heparinli plazma kullanmayın.",
+    "4 saatten uzun bir süre saklanacağı bekleniliyorsa örnek hücrelerden ayrılmalıdır."
+   ],
+   "kaynak": {
+    "dosya": "LI.0004679598190c501.V11.tr.pdf",
+    "belgeNo": "0004679598190c501V11.0",
+    "versiyon": "V 11.0",
+    "tarih": "2018-11",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:4 15-25 °C'de 1 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 6 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:7 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):7 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:7 I indeksi konjuge bilirubin için 43 ve konjuge olmayan bilirubin için 37 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 735 µmol/L veya 43 mg/dL ve yaklaşık konjuge olmayan bilirubin konsantrasyonu: 633 µmol/L veya 37 mg/dL)."
+    ],
+    "diger": [
+     "Lityum heparinli plazma kullanmayın.",
+     "4 saatten uzun bir süre saklanacağı bekleniliyorsa örnek hücrelerden ayrılmalıdır."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "LIPC-c502",
+   "kisaAd": "LIPC",
+   "tamAd": "Lipase colorimetric assay",
+   "cihaz": "c 502",
+   "acn": "8789 (LIP); 8786 (S-LIP)",
+   "acnDetay": [
+    {
+     "ad": "LIP",
+     "acn": "8789",
+     "aciklama": ""
+    },
+    {
+     "ad": "S-LIP",
+     "acn": "8786",
+     "aciklama": "(STAT, reaksiyon süresi: 5)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "1 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "1 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "2 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [],
+   "kaynak": {
+    "dosya": "LIPC.0003029590322c501.V2.tr 12.03.2021.pdf",
+    "belgeNo": "0003029590322c501V2.0",
+    "versiyon": "V 2.0",
+    "tarih": "2019-03",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda stabilite:12 20-25 °C'de 7 gün",
+     "4-8 °C'de 7 gün",
+     "-20 °C'de 1 yıl",
+     "Plazmada stabilite: 15-25 °C'de 1 hafta",
+     "2-8 °C'de 1 hafta",
+     "(-15)-(-25) °C'de 2 ay"
+    ],
+    "hemoliz": [
+     "Hemoliz:13 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 620 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):13 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:13 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": []
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "MG2-c502",
+   "kisaAd": "MG2",
+   "tamAd": "Magnesium Gen.2",
+   "cihaz": "c 502",
+   "acn": "8701 (MG-2); 8704 (MGU-2); 8688 (SMG2); 8689 (SMG2U)",
+   "acnDetay": [
+    {
+     "ad": "MG-2",
+     "acn": "8701",
+     "aciklama": "(serum ve plazma)"
+    },
+    {
+     "ad": "MGU-2",
+     "acn": "8704",
+     "aciklama": "(idrar)"
+    },
+    {
+     "ad": "SMG2",
+     "acn": "8688",
+     "aciklama": "(STAT, serum ve plazma, reaksiyon süresi: 4)"
+    },
+    {
+     "ad": "SMG2U",
+     "acn": "8689",
+     "aciklama": "(STAT, idrar, reaksiyon süresi: 4)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 800,
+    "yaklasikKonsantrasyon": {
+     "deger": 800,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Hemoliz, parçalanmış eritrositlerdeki analit içeriğine bağlı olarak sonuçları yükselir."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "EDTA, florür ve oksalat gibi şelatlayıcı antikoagülanlardan kaçınılmalıdır.",
+    "İdrar numuneleri magnezyum amonyum fosfatın çökelmesini önlemek için konsantre HCl kullanılarak pH 1'e asitleştirilmelidir.",
+    "İdrar numunelerini metal içermeyen kapta alın.3 İdrar numuneleri 0.9 % NaCl ile cihaz tarafından otomatik olarak önceden seyreltilir."
+   ],
+   "kaynak": {
+    "dosya": "MG2.0006481647190c501.V8.tr.pdf",
+    "belgeNo": "0006481647190c501V8.0",
+    "versiyon": "V 8.0",
+    "tarih": "2019-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3, 4"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda/plazmada stabilite:6 15-25 °C'de 7 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 1 yıl",
+     "İdrarda stabilite:6 15-25 °C'de 3 gün",
+     "2-8 °C'de 3 gün",
+     "(-15)-(-25) °C'de 1 yıl"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:7 H indeksi 800 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 496 µmol/L (800 mg/dL)). Hemoliz, parçalanmış eritrositlerdeki analit içeriğine bağlı olarak sonuçları yükselir."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):7 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:7 Konjuge bilirubin ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 60 mg/dL veya 1026 µmol/L)."
+    ],
+    "diger": [
+     "EDTA, florür ve oksalat gibi şelatlayıcı antikoagülanlardan kaçınılmalıdır.",
+     "İdrar numuneleri magnezyum amonyum fosfatın çökelmesini önlemek için konsantre HCl kullanılarak pH 1'e asitleştirilmelidir.",
+     "İdrar numunelerini metal içermeyen kapta alın.3 İdrar numuneleri 0.9 % NaCl ile cihaz tarafından otomatik olarak önceden seyreltilir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "NH3L-c502",
+   "kisaAd": "NH3L",
+   "tamAd": "Ammonia",
+   "cihaz": "c 502",
+   "acn": "8478",
+   "acnDetay": [
+    {
+     "ad": "NH3L",
+     "acn": "8478",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "−38 °C",
+     "grup": "diger",
+     "sure": "3 hafta",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 200,
+    "yaklasikKonsantrasyon": {
+     "deger": 200,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Eritrositlerdeki analit düzeyi normal plazmada bulunandan yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir.",
+     "Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 50,
+    "madde": "doğal lipemi"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 10,
+     "yaklasikKonsantrasyon": {
+      "deger": 10,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 30,
+     "yaklasikKonsantrasyon": {
+      "deger": 30,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Başka antikoagülanlarla hazırlanan plazmayı kullanmayın.",
+    "Pıhtılaşma sırasında amonyak oluşabileceğinden serum kullanmayın.",
+    "Aç hastanın staz durumu olmayan bir toplardamarından kan alın.",
+    "Numune alma öncesinde sigara içmekten kaçınılmalıdır.",
+    "Tüpler tamamen doldurulmalı ve her zaman sıkı bir şekilde kapalı saklanmalıdır.",
+    "Hemen buza koyun ve tercihen 4 °C'de santrifüjleyin.",
+    "Analizi ven ponksiyonunun 20-30 dakikası içinde gerçekleştirin veya ayrılmış plazmayı hemen dondurun.",
+    "Azot içeren plazma bileşenlerinin yıkımı nedeniyle amonyak konsantrasyonları in vitro olarak artabilir. -38 °C'den yüksek sıcaklıkta saklandığında amonyak oluşmasının bilinen bir kaynağı γ-glutamiltransferaz aktivitesindeki glutaminin bozunmasına yol açan artıştır.3 Numunelerin laboratuvarda veya hastanın odasında sigara dumanı veya gidiş gelişlerden kaynaklanan amonyakla, cam eşyalar veya suyla kontaminasyonundan kaçının."
+   ],
+   "kaynak": {
+    "dosya": "NH3L.0020766682322c501.V10.tr.pdf",
+    "belgeNo": "0020766682322c501V10.0",
+    "versiyon": "V 10.0",
+    "tarih": "2016-06",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Plazmada stabilite: -38 °C'de 3 hafta3"
+    ],
+    "hemoliz": [
+     "Hemoliz:4 H indeksi 200 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 124.2 µmol/L veya 200 mg/dL). Eritrositlerdeki analit düzeyi normal plazmada bulunandan yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir. Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ],
+    "lipemi": [
+     "Lipemi (doğal):4 L indeksi 50 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliseridlerin konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:4 I indeksi konjuge bilirubin için 10 ve konjuge olmayan bilirubin için 30 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 171 µmol/L veya 10 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 513 µmol/L veya 30 mg/dL)."
+    ],
+    "diger": [
+     "Başka antikoagülanlarla hazırlanan plazmayı kullanmayın.",
+     "Pıhtılaşma sırasında amonyak oluşabileceğinden serum kullanmayın.",
+     "Aç hastanın staz durumu olmayan bir toplardamarından kan alın.",
+     "Numune alma öncesinde sigara içmekten kaçınılmalıdır.",
+     "Tüpler tamamen doldurulmalı ve her zaman sıkı bir şekilde kapalı saklanmalıdır.",
+     "Hemen buza koyun ve tercihen 4 °C'de santrifüjleyin.",
+     "Analizi ven ponksiyonunun 20-30 dakikası içinde gerçekleştirin veya ayrılmış plazmayı hemen dondurun.",
+     "Azot içeren plazma bileşenlerinin yıkımı nedeniyle amonyak konsantrasyonları in vitro olarak artabilir. -38 °C'den yüksek sıcaklıkta saklandığında amonyak oluşmasının bilinen bir kaynağı γ-glutamiltransferaz aktivitesindeki glutaminin bozunmasına yol açan artıştır.3 Numunelerin laboratuvarda veya hastanın odasında sigara dumanı veya gidiş gelişlerden kaynaklanan amonyakla, cam eşyalar veya suyla kontaminasyonundan kaçının."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "PHOS2-c502",
+   "kisaAd": "PHOS2",
+   "tamAd": "Phosphate (Inorganic) ver.2",
+   "cihaz": "c 502",
+   "acn": "8714; 8675 (SPHO2); 8716 (PHO2U); 8656 (SPH2U)",
+   "acnDetay": [
+    {
+     "ad": "PHOS2",
+     "acn": "8714",
+     "aciklama": "(serum/plazma)"
+    },
+    {
+     "ad": "SPHO2",
+     "acn": "8675",
+     "aciklama": "(STAT, reaksiyon süresi: 7: serum/plazma)"
+    },
+    {
+     "ad": "PHO2U",
+     "acn": "8716",
+     "aciklama": "(idrar)"
+    },
+    {
+     "ad": "SPH2U",
+     "acn": "8656",
+     "aciklama": "(STAT, reaksiyon süresi: 7: idrar)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "24 saat",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "6 ay",
+     "kosul": "(asitleştirildiğinde)"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 300,
+    "yaklasikKonsantrasyon": {
+     "deger": 300,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1250,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 40,
+     "yaklasikKonsantrasyon": {
+      "deger": 40,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 60,
+     "yaklasikKonsantrasyon": {
+      "deger": 60,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Deterjan içermeyen kaplarda toplayın.",
+    "Toplama işleminden sonra hidroklorik asit ile asitleştirin (pH < 3).6,7",
+    "24 saatlik idrar: Toplama sırasında soğutulmuş durumda saklayın."
+   ],
+   "kaynak": {
+    "dosya": "PHOS2.0003183793122c501.V9.tr.pdf",
+    "belgeNo": "0003183793122c501V9.0",
+    "versiyon": "V 9.0",
+    "tarih": "2019-07",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda/plazmada stabilite:8 15-25 °C'de 24 saat",
+     "2-8 °C'de 4 gün",
+     "(-15)-(-25) °C'de 1 yıl",
+     "İdrarda stabilite:6,7 2-8 °C'de 6 ay (asitleştirildiğinde)"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:9 H indeksi 300 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 186 µmol/L veya 300 mg/dL)."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):9 L indeksi 1250 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:9 I indeksi konjuge bilirubin için 40 ve konjuge olmayan bilirubin için 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 684 µmol/L veya 40 mg/dL ve yaklaşık konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Deterjan içermeyen kaplarda toplayın.",
+     "Toplama işleminden sonra hidroklorik asit ile asitleştirin (pH < 3).6,7",
+     "24 saatlik idrar: Toplama sırasında soğutulmuş durumda saklayın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "RF-II-c502",
+   "kisaAd": "RF-II",
+   "tamAd": "Rheumatoid Factors II",
+   "cihaz": "c 502",
+   "acn": "8017",
+   "acnDetay": [
+    {
+     "ad": "RF-II",
+     "acn": "8017",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "1 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "8 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "(sadece bir kez dondurun)"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 300,
+    "yaklasikKonsantrasyon": {
+     "deger": 300,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 40,
+     "yaklasikKonsantrasyon": {
+      "deger": 40,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 60,
+     "yaklasikKonsantrasyon": {
+      "deger": 60,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [],
+   "kaynak": {
+    "dosya": "RF-II.0020764574322c501.V9.tr.pdf",
+    "belgeNo": "0020764574322c501V9.0",
+    "versiyon": "V 9.0",
+    "tarih": "2020-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 1; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:13 20-25 °C'de 1 gün",
+     "4-8 °C'de 8 gün",
+     "-20 °C'de 3 ay (sadece bir kez dondurun)"
+    ],
+    "hemoliz": [
+     "Hemoliz:15 H indeksi 300 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 186 µmol/L veya 300 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):15 L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:15 I indeksi konjuge bilirubin için 40 ve konjuge olmayan bilirubin için 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 624 µmol/L veya 40 mg/dL ve yaklaşık konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": []
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "TP2-c502",
+   "kisaAd": "TP2",
+   "tamAd": "Total protein Gen.2",
+   "cihaz": "c 502",
+   "acn": "8678; 8679 (S-TP2)",
+   "acnDetay": [
+    {
+     "ad": "TP2",
+     "acn": "8678",
+     "aciklama": ""
+    },
+    {
+     "ad": "S-TP2",
+     "acn": "8679",
+     "aciklama": "(STAT, reaksiyon süresi: 5)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "6 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "4 hafta",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "yaklasikKonsantrasyon": {
+     "deger": 500,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 2000,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 20,
+    "yaklasikKonsantrasyon": {
+     "deger": 20,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Numune ayakta değil de yatar pozisyonda olan hastadan alındığında, total protein konsantrasyonu 4 ila 8 g/L daha düşüktür.4"
+   ],
+   "kaynak": {
+    "dosya": "TP2.0003183734190c501.V13.tr.pdf",
+    "belgeNo": "0003183734190c501V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2018-10",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:3 20-25 °C'de 6 gün",
+     "4-8 °C'de 4 hafta",
+     "-20 °C'de 1 yıl"
+    ],
+    "hemoliz": [
+     "Hemoliz5: H indeksi 500 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 311 µmol/L veya 500 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid)5: L indeksi 2000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:5 Konjuge ve konjuge olmayan bilirubin için I indeksi 20 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 342 µmol/L veya 20 mg/dL)."
+    ],
+    "diger": [
+     "Numune ayakta değil de yatar pozisyonda olan hastadan alındığında, total protein konsantrasyonu 4 ila 8 g/L daha düşüktür.4"
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "TPUC3-c502",
+   "kisaAd": "TPUC3",
+   "tamAd": "Total Protein Urine/CSF Gen.3",
+   "cihaz": "c 502",
+   "acn": "8708 (TPU3); 8402 (TPC3)",
+   "acnDetay": [
+    {
+     "ad": "TPU3",
+     "acn": "8708",
+     "aciklama": ""
+    },
+    {
+     "ad": "TPC3",
+     "acn": "8402",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "İdrar",
+    "BOS"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "1 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "BOS",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "1 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "BOS",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "6 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "BOS",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "> 1 yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "metin",
+    "not": [
+     "Hemoglobin etkileşime neden olur.9",
+     "BOS: Hemoliz: Hemoglobin etkileşime neden olur.9"
+    ],
+    "kapsam": "İdrar"
+   },
+   "lipemi": {
+    "durum": "belirtilmemis"
+   },
+   "ikter": {
+    "durum": "limit",
+    "konsantrasyonLimit": {
+     "deger": 20,
+     "birim": "mg/dL",
+     "madde": "Konjuge bilirubin"
+    },
+    "kapsam": "İdrar"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Rasgele veya 24 saatlik idrar örneklerini kullanın.",
+    "Koruyucu madde kullanmayın.",
+    "Toplama sırasında örnekleri soğutucuda saklayın.",
+    "Özel katkı maddesi gerekli değildir.",
+    "BOS örneği içinde kan olması protein değerini geçersiz kılar.1 İdrar/BOS proteini için numuneler floresein verilmeden veya verildikten en az 24 saat sonra alınmalıdır.6 Not: Protein konsantrasyonu 7000 mg/L'nin üzerinde olan idrar, BOS ve kontrol numuneleri TPUC3 ile ölçülmemelidir; cihaz borularında tıkanmaya yol açabilir.",
+    "Santrifüjlenmemiş numuneler yüksek sonuçlar verebilir."
+   ],
+   "kaynak": {
+    "dosya": "TPUC3.0103333825190c501.V13.tr.pdf",
+    "belgeNo": "0103333825190c501V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2018-12",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:7",
+     "İdrar: 15-25 °C'de 1 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 1 ay",
+     "BOS: 15-25 °C'de 1 gün",
+     "2-8 °C'de 6 gün",
+     "(-15)-(-25) °C'de > 1 yıl"
+    ],
+    "hemoliz": [
+     "İdrar: Hemoliz: Hemoglobin etkileşime neden olur.9",
+     "BOS: Hemoliz: Hemoglobin etkileşime neden olur.9"
+    ],
+    "lipemi": [],
+    "ikter": [
+     "İdrar: İkterus: 342 µmol/L veya 20 mg/dL konjuge bilirubin konsantrasyonuna kadar belirgin etkileşim yok."
+    ],
+    "diger": [
+     "Rasgele veya 24 saatlik idrar örneklerini kullanın.",
+     "Koruyucu madde kullanmayın.",
+     "Toplama sırasında örnekleri soğutucuda saklayın.",
+     "Özel katkı maddesi gerekli değildir.",
+     "BOS örneği içinde kan olması protein değerini geçersiz kılar.1 İdrar/BOS proteini için numuneler floresein verilmeden veya verildikten en az 24 saat sonra alınmalıdır.6 Not: Protein konsantrasyonu 7000 mg/L'nin üzerinde olan idrar, BOS ve kontrol numuneleri TPUC3 ile ölçülmemelidir; cihaz borularında tıkanmaya yol açabilir.",
+     "Santrifüjlenmemiş numuneler yüksek sonuçlar verebilir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "TRIGL-c502",
+   "kisaAd": "TRIGL",
+   "tamAd": "Triglycerides",
+   "cihaz": "c 502",
+   "acn": "8781",
+   "acnDetay": [
+    {
+     "ad": "TRIGL",
+     "acn": "8781",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "4 °C",
+     "grup": "diger",
+     "sure": "10 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum",
+     "sicaklik": "−70 °C",
+     "grup": "diger",
+     "sure": "birkaç yıl",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "4 °C",
+     "grup": "diger",
+     "sure": "15 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Plazma",
+     "sicaklik": "−70 °C",
+     "grup": "diger",
+     "sure": "birkaç yıl",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 700,
+    "yaklasikKonsantrasyon": {
+     "deger": 700,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    }
+   },
+   "lipemi": {
+    "durum": "metin",
+    "not": [
+     "L indeksi numunede bulanıklık ile korelasyon gösterir fakat trigliserid değerleriyle göstermez. Fazlasıyla lipemik numuneler (3000 mg/dL'den yüksek trigliserid) normal sonuçlar verebilir.12"
+    ]
+   },
+   "ikter": {
+    "durum": "limit",
+    "konjuge": {
+     "indexLimit": 10,
+     "yaklasikKonsantrasyon": {
+      "deger": 10,
+      "birim": "mg/dL",
+      "madde": "konjuge bilirubin"
+     }
+    },
+    "ankonjuge": {
+     "indexLimit": 35,
+     "yaklasikKonsantrasyon": {
+      "deger": 35,
+      "birim": "mg/dL",
+      "madde": "ankonjuge bilirubin"
+     }
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Olası numune etkileşimler hakkında ayrıntılı bilgi için sınırlamalar ve etkileşimler bölümüne bakın."
+   ],
+   "kaynak": {
+    "dosya": "TRIGL.0020767107322c501.V12.tr.pdf",
+    "belgeNo": "0020767107322c501V12.0",
+    "versiyon": "V 12.0",
+    "tarih": "2017-11",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda stabilite: 20-25 °C'de 2 gün7",
+     "4 °C'de 10 gün8",
+     "-20 °C'de 3 ay9",
+     "-70 °C'de birkaç yıl9",
+     "Plazmada stabilite: 20-25 °C'de 2 gün7",
+     "4 °C'de 15 gün10",
+     "-20 °C'de 3 ay9",
+     "-70 °C'de birkaç yıl9"
+    ],
+    "hemoliz": [
+     "Hemoliz:11 H indeksi 700 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 434 µmol/L veya 700 mg/dL)."
+    ],
+    "lipemi": [
+     "Lipemi:11 L indeksi numunede bulanıklık ile korelasyon gösterir fakat trigliserid değerleriyle göstermez. Fazlasıyla lipemik numuneler (3000 mg/dL'den yüksek trigliserid) normal sonuçlar verebilir.12"
+    ],
+    "ikter": [
+     "İkterus:11 I indeksi konjuge bilirubin için 10 ve konjuge olmayan bilirubin için 35 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 171 µmol/L veya 10 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 599 µmol/L veya 35 mg/dL)."
+    ],
+    "diger": [
+     "Olası numune etkileşimler hakkında ayrıntılı bilgi için sınırlamalar ve etkileşimler bölümüne bakın."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "UA2-c502",
+   "kisaAd": "UA2",
+   "tamAd": "Uric Acid ver.2",
+   "cihaz": "c 502",
+   "acn": "8700; 8702 (UA2-U)",
+   "acnDetay": [
+    {
+     "ad": "UA2",
+     "acn": "8700",
+     "aciklama": "(serum/plazma)"
+    },
+    {
+     "ad": "UA2-U",
+     "acn": "8702",
+     "aciklama": "(idrar)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "3 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "6 ay",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar (NaOH eklenmesi üzerine)",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "4 gün",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1500,
+    "madde": "Intralipid",
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 40,
+    "yaklasikKonsantrasyon": {
+     "deger": 40,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "İdrar: İdrarda ürik asidi en kısa zamanda test edin. Buzdolabına koymayın.",
+    "EDTA'lı plazma değerleri serum değerlerinden yaklaşık % 7 düşüktür.",
+    "İdrar numunelerinde ürat çökelmesini önlemek için, idrarı alkalin (pH > 8.0) tutmak amacıyla sodyum hidroksit ekleyin.",
+    "Belirtilen ürik asit stabilitesini elde etmek için numune almadan önce NaOH ekleyin.",
+    "İdrar numuneleri 1 + 10 oranında distile/deiyonize su veya % 0.9'luk NaCl ile seyreltilir.",
+    "Sonuçlar hesaplanırken bu dilüsyon göz önünde bulundurulur."
+   ],
+   "kaynak": {
+    "dosya": "UA2.0003183807190c501.V14.tr.pdf",
+    "belgeNo": "0003183807190c501V14.0",
+    "versiyon": "V 14.0",
+    "tarih": "2019-12",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda/plazmada stabilite:15 4-8 °C'de 7 gün",
+     "20-25 °C'de 3 gün",
+     "-20 °C'de 6 ay",
+     "İdrarda stabilite15 (NaOH eklenmesi 20-25 °C'de 4 gün"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:17 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):17 L indeksi 1500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:17 Konjuge ve konjuge olmayan bilirubin için I indeksi 40 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 684 µmol/L veya 40 mg/dL)."
+    ],
+    "diger": [
+     "İdrar: İdrarda ürik asidi en kısa zamanda test edin. Buzdolabına koymayın.",
+     "EDTA'lı plazma değerleri serum değerlerinden yaklaşık % 7 düşüktür.",
+     "İdrar numunelerinde ürat çökelmesini önlemek için, idrarı alkalin (pH > 8.0) tutmak amacıyla sodyum hidroksit ekleyin.",
+     "Belirtilen ürik asit stabilitesini elde etmek için numune almadan önce NaOH ekleyin.",
+     "İdrar numuneleri 1 + 10 oranında distile/deiyonize su veya % 0.9'luk NaCl ile seyreltilir.",
+     "Sonuçlar hesaplanırken bu dilüsyon göz önünde bulundurulur."
+    ]
+   },
+   "dogrulandi": false,
+   "elleDuzenleme": "İdrar stabilitesi başlığı ('NaOH eklenmesi üzerine') iki satıra bölünmüş; satırlar elle eşleştirildi."
+  },
+  {
+   "id": "UIBC-c502",
+   "kisaAd": "UIBC",
+   "tamAd": "Unsaturated Iron-Binding Capacity",
+   "cihaz": "c 502",
+   "acn": "8779 (UIBCI)",
+   "acnDetay": [
+    {
+     "ad": "UIBCI",
+     "acn": "8779",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparinli plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "4 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 40,
+    "yaklasikKonsantrasyon": {
+     "deger": 40,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "not": [
+     "Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir.",
+     "Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ]
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 300,
+    "madde": "Intralipid"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    }
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Li-heparinli plazma değerleri serum değerlerinden yaklaşık % 6 düşüktür.",
+    "Demirin transferrine bağlanması anyonlardan, özellikle de bikarbonattan çok etkilenir.6 Numunelerde UIBC geri kazanımının zamanla kaymasından kaçınmak için, laboratuvarda ortamdaki CO2 konsantrasyonu olabildiğince sabit tutulmalıdır.",
+    "Gün içindeki varyasyonlar nedeniyle düşük sonuçlardan kaçınmak için örnekler sabah toplanmalıdır.1 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+   ],
+   "kaynak": {
+    "dosya": "UIBC.0104536355190c501.V15.tr.pdf",
+    "belgeNo": "0104536355190c501V15.0",
+    "versiyon": "V 15.0",
+    "tarih": "2020-02",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 2"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:7,8 15-25 °C'de 4 gün",
+     "2-8 °C'de 7 gün"
+    ],
+    "hemoliz": [
+     "Hemoliz:9 H indeksi 40 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 24.8 µmol/L veya 40 mg/dL). Eritrositlerdeki analit düzeyi normal serumlardakinden yüksek olduğundan, eritrositlerle kontaminasyon sonuçları yükseltecektir. Etkileşim düzeyi parçalanmış eritrositlerdeki analit içeriğine bağlı olarak değişebilir."
+    ],
+    "lipemi": [
+     "Lipemi (Intralipid):9 L indeksi 300 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "İkterus:9 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L veya 60 mg/dL)."
+    ],
+    "diger": [
+     "Li-heparinli plazma değerleri serum değerlerinden yaklaşık % 6 düşüktür.",
+     "Demirin transferrine bağlanması anyonlardan, özellikle de bikarbonattan çok etkilenir.6 Numunelerde UIBC geri kazanımının zamanla kaymasından kaçınmak için, laboratuvarda ortamdaki CO2 konsantrasyonu olabildiğince sabit tutulmalıdır.",
+     "Gün içindeki varyasyonlar nedeniyle düşük sonuçlardan kaçınmak için örnekler sabah toplanmalıdır.1 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "UREAL-c502",
+   "kisaAd": "UREAL",
+   "tamAd": "Urea/BUN",
+   "cihaz": "c 502",
+   "acn": "8418; 8421 (U-BUN); 8417 (URELU); 8428 (UBUNU); 8419 (SUREA); 8427 (SUBUN); 8420 (SUREU); 8429 (SBUNU)",
+   "acnDetay": [
+    {
+     "ad": "UREAL",
+     "acn": "8418",
+     "aciklama": "(serum/plazma)"
+    },
+    {
+     "ad": "U-BUN",
+     "acn": "8421",
+     "aciklama": "(serum/plazma)"
+    },
+    {
+     "ad": "URELU",
+     "acn": "8417",
+     "aciklama": "(idrar)"
+    },
+    {
+     "ad": "UBUNU",
+     "acn": "8428",
+     "aciklama": "(idrar)"
+    },
+    {
+     "ad": "SUREA",
+     "acn": "8419",
+     "aciklama": "(STAT, reaksiyon süresi: 4, serum/plazma)"
+    },
+    {
+     "ad": "SUBUN",
+     "acn": "8427",
+     "aciklama": "(STAT, reaksiyon süresi: 4, serum/plazma)"
+    },
+    {
+     "ad": "SUREU",
+     "acn": "8420",
+     "aciklama": "(STAT, reaksiyon süresi: 4, idrar)"
+    },
+    {
+     "ad": "SBUNU",
+     "acn": "8429",
+     "aciklama": "(STAT, reaksiyon süresi: 4, idrar)"
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Li-heparin ve K2-EDTA'lı plazma",
+    "İdrar"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "Serum/plazma",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 yıl",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "15–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "2–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": ""
+    },
+    {
+     "numuneTipi": "İdrar",
+     "sicaklik": "(−15)–(−25) °C",
+     "grup": "dondurucu",
+     "sure": "1 ay",
+     "kosul": ""
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "yaklasikKonsantrasyon": {
+     "deger": 1000,
+     "birim": "mg/dL",
+     "madde": "hemoglobin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 1000,
+    "madde": "Intralipid",
+    "not": [
+     "Amonyum iyonları hatalı olarak yükselmiş sonuçlara neden olabilir."
+    ],
+    "kapsam": "Serum/plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 60,
+    "yaklasikKonsantrasyon": {
+     "deger": 60,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Amonyum heparin kullanmayın.",
+    "Örnek içinde bakteriyel çoğalma ve yüksek atmosferik amonyak konsantrasyonlarının yanı sıra amonyum iyonları ile kontaminasyon da hatalı olarak yükselmiş sonuçlara neden olabilir."
+   ],
+   "kaynak": {
+    "dosya": "UREAL.0104460715190c501.V13.tr.pdf",
+    "belgeNo": "0104460715190c501V13.0",
+    "versiyon": "V 13.0",
+    "tarih": "2020-01",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Serumda/plazmada stabilite:6 15-25 °C'de 7 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 1 yıl",
+     "İdrarda stabilite:6 15-25 °C'de 2 gün",
+     "2-8 °C'de 7 gün",
+     "(-15)-(-25) °C'de 1 ay"
+    ],
+    "hemoliz": [
+     "Serum/plazma: Hemoliz:7 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L (1000 mg/dL))."
+    ],
+    "lipemi": [
+     "Serum/plazma: Lipemi (Intralipid):7 L indeksi 1000 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır. Amonyum iyonları hatalı olarak yükselmiş sonuçlara neden olabilir."
+    ],
+    "ikter": [
+     "Serum/plazma: İkterus:7 Konjuge ve konjuge olmayan bilirubin için I indeksi 60 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 1026 µmol/L (60 mg/dL))."
+    ],
+    "diger": [
+     "Amonyum heparin kullanmayın.",
+     "Örnek içinde bakteriyel çoğalma ve yüksek atmosferik amonyak konsantrasyonlarının yanı sıra amonyum iyonları ile kontaminasyon da hatalı olarak yükselmiş sonuçlara neden olabilir."
+    ]
+   },
+   "dogrulandi": false
+  },
+  {
+   "id": "VALP2-c502",
+   "kisaAd": "VALP2",
+   "tamAd": "Valproic Acid",
+   "cihaz": "c 502",
+   "acn": "8207",
+   "acnDetay": [
+    {
+     "ad": "VALP2",
+     "acn": "8207",
+     "aciklama": ""
+    }
+   ],
+   "numuneTipleri": [
+    "Serum",
+    "Sodyum veya lityum heparinli, K2 veya K3 EDTA'lı plazma"
+   ],
+   "stabilite": [
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "20–25 °C",
+     "grup": "oda",
+     "sure": "2 gün",
+     "kosul": "kapalı olarak"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "4–8 °C",
+     "grup": "buzdolabi",
+     "sure": "7 gün",
+     "kosul": "kapalı olarak"
+    },
+    {
+     "numuneTipi": "Serum ve plazma",
+     "sicaklik": "−20 °C",
+     "grup": "dondurucu",
+     "sure": "3 ay",
+     "kosul": "kapalı olarak"
+    }
+   ],
+   "hemolizYasak": false,
+   "hemoliz": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "kapsam": "Serum/Plazma"
+   },
+   "lipemi": {
+    "durum": "limit",
+    "indexLimit": 500,
+    "madde": "Intralipid",
+    "kapsam": "Serum/Plazma"
+   },
+   "ikter": {
+    "durum": "limit",
+    "indexLimit": 30,
+    "yaklasikKonsantrasyon": {
+     "deger": 30,
+     "birim": "mg/dL",
+     "madde": "konjuge ve ankonjuge bilirubin"
+    },
+    "kapsam": "Serum/Plazma"
+   },
+   "biotin": null,
+   "digerNotlar": [
+    "Serum: Standart numune alma tüplerini kullanarak serum alın.",
+    "Örneklerde köpüklenmeye yol açmayın.",
+    "Örnekler tekrar tekrar dondurulup çözdürülmemelidir.",
+    "Test etmeden önce buzu çözdürülen örnekleri birkaç kez aşağı yukarı çevirin.",
+    "Valproik asit analizi için örnekler dozdan hemen önce, tercihen aç karnına alınmalıdır.",
+    "Diğer antiepileptik ajanların varlığında veya kesilmesi sırasında valproik asit uygulanırken daha sık izleme gerekli olabilir.2"
+   ],
+   "kaynak": {
+    "dosya": "VALP2.0004491041190c501.V11.tr.pdf",
+    "belgeNo": "0004491041190c501V11.0",
+    "versiyon": "V 11.0",
+    "tarih": "2018-04",
+    "dil": "Türkçe",
+    "sayfa": "stabilite s. 2; HIL s. 3"
+   },
+   "orijinalMetin": {
+    "stabilite": [
+     "Stabilite:23 20-25 °C'de kapalı olarak 2 gün",
+     "4-8 °C'de kapalı olarak 7 gün",
+     "-20 °C'de kapalı olarak 3 ay"
+    ],
+    "hemoliz": [
+     "Serum/Plazma: Hemoliz:26 H indeksi 500 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 500 mg/dL veya 310 µmol/L)."
+    ],
+    "lipemi": [
+     "Serum/Plazma: Lipemi (Intralipid):26 L indeksi 500 olana kadar belirgin etkileşim yok. L indeksi (bulanıklığa karşılık gelir) ile trigliserid konsantrasyonu arasında zayıf bir korelasyon vardır."
+    ],
+    "ikter": [
+     "Serum/Plazma: İkterus:26 Konjuge bilirubin ve konjuge olmayan bilirubin için I indeksi 30 olana kadar belirgin etkileşim yok (yaklaşık konjuge ve konjuge olmayan bilirubin konsantrasyonu: 30 mg/dL veya 513 µmol/L)."
+    ],
+    "diger": [
+     "Serum: Standart numune alma tüplerini kullanarak serum alın.",
+     "Örneklerde köpüklenmeye yol açmayın.",
+     "Örnekler tekrar tekrar dondurulup çözdürülmemelidir.",
+     "Test etmeden önce buzu çözdürülen örnekleri birkaç kez aşağı yukarı çevirin.",
+     "Valproik asit analizi için örnekler dozdan hemen önce, tercihen aç karnına alınmalıdır.",
+     "Diğer antiepileptik ajanların varlığında veya kesilmesi sırasında valproik asit uygulanırken daha sık izleme gerekli olabilir.2"
+    ]
+   },
+   "dogrulandi": false
+  }
+ ]
 }
