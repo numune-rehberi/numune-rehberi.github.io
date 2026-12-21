@@ -60,18 +60,16 @@
         <div class="arama-kutu" role="search">
           <span class="arama-ikon" aria-hidden="true"></span>
           <label for="arama" class="gizli">Test ara</label>
-          <input id="arama" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                 placeholder="Test ara: ALT, potasyum, TSH, ferritin, ACN…" autofocus>
+          <input id="arama" class="arama-girdi" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Başka bir test ara…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ust-oneriler">
           <button type="button" id="arama-temizle" class="temizle" aria-label="Aramayı temizle" hidden></button>
           <kbd class="kisayol" title="Aramaya odaklanmak için / tuşuna basın">/</kbd>
+          <ul class="oneriler" id="ust-oneriler" role="listbox" aria-label="Arama sonuçları" hidden></ul>
         </div>
       </div>
     </div>
   </header>
 
-  <div id="ornek-bant" class="ornek-bant" hidden>
-    <div class="bant-ic"><span class="bant-ikon" aria-hidden="true"></span><span><b>ÖRNEK VERİ</b> · Bu sürümdeki tüm test adları ve değerler uydurmadır. Numune kararı için kullanmayın.</span></div>
-  </div>
   <div id="cevrimdisi-bant" class="cevrimdisi-bant" hidden>
     <div class="bant-ic"><span class="bant-ikon" aria-hidden="true"></span><span>İnternet bağlantısı yok. Önbellekteki veri gösteriliyor.</span></div>
   </div>

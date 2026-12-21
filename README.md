@@ -22,14 +22,14 @@ Roche **cobas c 502** (klinik kimya) ve **cobas e 801** (immünoassay) testleri 
 
 ## Site ne işe yarar?
 
-- **Arama:** Sayfa açılınca imleç arama kutusundadır (bilgisayarda `/` tuşu da aramaya götürür). Kısa ad (ALTL), tam ad, yaygın kısaltma (ALT, SGPT), Türkçe ad (potasyum, demir, D vitamini) ya da ACN kodu yazılabilir. Küçük yazım hatalarını tolere eder.
-- **Grup filtresi:** Test grubu atanmışsa (Klinik kimya, Hormon…) tablonun üstünde grup seçimi çıkar. Cihaz ayrımı yapılmaz; testler adıyla bulunur.
-- **Test tablosu:** Ana sayfada tüm testler; başlıklara tıklayarak sıralanır. Yıldızlanan testler en üstte "Favoriler" altında durur (yalnızca o tarayıcıda saklanır).
+- **Ana sayfa ve arama:** Ana sayfa yalnızca bir arama ekranıdır; imleç arama kutusundadır (bilgisayarda `/` tuşu da aramaya götürür). Kısa ad (ALTL), tam ad, yaygın kısaltma (ALT, SGPT) ya da Türkçe ad (demir, D vitamini) yazılır; sonuçlar kutunun altında açılır, ok tuşları ve Enter ile seçilebilir. Harf hatası toleransı yalnızca yakın eşleşmelerde devreye girer. Kutunun altında favoriler (yoksa sık bakılan testler) ve son bakılan 5 test durur; bunlar yalnızca o tarayıcıda saklanır.
+- **Cihaz bilgisi:** Arayüzde cihaz ve test kodu gösterilmez; testler adıyla bulunur. Method sheet'in hangi cihazlar için yazıldığı yalnızca test sayfasının Kaynak kutusunda küçük yazıyla durur.
+- **Sayı biçimi:** Sitede ondalık ayırıcı virgüldür (1,5 g/dL), binlik ayırıcı kullanılmaz (1500 mg/dL). "Orijinal metni göster" altındaki PDF metnine dokunulmaz.
 - **Test sayfası:** Stabilite tablosu (numune tipi × sıcaklık), hemoliz/lipemi/ikter limitleri, e 801 testlerinde biotin, diğer numune notları, labın kendi notları, kaynak (method sheet sürümü, tarihi, sayfası) ve "Orijinal metni göster" ile PDF'teki cümlelerin aynısı.
-- **Kırmızı bant:** Method sheet hemolizli numuneyi kesin olarak kabul etmiyorsa test sayfasında büyük kırmızı uyarı çıkar.
+- **Hemoliz uyarıları:** Method sheet hemolizli numuneyi tamamen reddediyorsa (Folate III) test sayfasında kırmızı "Hemolizli numune kullanılmaz" uyarısı çıkar. Bir Hb limiti verip ayrıca gözle görülür hemolizi olan numunenin analiz edilmemesini istiyorsa (IgE II, PTH) amber "Gözle görülür hemolizde çalışılmaz" uyarısı ve altında limit gösterilir.
 - **"Bu numune kabul edilir mi?":** Cihazın verdiği H, L, I index değerleri girilir; site her biri için "Uygun" ya da "Limit aşıldı" yazar. e 801 limitleri konsantrasyon olarak yazılıdır; method sheet index ile konsantrasyon arasındaki karşılığı açıkça vermiyorsa site karşılaştırma yapmaz ve "Değerlendirmeyi lab yapmalı" yazar. **Bu kontrol yalnızca yardımcıdır.**
 - **Sarı etiket:** "Lab tarafından henüz doğrulanmadı" yazan kayıtlar kontrol raporuyla onaylanmamıştır.
-- **Duvar tablosu:** Üst bardaki tablo simgesi tüm testleri A4'e yazdırılabilir bir tabloda gösterir. Tek bir test sayfası da "Yazdır" ile A4'e basılabilir.
+- **Duvar tablosu:** Tüm testlerin listesi yalnızca buradadır. Üst bardaki tablo simgesi tüm testleri A4'e yazdırılabilir bir tabloda gösterir. Tek bir test sayfası da "Yazdır" ile A4'e basılabilir.
 - **İnternetsiz çalışma:** Site bir kez açıldıktan sonra internet yokken de açılır.
 
 ## Telefona uygulama gibi ekleme

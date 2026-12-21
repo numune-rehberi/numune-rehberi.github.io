@@ -18,6 +18,7 @@ import hashlib
 import html
 import json
 import os
+import re
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(BURASI)
@@ -27,39 +28,73 @@ def e(s):
     return html.escape(str(s if s is not None else ''))
 
 
+def yaz(s):
+    """Sitedeki gösterim: ondalık ayırıcı virgül, NH -heparin → NH4-heparin.
+    Yalnızca "Sitede" sütununda kullanılır; PDF metnine dokunulmaz."""
+    s = str(s if s is not None else '')
+    s = re.sub(r'(\d)\.(\d)', r'\1,\2', s)
+    return re.sub(r'\bNH -heparin', 'NH4-heparin', s)
+
+
+def y(s):
+    return e(yaz(s))
+
+
+def sayi(n):
+    if isinstance(n, float) and n.is_integer():
+        n = int(n)
+    return yaz(n)
+
+
+def hemoliz_turu(t):
+    o = t.get('hemoliz') or {}
+    if o.get('durum') == 'yasak':
+        return 'yasak'
+    if not t.get('hemolizYasak'):
+        return ''
+    return 'gozle' if ('indexLimit' in o or o.get('konsantrasyonLimit')) else 'yasak'
+
+
 def parmak_izi(t):
     """Testin verisinden kısa bir özet. Veri değişince işaret geçersiz olur."""
     kopya = {k: v for k, v in t.items() if k != 'dogrulandi'}
     return hashlib.sha1(json.dumps(kopya, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:12]
 
 
-def hil_yaz(o, harf):
+def hil_yaz(o, harf, tur=''):
+    if tur == 'yasak':
+        bas = '<b class="kirmizi">Sitede kırmızı: Hemolizli numune kullanılmaz</b>'
+    elif tur == 'gozle':
+        bas = '<b class="amber">Sitede amber: Gözle görülür hemolizde çalışılmaz</b>'
+    else:
+        bas = ''
     if not o or o.get('durum') in (None, 'belirtilmemis'):
-        return "<i>Method sheet'te belirtilmemiş</i>"
+        return (bas + '<br>' if bas else '') + "<i>Method sheet'te belirtilmemiş</i>"
     if o.get('durum') == 'yasak':
-        return '<b class="kirmizi">KULLANILMAMALI</b>'
-    parca = []
+        return '<b class="kirmizi">KULLANILMAZ</b>'
+    parca = [bas] if bas else []
     if 'indexLimit' in o:
-        y = o.get('yaklasikKonsantrasyon')
-        parca.append(f'<b>{harf} index ≤ {e(o["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {e(y["deger"])} {e(y["birim"])})</span>' if y else ''))
+        yk = o.get('yaklasikKonsantrasyon')
+        parca.append(f'<b>{harf} index ≤ {sayi(o["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {sayi(yk["deger"])} {e(yk["birim"])})</span>' if yk else ''))
     for k, ad in (('konjuge', 'Konjuge'), ('ankonjuge', 'Ankonjuge')):
         if k in o:
-            y = o[k].get('yaklasikKonsantrasyon')
-            parca.append(f'{ad}: <b>{harf} index ≤ {e(o[k]["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {e(y["deger"])} {e(y["birim"])})</span>' if y else ''))
+            yk = o[k].get('yaklasikKonsantrasyon')
+            parca.append(f'{ad}: <b>{harf} index ≤ {sayi(o[k]["indexLimit"])}</b>' + (f' <span class="soluk">(≈ {sayi(yk["deger"])} {e(yk["birim"])})</span>' if yk else ''))
     if 'konsantrasyonLimit' in o:
         k = o['konsantrasyonLimit']
         isr = '<' if k.get('isaret') == '<' else '≤'
-        parca.append(f'<b>{e(k.get("madde", ""))} {isr} {e(k.get("degerMetni", k["deger"]))} {e(k["birim"])}</b>' + (f' <span class="soluk">({isr} {e(k["diger"])})</span>' if k.get('diger') else ''))
+        dm = y(k['degerMetni']) if k.get('degerMetni') is not None else sayi(k['deger'])
+        parca.append(f'<b>{e(k.get("madde", ""))} {isr} {dm} {e(k["birim"])}</b>' + (f' <span class="soluk">({isr} {y(k["diger"])})</span>' if k.get('diger') else ''))
     if o.get('durum') == 'metin':
         parca.append('<i>Sayısal limit yok, metin aynen alındı</i>')
     if o.get('etkiYonu'):
-        parca.append(f'<span class="soluk">Etki: {e(o["etkiYonu"])}</span>')
+        parca.append(f'<span class="soluk">Etki: {y(o["etkiYonu"])}</span>')
     if o.get('madde'):
-        parca.append(f'<span class="soluk">Test edilen: {e(o["madde"])}</span>')
+        parca.append(f'<span class="soluk">Test edilen: {y(o["madde"])}</span>')
     if o.get('kapsam'):
-        parca.append(f'<span class="soluk">Geçerli numune: {e(o["kapsam"])}</span>')
+        parca.append(f'<span class="soluk">Geçerli numune: {y(o["kapsam"])}</span>')
     for n in o.get('not', []) or []:
-        parca.append(f'<span class="not">Not: {e(n)}</span>')
+        parca.append(f'<span class="not">Not: {y(n)}</span>')
     return '<br>'.join(parca)
 
 
@@ -73,11 +108,11 @@ def stabilite_yaz(t):
         if s['numuneTipi'] not in tipler:
             tipler.append(s['numuneTipi'])
     for tip in tipler:
-        h += f'<div class="stab-tip">{e(tip)}</div><ul class="stab">'
+        h += f'<div class="stab-tip">{y(tip)}</div><ul class="stab">'
         for s in satirlar:
             if s['numuneTipi'] != tip:
                 continue
-            h += f'<li><span class="sic">{e(s["sicaklik"])}</span><b>{e(s["sure"])}</b>' + (f'<span class="soluk"> · {e(s["kosul"])}</span>' if s.get('kosul') else '') + '</li>'
+            h += f'<li><span class="sic">{e(s["sicaklik"])}</span><b>{y(s["sure"])}</b>' + (f'<span class="soluk"> · {y(s["kosul"])}</span>' if s.get('kosul') else '') + '</li>'
         h += '</ul>'
     return h
 
@@ -120,20 +155,18 @@ def test_html(t, supheler, hatalar):
         h += f'<div class="hata"><b>Otomatik kontrol hatası:</b><ul>{hat}</ul></div>'
     h += '</header>'
     kod_satir = (f'<b>ACN:</b> {e(acn)}<br>' if acn else '') + (f'<b>Test kodu:</b> {e(kodlar)}<br>' if kodlar else '')
-    h += alan('Test kodu ve numune tipleri', kod_satir + '<b>Numune:</b> ' + e(', '.join(t.get('numuneTipleri', []))))
+    h += alan('Test kodu ve numune tipleri', kod_satir + '<b>Numune:</b> ' + y(', '.join(t.get('numuneTipleri', []))))
     h += alan('Stabilite', stabilite_yaz(t), orj(o, 'stabilite'), lang)
-    h += alan('Hemoliz', hil_yaz(t.get('hemoliz'), 'H'), orj(o, 'hemoliz'), lang)
+    h += alan('Hemoliz', hil_yaz(t.get('hemoliz'), 'H', hemoliz_turu(t)), orj(o, 'hemoliz'), lang)
     h += alan('Lipemi', hil_yaz(t.get('lipemi'), 'L'), orj(o, 'lipemi'), lang)
     h += alan('İkter', hil_yaz(t.get('ikter'), 'I'), orj(o, 'ikter'), lang)
     if t.get('biotin') or o.get('biotin'):
         b = t.get('biotin') or {}
         lim = b.get('limit')
-        bt = (f'<b>Biotin {"<" if lim.get("isaret") == "<" else "≤"} {e(lim.get("deger"))} {e(lim.get("birim"))}</b>' if lim else "<i>Method sheet'te belirtilmemiş</i>")
-        bt += f'<br><span class="soluk">Bekleme: {e(b["beklemeSuresi"])}</span>' if b.get('beklemeSuresi') else ''
+        bt = (f'<b>Biotin {"<" if lim.get("isaret") == "<" else "≤"} {sayi(lim.get("deger"))} {e(lim.get("birim"))}</b>' if lim else "<i>Method sheet'te belirtilmemiş</i>")
+        bt += f'<br><span class="soluk">Bekleme: {y(b["beklemeSuresi"])}</span>' if b.get('beklemeSuresi') else ''
         h += alan('Biotin', bt, orj(o, 'biotin'), lang)
-    if t.get('hemolizYasak'):
-        h += alan('Hemoliz yasağı', '<b class="kirmizi">Sitede kırmızı uyarı: hemolizli numune kullanılmamalı</b>')
-    diger = ''.join(f'<li>{e(x)}</li>' for x in t.get('digerNotlar', []) or [])
+    diger = ''.join(f'<li>{y(x)}</li>' for x in t.get('digerNotlar', []) or [])
     h += alan('Diğer notlar', f'<ul class="notlar">{diger}</ul>' if diger else '<i>Yok</i>')
     h += f'''<div class="karar">
   <label class="dogru"><input type="checkbox" data-id="{tid}"><span class="kutu" aria-hidden="true"></span><span class="yazi">Doğru</span></label>
@@ -186,6 +219,7 @@ ul.stab li{display:flex;gap:12px;padding:2px 0}
 .notlar{margin:0;padding-left:18px}
 .soluk,.not{color:var(--soluk)}.not{font-size:14px}
 .kirmizi{color:var(--kirmizi)}
+.amber{color:#7D5A1E}
 .karar{border-top:1px solid var(--cizgi-hafif);padding-top:12px;display:grid;gap:12px}
 .dogru{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:2px solid var(--cizgi);border-radius:6px;cursor:pointer;font-size:19px;font-weight:600;color:var(--yazi-2);background:var(--yuzey);-webkit-tap-highlight-color:transparent;user-select:none}
 .dogru input{position:absolute;opacity:0;width:1px;height:1px}
