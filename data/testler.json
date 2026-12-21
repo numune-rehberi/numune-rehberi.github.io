@@ -261,7 +261,7 @@
     "madde": "Intralipid",
     "not": [
      "Lipemik numuneler > Abs uyarısının verilmesine neden olabilir.",
-     "Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin. / 4"
+     "Otomatik tekrar çalışma için seyreltilmiş numune işlemini seçin."
     ]
    },
    "ikter": {
@@ -369,7 +369,7 @@
      "madde": "hemoglobin"
     },
     "not": [
-     "İdrar: Hemoliz:15 311 µmol/L veya 500 mg/dL hemoglobin konsantrasyonuna kadar belirgin etkileşim yok."
+     "İdrar: Hemoliz: 311 µmol/L veya 500 mg/dL hemoglobin konsantrasyonuna kadar belirgin etkileşim yok."
     ],
     "kapsam": "Serum/plazma"
    },
@@ -395,7 +395,7 @@
    },
    "biotin": null,
    "digerNotlar": [
-    "İdrar: Katkı maddeleri olmadan idrar alın. α-Amilaz asitli idrarda stabil değildir. Hemen test edin veya saklamadan önce pH düzeyini alkalin aralığa (pH 7'nin biraz üzeri) ayarlayın.13"
+    "İdrar: Katkı maddeleri olmadan idrar alın. α-Amilaz asitli idrarda stabil değildir. Hemen test edin veya saklamadan önce pH düzeyini alkalin aralığa (pH 7'nin biraz üzeri) ayarlayın."
    ],
    "kaynak": {
     "dosya": "AMYL2.0003183742122c501.V11.tr.pdf",
@@ -779,7 +779,7 @@
      "madde": "hemoglobin"
     },
     "not": [
-     "Yenidoğanlarda hemoliz:5 H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
+     "Yenidoğanlarda hemoliz: H indeksi 1000 olana kadar belirgin etkileşim yok (yaklaşık hemoglobin konsantrasyonu: 621 µmol/L veya 1000 mg/dL)."
     ]
    },
    "lipemi": {
@@ -925,11 +925,11 @@
    "biotin": null,
    "digerNotlar": [
     "Serum: Örnek olarak, aç karnına alınan taze serumun kullanılması tercih edilir.",
-    "Pıhtı ile uzun süreli temas kalsiyum değerlerinin düşmesine neden olabileceğinden, serum veya plazma en kısa sürede kan hücrelerinden ayrılmalıdır.2 EDTA kalsiyumu şelatlayarak NM-BAPTA ile reaksiyona giremez hale getireceğinden, EDTA (hiperkalsemi tedavisi) alan hastalardan alınan serumlar analiz için uygun değildir.",
-    "Saklama veya dondurma durumunda kalsiyumun fibrin (heparinli plazma), lipidler veya denatüre protein ile birlikte çökeldiği rapor edilmiştir.1,3  Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "Pıhtı ile uzun süreli temas kalsiyum değerlerinin düşmesine neden olabileceğinden, serum veya plazma en kısa sürede kan hücrelerinden ayrılmalıdır. EDTA kalsiyumu şelatlayarak NM-BAPTA ile reaksiyona giremez hale getireceğinden, EDTA (hiperkalsemi tedavisi) alan hastalardan alınan serumlar analiz için uygun değildir.",
+    "Saklama veya dondurma durumunda kalsiyumun fibrin (heparinli plazma), lipidler veya denatüre protein ile birlikte çökeldiği rapor edilmiştir. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
     "İdrar örnekleri, asitle yılanmış şişelerde toplanmalıdır.",
     "Kalsiyum tuzu çökelmesini önlemek için 24 saatlik örnekler, 20-30 mL 6 mol/L'lik HCl içeren kaplarda toplanmalıdır.",
-    "Çökelen kalsiyum tuzları, idrar alımından sonra HCI eklenmesiyle tamamen çözülmeyebilir.4",
+    "Çökelen kalsiyum tuzları, idrar alımından sonra HCI eklenmesiyle tamamen çözülmeyebilir.",
     "Saklanan serum veya idrar örnekleri, analizden önce iyice karıştırılmalıdır."
    ],
    "kaynak": {
@@ -1042,7 +1042,7 @@
     "Serum: Standart numune alma tüplerini kullanarak serum alın.",
     "Örnekler tekrar tekrar dondurulup çözdürülmemelidir.",
     "Buzu çözdürülen örnekleri test edilmeden önce birkaç kere alt üst edin.",
-    "Normal numune alma süresi istenen pik veya en düşük değerlerin ölçümüne bağlı olarak değişkenlik gösterir.8"
+    "Normal numune alma süresi istenen pik veya en düşük değerlerin ölçümüne bağlı olarak değişkenlik gösterir."
    ],
    "kaynak": {
     "dosya": "CARB4.0007258062190c501.V1.tr.pdf",
@@ -1157,7 +1157,7 @@
    },
    "biotin": null,
    "digerNotlar": [
-    "Sitrat, oksalat veya florür kullanmayın.13 Aç karnına ve tok karnına alınan numuneler kullanılabilir.11 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+    "Sitrat, oksalat veya florür kullanmayın. Aç karnına ve tok karnına alınan numuneler kullanılabilir. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
    ],
    "kaynak": {
     "dosya": "CHOL2.0003039773190c501.V13.tr.pdf",
@@ -1440,7 +1440,7 @@
    "biotin": null,
    "digerNotlar": [
     "Serum: Hemolizsiz serum tercih edilen örnektir ve ayrıca IFCC tarafından da tavsiye edilir.",
-    "Normal konsantrasyonda Li-heparin test ile etkileşime girmez, ancak IFCC, kullanımıyla ilgili uyarıda bulunmaktadır.5 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+    "Normal konsantrasyonda Li-heparin test ile etkileşime girmez, ancak IFCC, kullanımıyla ilgili uyarıda bulunmaktadır. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
    ],
    "kaynak": {
     "dosya": "CKMB.0107190808190c501.V1.tr.pdf",
@@ -1543,7 +1543,7 @@
    "biotin": null,
    "digerNotlar": [
     "Tercih edilen örnek, bikarbonat analizine yönelik normal yolla venöz kandan anaerobik olarak alınan örnektir.",
-    "Ağzı açık tüplerde bikarbonat içeriği 1 saatten sonra yaklaşık 4 mmol/L azalır.6 Açık kaplarda saklanan alkalinize serumun 4 saate kadar stabil olduğu rapor edilmiştir.6 Serumun -20 °C veya -80 °C'de 6 aya kadar saklanmasının anlamlı bir etkisi yoktur.7 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "Ağzı açık tüplerde bikarbonat içeriği 1 saatten sonra yaklaşık 4 mmol/L azalır. Açık kaplarda saklanan alkalinize serumun 4 saate kadar stabil olduğu rapor edilmiştir. Serumun -20 °C veya -80 °C'de 6 aya kadar saklanmasının anlamlı bir etkisi yoktur. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
     "Eritrositlerden ayırın ve sıkıca kapatılmış bir halde saklayın."
    ],
    "kaynak": {
@@ -1713,7 +1713,7 @@
      }
     },
     "not": [
-     "İkterus (SCRE2):15 I indeksi konjuge bilirubin için 2 ve konjuge olmayan bilirubin için 3 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 34 µmol/L veya 2 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 51 µmol/L veya 3 mg/dL).",
+     "İkterus (SCRE2): I indeksi konjuge bilirubin için 2 ve konjuge olmayan bilirubin için 3 olana kadar belirgin etkileşim yok (yaklaşık konjuge bilirubin konsantrasyonu: 34 µmol/L veya 2 mg/dL; yaklaşık konjuge olmayan bilirubin konsantrasyonu: 51 µmol/L veya 3 mg/dL).",
      "İdrar: İkterus: 855 µmol/L veya 50 mg/dL konjuge bilirubin konsantrasyonuna kadar belirgin etkileşim yok."
     ],
     "kapsam": "Serum/plazma"
@@ -2019,7 +2019,7 @@
     "Sulu Zephiran (benzalkonyum klorür), sulu Merthiolate (timerosal) veya povidon-iyot kullanılabilir.",
     "Saklama: Numuneler sıkıca kapatılmalıdır.",
     "Her laboratuvar, örneklerin kabul edilebilirliğini belirlemek için kılavuzlar ve bir örneğin kabul edilemez olması durumunda yapılacak düzeltici eylemleri belirlemelidir.",
-    "Adli tıpta kullanılmak üzere alınan örnekler için her yargı sisteminin canlı deneklerden örneklerin alınması ve saklanmasına ilişkin özel şartları olabilir, bu şartlara mümkün olduğunca sıkı bir şekilde uyulması gerekir.7"
+    "Adli tıpta kullanılmak üzere alınan örnekler için her yargı sisteminin canlı deneklerden örneklerin alınması ve saklanmasına ilişkin özel şartları olabilir, bu şartlara mümkün olduğunca sıkı bir şekilde uyulması gerekir."
    ],
    "kaynak": {
     "dosya": "ETOH2.0003183777190c501.V15.tr.pdf",
@@ -2252,12 +2252,12 @@
     "Koruyucu madde (NaF) içermeyen plazma veya serum numuneleri alındıktan sonra yarım saat içinde hücrelerden veya pıhtıdan ayrılmalıdır.",
     "Kan alındığında ve oda sıcaklığında pıhtılaşmasına ve santrifüje tabi tutulmadan beklemesine izin verildiğinde, serum glikozunda ortalama azalma 1 saatte ~ % 7'dir (0.28 ila 0.56 mmol/L veya 5 ila 10 mg/dL).",
     "Bu azalma glikolizin sonucudur.",
-    "Glikoliz örneklerin florürlü tüplere alınmasıyla önlenebilir.1 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "Glikoliz örneklerin florürlü tüplere alınmasıyla önlenebilir. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
     "İdrarı koyu renk bir şişeye alın.",
     "24 saatlik idrar alımı için glikoz, alımdan önce kaba 5 mL susuz asetik asit eklenmesi yoluyla korunabilir.",
-    "Korunmayan idrar numuneleri, oda sıcaklığında 24 saat saklamanın ardından glikozun % 40'ına kadar kaybedebilir.3 Bu nedenle numuneleri toplama sırasında buzda tutun.5",
+    "Korunmayan idrar numuneleri, oda sıcaklığında 24 saat saklamanın ardından glikozun % 40'ına kadar kaybedebilir. Bu nedenle numuneleri toplama sırasında buzda tutun.",
     "Beyin omurilik sıvısı bakterilerle kontamine olabilir ve sıklıkla diğer hücresel bileşenleri içerir.",
-    "Bu nedenle BOS numunelerinde glikoz analizi hemen yapılmalı veya numuneler 4 °C veya -20 °C'de saklanmalıdır.3,5 Testi yapmadan önce çökelti içeren numuneleri santrifüje tabi tutun."
+    "Bu nedenle BOS numunelerinde glikoz analizi hemen yapılmalı veya numuneler 4 °C veya -20 °C'de saklanmalıdır. Testi yapmadan önce çökelti içeren numuneleri santrifüje tabi tutun."
    ],
    "kaynak": {
     "dosya": "GLUC3.0104404483190c501.V15.tr.pdf",
@@ -2410,8 +2410,8 @@
    "digerNotlar": [
     "Vakumlu tüp veya şırınga kullanarak kanı alın.",
     "Örnekler tercihen alındıkları gün analiz edilmelidir.",
-    "Aç karnına ve tok karnına alınan numuneler kullanılabilir.11,12",
-    "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir.16"
+    "Aç karnına ve tok karnına alınan numuneler kullanılabilir.",
+    "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir."
    ],
    "kaynak": {
     "dosya": "HDLC4.0107528566190c501.V3.tr.pdf",
@@ -2671,9 +2671,9 @@
     "Bu amaçla 30 dakikalık dinlenme genellikle yeterlidir.",
     "Kan numuneleri, staz durumu olmayan bir toplardamardan alınmalıdır.",
     "Ancak, minimal hemostaz (30 saniyeden daha kısa) laktat düzeylerini etkilemeyecektir.",
-    "Mümkünse turnike kullanmaktan kaçının.5 3.",
+    "Mümkünse turnike kullanmaktan kaçının. 3.",
     "Kan numunelerinde glikoliz laktat düzeylerini hızla yükseltebilir.",
-    "Hücreler glikolize katkı sağlar ve doğru bir laktat analizi için çabuk uzaklaştırılmaları önemlidir.6 Heparinize plazma kabul edilebilir, ancak tam kanı buz üzerinde tutup ondan sonra 15 dakika içinde plazmayı hücrelerden ayırarak glikolizi yavaşlatmak için gereken önlemler alınmalıdır."
+    "Hücreler glikolize katkı sağlar ve doğru bir laktat analizi için çabuk uzaklaştırılmaları önemlidir. Heparinize plazma kabul edilebilir, ancak tam kanı buz üzerinde tutup ondan sonra 15 dakika içinde plazmayı hücrelerden ayırarak glikolizi yavaşlatmak için gereken önlemler alınmalıdır."
    ],
    "kaynak": {
     "dosya": "LACT2.0003183700190c501.V12.tr.pdf",
@@ -2899,8 +2899,8 @@
    },
    "biotin": null,
    "digerNotlar": [
-    "Aç karnına ve tok karnına alınan numuneler kullanılabilir.6  Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
-    "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir.13"
+    "Aç karnına ve tok karnına alınan numuneler kullanılabilir. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir.",
+    "EDTA'nın lipoproteinleri stabilize ettiği rapor edilmiştir."
    ],
    "kaynak": {
     "dosya": "LDLC3.0107005717190c501.V4.tr.pdf",
@@ -3274,7 +3274,7 @@
    "digerNotlar": [
     "EDTA, florür ve oksalat gibi şelatlayıcı antikoagülanlardan kaçınılmalıdır.",
     "İdrar numuneleri magnezyum amonyum fosfatın çökelmesini önlemek için konsantre HCl kullanılarak pH 1'e asitleştirilmelidir.",
-    "İdrar numunelerini metal içermeyen kapta alın.3 İdrar numuneleri 0.9 % NaCl ile cihaz tarafından otomatik olarak önceden seyreltilir."
+    "İdrar numunelerini metal içermeyen kapta alın. İdrar numuneleri 0.9 % NaCl ile cihaz tarafından otomatik olarak önceden seyreltilir."
    ],
    "kaynak": {
     "dosya": "MG2.0006481647190c501.V8.tr.pdf",
@@ -3382,7 +3382,7 @@
     "Tüpler tamamen doldurulmalı ve her zaman sıkı bir şekilde kapalı saklanmalıdır.",
     "Hemen buza koyun ve tercihen 4 °C'de santrifüjleyin.",
     "Analizi ven ponksiyonunun 20-30 dakikası içinde gerçekleştirin veya ayrılmış plazmayı hemen dondurun.",
-    "Azot içeren plazma bileşenlerinin yıkımı nedeniyle amonyak konsantrasyonları in vitro olarak artabilir. -38 °C'den yüksek sıcaklıkta saklandığında amonyak oluşmasının bilinen bir kaynağı γ-glutamiltransferaz aktivitesindeki glutaminin bozunmasına yol açan artıştır.3 Numunelerin laboratuvarda veya hastanın odasında sigara dumanı veya gidiş gelişlerden kaynaklanan amonyakla, cam eşyalar veya suyla kontaminasyonundan kaçının."
+    "Azot içeren plazma bileşenlerinin yıkımı nedeniyle amonyak konsantrasyonları in vitro olarak artabilir. -38 °C'den yüksek sıcaklıkta saklandığında amonyak oluşmasının bilinen bir kaynağı γ-glutamiltransferaz aktivitesindeki glutaminin bozunmasına yol açan artıştır. Numunelerin laboratuvarda veya hastanın odasında sigara dumanı veya gidiş gelişlerden kaynaklanan amonyakla, cam eşyalar veya suyla kontaminasyonundan kaçının."
    ],
    "kaynak": {
     "dosya": "NH3L.0020766682322c501.V10.tr.pdf",
@@ -3521,7 +3521,7 @@
    "biotin": null,
    "digerNotlar": [
     "Deterjan içermeyen kaplarda toplayın.",
-    "Toplama işleminden sonra hidroklorik asit ile asitleştirin (pH < 3).6,7",
+    "Toplama işleminden sonra hidroklorik asit ile asitleştirin (pH < 3).",
     "24 saatlik idrar: Toplama sırasında soğutulmuş durumda saklayın."
    ],
    "kaynak": {
@@ -3730,7 +3730,7 @@
    },
    "biotin": null,
    "digerNotlar": [
-    "Numune ayakta değil de yatar pozisyonda olan hastadan alındığında, total protein konsantrasyonu 4 ila 8 g/L daha düşüktür.4"
+    "Numune ayakta değil de yatar pozisyonda olan hastadan alındığında, total protein konsantrasyonu 4 ila 8 g/L daha düşüktür."
    ],
    "kaynak": {
     "dosya": "TP2.0003183734190c501.V13.tr.pdf",
@@ -3831,8 +3831,8 @@
    "hemoliz": {
     "durum": "metin",
     "not": [
-     "Hemoglobin etkileşime neden olur.9",
-     "BOS: Hemoliz: Hemoglobin etkileşime neden olur.9"
+     "Hemoglobin etkileşime neden olur.",
+     "BOS: Hemoliz: Hemoglobin etkileşime neden olur."
     ],
     "kapsam": "İdrar"
    },
@@ -3854,7 +3854,7 @@
     "Koruyucu madde kullanmayın.",
     "Toplama sırasında örnekleri soğutucuda saklayın.",
     "Özel katkı maddesi gerekli değildir.",
-    "BOS örneği içinde kan olması protein değerini geçersiz kılar.1 İdrar/BOS proteini için numuneler floresein verilmeden veya verildikten en az 24 saat sonra alınmalıdır.6 Not: Protein konsantrasyonu 7000 mg/L'nin üzerinde olan idrar, BOS ve kontrol numuneleri TPUC3 ile ölçülmemelidir; cihaz borularında tıkanmaya yol açabilir.",
+    "BOS örneği içinde kan olması protein değerini geçersiz kılar. İdrar/BOS proteini için numuneler floresein verilmeden veya verildikten en az 24 saat sonra alınmalıdır. Not: Protein konsantrasyonu 7000 mg/L'nin üzerinde olan idrar, BOS ve kontrol numuneleri TPUC3 ile ölçülmemelidir; cihaz borularında tıkanmaya yol açabilir.",
     "Santrifüjlenmemiş numuneler yüksek sonuçlar verebilir."
    ],
    "kaynak": {
@@ -3982,7 +3982,7 @@
    "lipemi": {
     "durum": "metin",
     "not": [
-     "L indeksi numunede bulanıklık ile korelasyon gösterir fakat trigliserid değerleriyle göstermez. Fazlasıyla lipemik numuneler (3000 mg/dL'den yüksek trigliserid) normal sonuçlar verebilir.12"
+     "L indeksi numunede bulanıklık ile korelasyon gösterir fakat trigliserid değerleriyle göstermez. Fazlasıyla lipemik numuneler (3000 mg/dL'den yüksek trigliserid) normal sonuçlar verebilir."
     ]
    },
    "ikter": {
@@ -4231,8 +4231,8 @@
    "biotin": null,
    "digerNotlar": [
     "Li-heparinli plazma değerleri serum değerlerinden yaklaşık % 6 düşüktür.",
-    "Demirin transferrine bağlanması anyonlardan, özellikle de bikarbonattan çok etkilenir.6 Numunelerde UIBC geri kazanımının zamanla kaymasından kaçınmak için, laboratuvarda ortamdaki CO2 konsantrasyonu olabildiğince sabit tutulmalıdır.",
-    "Gün içindeki varyasyonlar nedeniyle düşük sonuçlardan kaçınmak için örnekler sabah toplanmalıdır.1 Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
+    "Demirin transferrine bağlanması anyonlardan, özellikle de bikarbonattan çok etkilenir. Numunelerde UIBC geri kazanımının zamanla kaymasından kaçınmak için, laboratuvarda ortamdaki CO2 konsantrasyonu olabildiğince sabit tutulmalıdır.",
+    "Gün içindeki varyasyonlar nedeniyle düşük sonuçlardan kaçınmak için örnekler sabah toplanmalıdır. Listelenen numune tipleri test sırasında piyasada bulunan numune toplama tüplerinin bir kısmı ile test edilmiştir; bir başka deyişle, tüm üreticilerin mevcut tüm tüpleri test edilmemiştir."
    ],
    "kaynak": {
     "dosya": "UIBC.0104536355190c501.V15.tr.pdf",
@@ -4498,7 +4498,7 @@
     "Örnekler tekrar tekrar dondurulup çözdürülmemelidir.",
     "Test etmeden önce buzu çözdürülen örnekleri birkaç kez aşağı yukarı çevirin.",
     "Valproik asit analizi için örnekler dozdan hemen önce, tercihen aç karnına alınmalıdır.",
-    "Diğer antiepileptik ajanların varlığında veya kesilmesi sırasında valproik asit uygulanırken daha sık izleme gerekli olabilir.2"
+    "Diğer antiepileptik ajanların varlığında veya kesilmesi sırasında valproik asit uygulanırken daha sık izleme gerekli olabilir."
    ],
    "kaynak": {
     "dosya": "VALP2.0004491041190c501.V11.tr.pdf",

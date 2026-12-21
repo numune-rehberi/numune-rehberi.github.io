@@ -64,6 +64,17 @@ def sicaklik_yaz(s):
     return s.replace('-', '−') + ' °C'
 
 
+def dipnot_temizle(s):
+    """Ekranda gösterilecek notlardan dipnot numaralarını ve sayfa artıklarını atar.
+    'olur.9' -> 'olur.', 'Hemoliz:15 311 µmol/L' -> 'Hemoliz: 311 µmol/L', ' / 4' -> ''.
+    Orijinal metin alanı değiştirilmez."""
+    s = re.sub(r'(?<=[A-Za-zÇĞİÖŞÜçğıöşü)%])\.(\d+(?:[,.]\d+)*)(?=\s|$)', '.', s)
+    s = re.sub(r'(?<=[A-Za-zÇĞİÖŞÜçğıöşü)])(\d+(?:,\d+)*):(?=\s)', ':', s)
+    s = re.sub(r'(?<=[A-Za-zÇĞİÖŞÜçğıöşü)]):\d+(?:,\d+)*(?=\s)', ':', s)
+    s = re.sub(r'\s/\s?\d+(?=\s|$)', '', s)
+    return re.sub(r'\s{2,}', ' ', s).strip()
+
+
 def cumlelere_bol(metin):
     return [c.strip() for c in re.split(r'(?<=[.!])\s+(?=[A-ZÇĞİÖŞÜ0-9])', metin) if c.strip()]
 
@@ -355,6 +366,9 @@ def hil_bolumu(blok, kisa, numune_tipleri, supheler):
             if asil != 'genel':
                 r.setdefault('kapsam', asil)
             sonuc[alan] = r
+    for r in sonuc.values():
+        if r.get('not'):
+            r['not'] = [dipnot_temizle(n) for n in r['not']]
     return sonuc, orijinal, sorted(s for s in sayfalar if s)
 
 
@@ -433,7 +447,7 @@ def isle(yol, belge):
         'lipemi': hil['lipemi'],
         'ikter': hil['ikter'],
         'biotin': None,
-        'digerNotlar': notlar,
+        'digerNotlar': [dipnot_temizle(n) for n in notlar],
         'kaynak': {
             'dosya': os.path.basename(yol),
             'belgeNo': belge['docid'],
@@ -447,7 +461,7 @@ def isle(yol, belge):
             'hemoliz': orj_hil['hemoliz'],
             'lipemi': orj_hil['lipemi'],
             'ikter': orj_hil['ikter'],
-            'diger': notlar,
+            'diger': list(notlar),
         },
         'dogrulandi': False,
     }
@@ -498,7 +512,7 @@ def main():
                     k[alan] = deger
                 for bas in d.get('notCikar', []):
                     k['digerNotlar'] = [n for n in k['digerNotlar'] if not n.startswith(bas)]
-                    k['orijinalMetin']['diger'] = k['digerNotlar']
+                    k['orijinalMetin']['diger'] = [n for n in k['orijinalMetin']['diger'] if not n.startswith(bas)]
                 k['elleDuzenleme'] = d['gerekce']
                 supheli.setdefault(k['id'], []).append('ELLE DÜZENLENDİ: ' + d['gerekce'])
 
