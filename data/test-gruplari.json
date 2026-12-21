@@ -1,6 +1,4 @@
 {
   "aciklama": "Laboratuvarın test grubu ataması. Method sheet'ten grup çıkarılamayan testler için kullanılır; method sheet'ten gelen grup varsa o geçerlidir. Anahtar testin kısa adıdır (örn. \"K\"); yalnızca bir cihaz için geçerli olsun isterseniz \"K|c 502\" yazın. Kullanılabilecek gruplar: Klinik kimya, Spesifik protein, İlaç düzeyi, İdrar/BOS, Hormon, Tümör belirteci, Kardiyak belirteç, Anemi ve vitamin, Enfeksiyon serolojisi, Kemik metabolizması, Diğer.",
-  "gruplar": {
-    "TESTD": "Tümör belirteci"
-  }
+  "gruplar": {}
 }
