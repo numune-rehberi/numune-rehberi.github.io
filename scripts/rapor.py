@@ -93,7 +93,7 @@ def hil_yaz(o, harf, tur=''):
             dm, birim = sayi(round(k['deger'] * 1000)), 'mg/dL'
         else:
             dm = y(k['degerMetni']) if k.get('degerMetni') is not None else sayi(k['deger'])
-        parca.append(f'<b>{e(k.get("madde", ""))} {isr} {dm} {e(birim)}</b>' + (f' <span class="soluk">({isr} {y(k["diger"])})</span>' if k.get('diger') else ''))
+        parca.append(f'<b>{e(k.get("madde", ""))} {e(isr)} {dm} {e(birim)}</b>' + (f' <span class="soluk">({e(isr)} {y(k["diger"])})</span>' if k.get('diger') else ''))
     if o.get('durum') == 'metin':
         parca.append('<i>Sayısal limit yok, metin aynen alındı</i>')
     if o.get('etkiYonu'):
@@ -172,7 +172,7 @@ def test_html(t, supheler, hatalar):
     if t.get('biotin') or o.get('biotin'):
         b = t.get('biotin') or {}
         lim = b.get('limit')
-        bt = (f'<b>Biotin {"<" if lim.get("isaret") == "<" else "≤"} {sayi(lim.get("deger"))} {e(lim.get("birim"))}</b>' if lim else "<i>Method sheet'te belirtilmemiş</i>")
+        bt = (f'<b>Biotin {"&lt;" if lim.get("isaret") == "<" else "≤"} {sayi(lim.get("deger"))} {e(lim.get("birim"))}</b>' if lim else "<i>Method sheet'te belirtilmemiş</i>")
         bt += f'<br><span class="soluk">Bekleme: {y(b["beklemeSuresi"])}</span>' if b.get('beklemeSuresi') else ''
         h += alan('Biotin', bt, orj(o, 'biotin'), lang)
     diger = ''.join(f'<li>{y(x)}</li>' for x in t.get('digerNotlar', []) or [])
