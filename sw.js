@@ -2,7 +2,7 @@
    Tüm dosyalar önce internetten alınır (tarayıcı önbelleğini atlayarak yeniden doğrulanır),
    böylece yeni sürüm yayınlanınca hemen görünür. İnternet yoksa son kaydedilen kopya açılır.
    Dosya listesi değişince SURUM numarasını artırın. */
-var SURUM = 'nr-v11';
+var SURUM = 'nr-v12';
 var KABUK = [
   './',
   'index.html',
@@ -55,6 +55,7 @@ self.addEventListener('fetch', function (e) {
   var istek = e.request;
   if (istek.method !== 'GET') return;
   var url = new URL(istek.url);
+  // Başka adreslere (ör. Cloudflare Web Analytics) karışılmaz: önbelleğe alınmaz, çevrimdışıyken sessizce yüklenmez
   if (url.origin !== self.location.origin) return;
   e.respondWith(agdanSonraOnbellek(istek));
 });
